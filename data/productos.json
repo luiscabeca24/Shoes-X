@@ -1,0 +1,558 @@
+[
+  {
+    "id": 1,
+    "nombre": "Air Jordan 1 High Dior",
+    "marca": "Jordan",
+    "categoria": "Ediciones especiales",
+    "precio": 250582,
+    "moneda": "MXN",
+    "descripcion": "Diseño de corte alto con monograma lateral y suela azul translúcida.",
+    "colores": [
+      "Gris",
+      "Blanco"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Piel y textil",
+    "stock": 12,
+    "calificacion": 4.4,
+    "imagen": "assets/images/air-jordan-1-high-dior.png"
+  },
+  {
+    "id": 2,
+    "nombre": "Air Jordan 1 Low Travis Scott Mocha",
+    "marca": "Jordan",
+    "categoria": "Ediciones especiales",
+    "precio": 49256,
+    "moneda": "MXN",
+    "descripcion": "Silueta baja con Swoosh invertido y tonos tierra.",
+    "colores": [
+      "Café",
+      "Negro"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Piel y gamuza",
+    "stock": 19,
+    "calificacion": 4.5,
+    "imagen": "assets/images/air-jordan-1-low-travis-scott-mocha.png"
+  },
+  {
+    "id": 3,
+    "nombre": "Air Jordan 4 Retro Thunder",
+    "marca": "Jordan",
+    "categoria": "Lifestyle",
+    "precio": 8121,
+    "moneda": "MXN",
+    "descripcion": "Diseño retro con detalles amarillos y amortiguación visible.",
+    "colores": [
+      "Negro",
+      "Amarillo"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Nobuk y malla",
+    "stock": 26,
+    "calificacion": 4.6,
+    "imagen": "assets/images/air-jordan-4-retro-thunder.png"
+  },
+  {
+    "id": 4,
+    "nombre": "Golden Goose Marathon Blue Black",
+    "marca": "Golden Goose",
+    "categoria": "Lifestyle",
+    "precio": 12981,
+    "moneda": "MXN",
+    "descripcion": "Estética de running retro con estrella lateral.",
+    "colores": [
+      "Azul",
+      "Negro"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Textil y gamuza",
+    "stock": 9,
+    "calificacion": 4.7,
+    "imagen": "assets/images/golden-goose-marathon-blue-black.png"
+  },
+  {
+    "id": 5,
+    "nombre": "Nike Air Force 1 Off-White Black MoMA",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 109318,
+    "moneda": "MXN",
+    "descripcion": "Silueta negra con Swoosh plateado y etiqueta distintiva.",
+    "colores": [
+      "Negro",
+      "Plata"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Piel",
+    "stock": 16,
+    "calificacion": 4.8,
+    "imagen": "assets/images/nike-air-force-1-off-white-black-moma.png"
+  },
+  {
+    "id": 6,
+    "nombre": "Nike Air Force 1 Off-White ComplexCon",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 226640,
+    "moneda": "MXN",
+    "descripcion": "Diseño blanco con Swoosh metálico y detalles contrastantes.",
+    "colores": [
+      "Blanco",
+      "Plata"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Piel",
+    "stock": 23,
+    "calificacion": 4.9,
+    "imagen": "assets/images/nike-air-force-1-off-white-complexcon.png"
+  },
+  {
+    "id": 7,
+    "nombre": "Nike Air Force 1 Off-White Grey",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 35000,
+    "moneda": "MXN",
+    "descripcion": "Acabado gris monocromático con detalles de colaboración.",
+    "colores": [
+      "Gris"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Piel",
+    "stock": 6,
+    "calificacion": 4.3,
+    "imagen": "assets/images/nike-air-force-1-off-white-grey.png"
+  },
+  {
+    "id": 8,
+    "nombre": "Nike Air Force 1 Off-White MCA Blue",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 27004.9,
+    "moneda": "MXN",
+    "descripcion": "Acabado azul intenso con Swoosh plateado y etiqueta roja.",
+    "colores": [
+      "Azul",
+      "Plata"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Piel",
+    "stock": 13,
+    "calificacion": 4.4,
+    "imagen": "assets/images/nike-air-force-1-off-white-mca-blue.png"
+  },
+  {
+    "id": 9,
+    "nombre": "Nike Air Force 1 Off-White The Ten",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 36798,
+    "moneda": "MXN",
+    "descripcion": "Construcción de estética deconstruida y detalles translúcidos.",
+    "colores": [
+      "Blanco",
+      "Crema"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Textil y material sintético",
+    "stock": 20,
+    "calificacion": 4.5,
+    "imagen": "assets/images/nike-air-force-1-off-white-the-ten.png"
+  },
+  {
+    "id": 10,
+    "nombre": "Nike Air Force 1 Off-White University Gold",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 29386,
+    "moneda": "MXN",
+    "descripcion": "Acabado amarillo con detalles metálicos.",
+    "colores": [
+      "Amarillo",
+      "Plata"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Piel",
+    "stock": 27,
+    "calificacion": 4.6,
+    "imagen": "assets/images/nike-air-force-1-off-white-university-gold.png"
+  },
+  {
+    "id": 11,
+    "nombre": "Nike Air Force 1 Off-White Volt",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 12540,
+    "moneda": "MXN",
+    "descripcion": "Diseño fluorescente con Swoosh negro contrastante.",
+    "colores": [
+      "Verde neón",
+      "Negro"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Textil y material sintético",
+    "stock": 10,
+    "calificacion": 4.7,
+    "imagen": "assets/images/nike-air-force-1-off-white-volt.png"
+  },
+  {
+    "id": 12,
+    "nombre": "Nike Book 1 Flagstaff",
+    "marca": "Nike",
+    "categoria": "Básquetbol",
+    "precio": 2920,
+    "moneda": "MXN",
+    "descripcion": "Silueta baja verde con suela color goma.",
+    "colores": [
+      "Verde oscuro"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Gamuza y textil",
+    "stock": 17,
+    "calificacion": 4.8,
+    "imagen": "assets/images/nike-book-1-flagstaff.png"
+  },
+  {
+    "id": 13,
+    "nombre": "Nike Ja 3 Black Blue",
+    "marca": "Nike",
+    "categoria": "Básquetbol",
+    "precio": 2999,
+    "moneda": "MXN",
+    "descripcion": "Diseño deportivo negro con detalles azules y metálicos.",
+    "colores": [
+      "Negro",
+      "Azul"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Textil y material sintético",
+    "stock": 24,
+    "calificacion": 4.9,
+    "imagen": "assets/images/nike-ja-3-black-blue.png"
+  },
+  {
+    "id": 14,
+    "nombre": "Nike KD 18 Aunt Pearl",
+    "marca": "Nike",
+    "categoria": "Básquetbol",
+    "precio": 3999,
+    "moneda": "MXN",
+    "descripcion": "Diseño deportivo rosa con motivos decorativos.",
+    "colores": [
+      "Rosa"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Malla y material sintético",
+    "stock": 7,
+    "calificacion": 4.3,
+    "imagen": "assets/images/nike-kd-18-aunt-pearl.png"
+  },
+  {
+    "id": 15,
+    "nombre": "Nike Kobe 9 Green Mint",
+    "marca": "Nike",
+    "categoria": "Básquetbol",
+    "precio": 4499,
+    "moneda": "MXN",
+    "descripcion": "Silueta deportiva baja en tonos verde menta.",
+    "colores": [
+      "Verde menta"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Malla y material sintético",
+    "stock": 14,
+    "calificacion": 4.4,
+    "imagen": "assets/images/nike-kobe-9-green-mint.png"
+  },
+  {
+    "id": 16,
+    "nombre": "Nike Kyrie 7 Purple",
+    "marca": "Nike",
+    "categoria": "Básquetbol",
+    "precio": 3999,
+    "moneda": "MXN",
+    "descripcion": "Diseño deportivo morado con detalles rosas y dorados.",
+    "colores": [
+      "Morado",
+      "Rosa"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Malla y material sintético",
+    "stock": 21,
+    "calificacion": 4.5,
+    "imagen": "assets/images/nike-kyrie-7-purple.png"
+  },
+  {
+    "id": 17,
+    "nombre": "Nike LeBron Chinese New Year",
+    "marca": "Nike",
+    "categoria": "Básquetbol",
+    "precio": 5499,
+    "moneda": "MXN",
+    "descripcion": "Diseño crema con bordados decorativos y agujetas rojas.",
+    "colores": [
+      "Crema",
+      "Rojo"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Textil tejido",
+    "stock": 28,
+    "calificacion": 4.6,
+    "imagen": "assets/images/nike-lebron-20-chinese-new-year.png"
+  },
+  {
+    "id": 18,
+    "nombre": "Nike Zoom Freak Burgundy",
+    "marca": "Nike",
+    "categoria": "Básquetbol",
+    "precio": 2799,
+    "moneda": "MXN",
+    "descripcion": "Silueta deportiva color vino con detalles gráficos.",
+    "colores": [
+      "Vino",
+      "Morado"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Textil y material sintético",
+    "stock": 11,
+    "calificacion": 4.7,
+    "imagen": "assets/images/nike-zoom-freak-5-burgundy.png"
+  },
+  {
+    "id": 19,
+    "nombre": "Vans Old Skool Black White",
+    "marca": "Vans",
+    "categoria": "Skateboarding",
+    "precio": 1299,
+    "moneda": "MXN",
+    "descripcion": "Diseño clásico con franja lateral blanca y suela de goma.",
+    "colores": [
+      "Negro",
+      "Blanco"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Lona y gamuza",
+    "stock": 18,
+    "calificacion": 4.8,
+    "imagen": "assets/images/vans-old-skool-black-white.png"
+  },
+  {
+    "id": 20,
+    "nombre": "Nike Air Force 1 Off-White Black White",
+    "marca": "Nike",
+    "categoria": "Ediciones especiales",
+    "precio": 13006,
+    "moneda": "MXN",
+    "descripcion": "Diseño negro con Swoosh blanco y etiqueta azul clara.",
+    "colores": [
+      "Negro",
+      "Blanco"
+    ],
+    "tallas": [
+      25,
+      25.5,
+      26,
+      26.5,
+      27,
+      27.5,
+      28,
+      28.5,
+      29
+    ],
+    "material": "Textil y material sintético",
+    "stock": 25,
+    "calificacion": 4.9,
+    "imagen": "assets/images/nike-air-force-1-off-white-black-white.png"
+  }
+]
