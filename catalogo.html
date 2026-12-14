@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SHOES X | Catálogo</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/catalogo.css" />
+    <script src="js/catalogo.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="index.html">SHOES X</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Inicio</a
+        ><a class="active" href="catalogo.html">Catálogo</a
+        ><a href="index.html#ofertas">Ofertas</a
+        ><a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="actions">
+        <a href="catalogo.html?favoritos=1">♡ Favoritos</a
+        ><a href="carrito.html">Carrito</a><a href="perfil.html">Perfil</a>
+      </div>
+    </header>
+    <main class="sx-catalog">
+      <p class="sx-crumb"><a href="index.html">Inicio</a> / Catálogo</p>
+      <h1 id="heading">Explora la colección</h1>
+      <p class="sx-muted">Encuentra tu próximo par.</p>
+      <div class="sx-layout">
+        <aside class="sx-filters">
+          <div class="sx-top">
+            <h2>Filtros</h2>
+            <button id="reset" type="button">Limpiar</button>
+          </div>
+          <label for="category">Categoría</label
+          ><select id="category">
+            <option value="">Todas</option></select
+          ><label for="brand">Marca</label
+          ><select id="brand">
+            <option value="">Todas</option></select
+          ><label for="size">Talla (MX)</label
+          ><select id="size">
+            <option value="">Todas</option></select
+          ><label for="min">Precio mínimo (MXN)</label
+          ><input
+            id="min"
+            type="number"
+            min="0"
+            placeholder="Sin mínimo"
+          /><label for="max">Precio máximo (MXN)</label
+          ><input
+            id="max"
+            type="number"
+            min="0"
+            placeholder="Sin máximo"
+          /><label class="sx-check"
+            ><input type="checkbox" id="fav" /> Solo favoritos</label
+          >
+        </aside>
+        <section class="sx-results">
+          <div class="sx-toolbar">
+            <input
+              type="search"
+              id="search"
+              aria-label="Buscar productos"
+              placeholder="Buscar sneakers, marcas…"
+            /><select id="sort" aria-label="Ordenar productos">
+              <option value="default">Relevancia</option>
+              <option value="asc">Menor precio</option>
+              <option value="desc">Mayor precio</option>
+              <option value="rating">Mejor calificación</option>
+              <option value="name">Nombre A–Z</option>
+            </select>
+          </div>
+          <p id="count" role="status" class="sx-muted">Cargando productos…</p>
+          <div id="notice" role="status"></div>
+          <div id="products" class="sx-grid"></div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a class="logo" href="index.html">SHOES X</a>
+      <p>Camina con estilo.</p>
+      <a href="contacto.html">Ayuda y soporte</a>
+      <p>© 2026 SHOES X · Proyecto académico</p>
+    </footer>
+  </body>
+</html>

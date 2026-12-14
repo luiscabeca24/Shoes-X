@@ -1,0 +1,53 @@
+@media (max-width: 1050px) {
+  .header {
+    flex-wrap: wrap;
+  }
+  .header nav,
+  .actions {
+    gap: 16px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero {
+    min-height: 350px;
+  }
+}
+@media (max-width: 560px) {
+  .header {
+    padding: 16px;
+    gap: 16px;
+  }
+  .header nav,
+  .actions {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .container {
+    margin-top: 16px;
+  }
+  .grid {
+    gap: 10px;
+  }
+  .categories a {
+    height: 135px;
+  }
+  .hero {
+    min-height: 300px;
+  }
+  .section-heading h2 {
+    font-size: 18px;
+  }
+  .product-info {
+    padding: 10px;
+  }
+  .product-info h3 {
+    font-size: 14px;
+  }
+  .price {
+    font-size: 16px;
+  }
+  .offers h2 {
+    font-size: 28px;
+  }
+}

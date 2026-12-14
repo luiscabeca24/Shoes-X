@@ -1,0 +1,100 @@
+
+/* Banners laterales de SHOES X */
+
+.banner-lateral {
+    position: absolute;
+    top: 110px;
+    bottom: 24px;
+    width: calc((100% - 1260px) / 2);
+    max-width: 280px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.banner-lateral-izquierdo {
+    left: 20px;
+}
+
+.banner-lateral-derecho {
+    right: 20px;
+}
+
+.banner-lateral img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+}
+
+body {
+    position: relative;
+}
+
+/* Ocultar laterales en pantallas pequeñas */
+
+@media (max-width: 1450px) {
+    .banner-lateral {
+        display: none;
+    }
+}
+
+/* Color de los banners laterales */
+aside img {
+    filter: saturate(1.35) contrast(1.08) brightness(1.12);
+}
+
+/* Color del banner principal */
+.hero {
+    filter: saturate(1.30) brightness(1.30) contrast(1.05);
+}
+
+/* Ampliación del banner principal */
+@media (min-width: 1451px) {
+    .hero {
+        width: calc(100% + 50px);
+        margin-left: -25px;
+        margin-right: -25px;
+    }
+}
+
+/* Color de las categorías */
+.categories img {
+    filter: saturate(1.35) brightness(1.15) contrast(1.05);
+}
+
+/* Color del banner de ofertas */
+.offers {
+    filter: saturate(1.25) brightness(1.12) contrast(1.05);
+}
+
+/* Reducir el brillo de los productos destacados */
+#destacados img {
+    filter: brightness(0.88);
+}
+
+.hero {
+    filter: none !important;
+}
+
+/* Color exclusivo de la imagen principal */
+.hero {
+    filter: none !important;
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    border-radius: inherit;
+    filter: saturate(1.35) brightness(1.35) contrast(1.05);
+    z-index: -1;
+}
+
+.hero > div {
+    position: relative;
+    z-index: 1;
+}
