@@ -36,6 +36,28 @@ function options(id, values) {
     $(id).append(option);
   }
 }
+
+function updateBrands() {
+  const category = $("category").value;
+  const previousBrand = $("brand").value;
+
+  const availableBrands = products
+    .filter((p) => !category || p.categoria === category)
+    .map((p) => p.marca);
+
+  $("brand").replaceChildren();
+
+  const all = element("option", "", "Todas");
+  all.value = "";
+  $("brand").append(all);
+
+  options("brand", availableBrands);
+
+  $("brand").value = availableBrands.includes(previousBrand)
+    ? previousBrand
+    : "";
+}
+
 function card(p) {
   const item = element("article", "sx-card");
   const href = `producto.html?id=${encodeURIComponent(p.id)}`;
@@ -138,10 +160,6 @@ async function init() {
       products.map((p) => p.categoria),
     );
     options(
-      "brand",
-      products.map((p) => p.marca),
-    );
-    options(
       "size",
       products.flatMap((p) => p.tallas || []),
     );
@@ -149,23 +167,29 @@ async function init() {
       (o) => normalize(o.value) === normalize(params.get("categoria")),
     );
     if (category) $("category").value = category.value;
+    updateBrands();
     $("fav").checked = params.get("favoritos") === "1";
     if (params.get("ofertas") === "1")
       $("notice").textContent =
         "Por ahora no hay descuentos configurados. Consulta la colección completa.";
     for (const id of ["search", "min", "max"])
       $(id).addEventListener("input", render);
-    for (const id of ["category", "brand", "size", "sort", "fav"])
-      $(id).addEventListener("change", render);
-    $("reset").addEventListener("click", () => {
-      for (const id of ["search", "min", "max", "category", "brand", "size"])
-        $(id).value = "";
-      $("sort").value = "default";
-      $("fav").checked = false;
-      $("notice").textContent = "";
-      history.replaceState(null, "", location.pathname);
-      render();
-    });
+      $("category").addEventListener("change", () => {
+        updateBrands();
+        render();
+      });
+      for (const id of ["brand", "size", "sort", "fav"])
+        $(id).addEventListener("change", render);
+        $("reset").addEventListener("click", () => {
+          for (const id of ["search", "min", "max", "category", "brand", "size"])
+          $(id).value = "";
+          $("sort").value = "default";
+          $("fav").checked = false;
+          $("notice").textContent = "";
+          history.replaceState(null, "", location.pathname);
+          updateBrands();
+          render();          
+        });
     window.addEventListener("storage", (e) => {
       if (e.key === key) render();
     });
