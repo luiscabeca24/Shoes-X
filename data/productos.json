@@ -1903,5 +1903,37 @@
         "calificacion":  4.8,
         "imagen":  "assets/images/adidas-harden-vol-8-pioneer.png",
         "descuento":  0
+    },
+    {
+        "id":  63,
+        "nombre":  "Nike Ja 3 Spooky Season",
+        "marca":  "Nike",
+        "categoria":  "Básquetbol",
+        "precio":  3199,
+        "moneda":  "MXN",
+        "descripcion":  "Edición inspirada en Halloween con exterior verde de textura tridimensional, suela verde neón translúcida, cordones marrones y Swoosh negro con detalles rosas. Incorpora amortiguación Hybrid ZoomX.",
+        "colores":  [
+                        "Verde",
+                        "Verde neón",
+                        "Marrón",
+                        "Negro",
+                        "Rosa"
+                    ],
+        "tallas":  [
+                       25,
+                       25.5,
+                       26,
+                       26.5,
+                       27,
+                       27.5,
+                       28,
+                       28.5,
+                       29
+                   ],
+        "material":  "Textil y material sintético",
+        "stock":  15,
+        "calificacion":  4.9,
+        "imagen":  "assets/images/nike-ja-3-spooky-season.png",
+        "descuento":  0
     }
 ]

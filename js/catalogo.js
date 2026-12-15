@@ -264,6 +264,16 @@ async function init() {
 
     offersOnly = $("category").value === "Ofertas";
     updateBrands();
+    const requestedBrand = params.get("marca");
+
+    if (requestedBrand) {
+        const brandOption = [...$("brand").options].find(
+            (o) => normalize(o.value) === normalize(requestedBrand)
+        );
+
+        if (brandOption) $("brand").value = brandOption.value;
+    }
+
     $("fav").checked = params.get("favoritos") === "1";
     if (params.get("ofertas") === "1")
       $("notice").textContent =

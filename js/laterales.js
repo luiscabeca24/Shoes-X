@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const izquierdo = document.createElement("aside");
 
@@ -6,10 +5,12 @@ document.addEventListener("DOMContentLoaded", () => {
         "banner-lateral banner-lateral-izquierdo";
 
     izquierdo.innerHTML = `
-        <img
-            src="assets/images/banner-lateral-golden-goose.png"
-            alt="Golden Goose"
-        >
+        <a href="catalogo.html?marca=Golden%20Goose">
+            <img
+                src="assets/images/banner-lateral-golden-goose.png"
+                alt="Explorar colección Golden Goose"
+            >
+        </a>
     `;
 
     const derecho = document.createElement("aside");
@@ -18,10 +19,12 @@ document.addEventListener("DOMContentLoaded", () => {
         "banner-lateral banner-lateral-derecho";
 
     derecho.innerHTML = `
-        <img
-            src="assets/images/lateral-basquetbol.png"
-            alt="Colección de básquetbol"
-        >
+        <a href="producto.html?id=63">
+            <img
+                src="assets/images/lateral-basquetbol.png"
+                alt="Nike Ja 3 Spooky Season"
+            >
+        </a>
     `;
 
     document.body.appendChild(izquierdo);
