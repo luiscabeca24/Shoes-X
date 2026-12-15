@@ -7,6 +7,7 @@ const money = new Intl.NumberFormat("es-MX", {
 const params = new URLSearchParams(location.search);
 const key = "shoesx-favoritos";
 let products = [];
+let offersOnly = params.get("ofertas") === "1";
 function favorites() {
   try {
     const list = JSON.parse(localStorage.getItem(key) || "[]");
@@ -37,12 +38,22 @@ function options(id, values) {
   }
 }
 
+function matchesCategory(p, category) {
+  if (!category) return true;
+
+  if (category === "Ofertas") {
+    return Number(p.descuento) > 0;
+  }
+
+  return p.categoria === category;
+}
+
 function updateBrands() {
   const category = $("category").value;
   const previousBrand = $("brand").value;
 
   const availableBrands = products
-    .filter((p) => !category || p.categoria === category)
+    .filter((p) => matchesCategory(p, category))
     .map((p) => p.marca);
 
   $("brand").replaceChildren();
@@ -56,6 +67,46 @@ function updateBrands() {
   $("brand").value = availableBrands.includes(previousBrand)
     ? previousBrand
     : "";
+}
+
+function finalPrice(p) {
+  const discount = Number(p.descuento) || 0;
+  return Math.round(Number(p.precio) * (100 - discount)) / 100;
+}
+
+function renderPrice(p) {
+  const discount = Number(p.descuento) || 0;
+
+  if (discount <= 0) {
+    return element("p", "sx-price", money.format(p.precio));
+  }
+
+  const container = element("div", "sx-offer-price");
+
+  const original = element(
+    "p",
+    "sx-original-price",
+    money.format(p.precio) + " MXN"
+  );
+
+  const row = element("div", "sx-offer-row");
+
+  const price = element(
+    "span",
+    "sx-discounted-price",
+    money.format(finalPrice(p))
+  );
+
+  const badge = element(
+    "span",
+    "sx-discount-badge",
+    `-${discount}% OFF`
+  );
+
+  row.append(price, badge);
+  container.append(original, row);
+
+  return container;
 }
 
 function card(p) {
@@ -101,38 +152,79 @@ function card(p) {
   info.append(
     element("p", "sx-brand", `${p.marca} · ${p.categoria}`),
     element("h3", "", p.nombre),
-    element("p", "sx-price", money.format(p.precio)),
+    renderPrice(p),
     element("p", "sx-rating", `★ ${p.calificacion} / 5`),
     detail,
   );
   item.append(photo, heart, info);
+
+  const destacados = rotarCatalogo(products)
+    .slice(0, 4)
+    .map(producto => Number(producto.id));
+
+  if (destacados.includes(Number(p.id))) {
+    const badge = element(
+      "span",
+      "sx-featured-badge",
+      "★ Destacado"
+    );
+
+    item.append(badge);
+  }
   return item;
 }
+const INTERVALO_CATALOGO = 3 * 60 * 60 * 1000;
+
+function periodoCatalogo() {
+  return Math.floor(Date.now() / INTERVALO_CATALOGO);
+}
+
+function rotarCatalogo(productos) {
+  let semilla = periodoCatalogo() >>> 0;
+
+  function aleatorio() {
+    semilla = (Math.imul(1664525, semilla) + 1013904223) >>> 0;
+    return semilla / 4294967296;
+  }
+
+  const lista = [...productos];
+
+  for (let i = lista.length - 1; i > 0; i--) {
+    const j = Math.floor(aleatorio() * (i + 1));
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+
+  return lista;
+}
+
+let ultimoPeriodoCatalogo = periodoCatalogo();
+
 function render() {
   const q = normalize($("search").value.trim());
   const min = $("min").value === "" ? 0 : Number($("min").value);
   const max = $("max").value === "" ? Infinity : Number($("max").value);
   const favs = favorites();
-  let list = products.filter(
+  let list = rotarCatalogo(products).filter(
     (p) =>
       (!q || normalize(`${p.nombre} ${p.marca} ${p.categoria}`).includes(q)) &&
-      (!$("category").value || p.categoria === $("category").value) &&
+      matchesCategory(p, $("category").value) &&
       (!$("brand").value || p.marca === $("brand").value) &&
       (!$("size").value ||
         p.tallas?.some((t) => Number(t) === Number($("size").value))) &&
-      p.precio >= min &&
-      p.precio <= max &&
+      finalPrice(p) >= min &&
+      finalPrice(p) <= max &&
+      (!offersOnly || Number(p.descuento) > 0) &&
       (!$("fav").checked || favs.includes(Number(p.id))),
   );
   const sort = $("sort").value;
-  if (sort === "asc") list.sort((a, b) => a.precio - b.precio);
-  if (sort === "desc") list.sort((a, b) => b.precio - a.precio);
+  if (sort === "asc") list.sort((a, b) => finalPrice(a) - finalPrice(b));
+  if (sort === "desc") list.sort((a, b) => finalPrice(b) - finalPrice(a));
   if (sort === "rating") list.sort((a, b) => b.calificacion - a.calificacion);
   if (sort === "name")
     list.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   $("heading").textContent = $("fav").checked
     ? "Tus favoritos"
-    : "Explora la colección";
+    : offersOnly ? "Ofertas especiales" : "Explora la colección";
   $("count").textContent = `${list.length} de ${products.length} productos`;
   $("products").replaceChildren(
     ...(list.length
@@ -157,7 +249,7 @@ async function init() {
     if (!Array.isArray(products)) throw Error("Formato de catálogo inválido");
     options(
       "category",
-      products.map((p) => p.categoria),
+      [...products.map((p) => p.categoria), "Ofertas"],
     );
     options(
       "size",
@@ -167,14 +259,39 @@ async function init() {
       (o) => normalize(o.value) === normalize(params.get("categoria")),
     );
     if (category) $("category").value = category.value;
+
+    if (offersOnly) $("category").value = "Ofertas";
+
+    offersOnly = $("category").value === "Ofertas";
     updateBrands();
     $("fav").checked = params.get("favoritos") === "1";
     if (params.get("ofertas") === "1")
       $("notice").textContent =
-        "Por ahora no hay descuentos configurados. Consulta la colección completa.";
+        "Descubre nuestros descuentos del 10% al 30%.";
     for (const id of ["search", "min", "max"])
       $(id).addEventListener("input", render);
       $("category").addEventListener("change", () => {
+         offersOnly = $("category").value === "Ofertas";
+
+         $("notice").textContent = offersOnly
+           ? "Descubre nuestros descuentos del 10% al 30%."
+           : "";
+
+         const url = new URL(location.href);
+
+         url.searchParams.delete("categoria");
+
+         if (offersOnly) {
+           url.searchParams.set("ofertas", "1");
+         } else {
+           url.searchParams.delete("ofertas");
+
+           if ($("category").value) {
+             url.searchParams.set("categoria", $("category").value);
+           }
+         }
+
+         history.replaceState(null, "", url);
         updateBrands();
         render();
       });
@@ -185,6 +302,7 @@ async function init() {
           $(id).value = "";
           $("sort").value = "default";
           $("fav").checked = false;
+          offersOnly = false;
           $("notice").textContent = "";
           history.replaceState(null, "", location.pathname);
           updateBrands();
@@ -201,3 +319,16 @@ async function init() {
   }
 }
 init();
+
+
+setInterval(() => {
+  const periodoActual = periodoCatalogo();
+
+  if (periodoActual !== ultimoPeriodoCatalogo) {
+    ultimoPeriodoCatalogo = periodoActual;
+
+    if (products.length > 0) {
+      render();
+    }
+  }
+}, 1000);

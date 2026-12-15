@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOES X | Detalles del producto</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/producto.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="product-header">
+        <div class="product-navbar">
+
+            <a href="index.html" class="product-logo">
+                SHOES X
+            </a>
+
+            <nav class="product-nav">
+                <a href="index.html">Inicio</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="catalogo.html?ofertas=1">Ofertas</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+
+            <div class="product-nav-actions">
+                <a href="catalogo.html?favoritos=1">♡ Favoritos</a>
+                <a href="carrito.html">Carrito</a>
+                <a href="perfil.html">Perfil</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="product-container">
+
+        <!-- NAVEGACIÓN -->
+        <div class="product-breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <a href="catalogo.html">Catálogo</a>
+            <span>/</span>
+            <span id="breadcrumb-name">Producto</span>
+        </div>
+
+        <a href="catalogo.html" class="product-back">
+            ← Volver al catálogo
+        </a>
+
+        <p id="product-error" role="alert" hidden></p>
+
+        <div id="product-content" hidden>
+
+            <!-- INFORMACIÓN PRINCIPAL -->
+            <section class="product-layout">
+
+                <!-- IMAGEN -->
+                <div class="product-gallery">
+                    <img id="product-image" alt="">
+                </div>
+
+                <!-- INFORMACIÓN DEL TENIS -->
+                <div class="product-information">
+
+                    <p id="product-brand-category"
+                       class="product-brand-category"></p>
+
+                    <div class="product-title-row">
+
+                        <h1 id="product-name"></h1>
+
+                        <div class="product-actions">
+
+                            <button id="favorite-button"
+                                    type="button"
+                                    aria-label="Agregar a favoritos"
+                                    aria-pressed="false">
+                                ♡
+                            </button>
+
+                            <button id="share-button"
+                                    type="button"
+                                    aria-label="Compartir producto">
+                                ↗
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="product-pricing" class="product-pricing">
+
+    <div class="product-price-details">
+
+        <p id="product-original-price"
+           class="product-original-price" hidden></p>
+
+        <p id="product-price"
+           class="product-price"></p>
+
+        <div id="product-rating"
+             class="product-rating"></div>
+
+        <div id="product-saving"
+             class="product-saving" hidden>
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 aria-hidden="true">
+                <path d="M3 3h8l10 10-8 8L3 11z"/>
+                <circle cx="7.5" cy="7.5" r="1"/>
+            </svg>
+
+            <span id="product-saving-text"></span>
+
+        </div>
+
+    </div>
+
+    <span id="product-discount"
+          class="product-discount" hidden></span>
+
+</div>
+
+                    <!-- TALLAS -->
+                    <div class="product-section">
+
+                        <div class="section-heading">
+                            <h2>Selecciona tu talla (MX)</h2>
+
+                            <button id="size-guide-button"
+                                    type="button">
+                                Guía de tallas
+                            </button>
+                        </div>
+
+                        <div id="product-sizes"
+                             class="product-sizes"></div>
+
+                        <p id="size-message"
+                           class="product-message"
+                           aria-live="polite"></p>
+
+                    </div>
+
+                    <!-- COLORES -->
+                    <div class="product-section">
+
+                        <h2>Paleta de colores</h2>
+
+                        <div id="product-colors"
+                             class="product-colors"></div>
+
+                    </div>
+
+                    <!-- STOCK -->
+                    <p id="product-stock"
+                       class="product-stock"></p>
+
+                    <!-- CANTIDAD Y CARRITO -->
+                    <div class="purchase-actions">
+
+                        <div class="quantity-selector">
+
+                            <button id="decrease-quantity"
+                                    type="button"
+                                    aria-label="Disminuir cantidad">
+                                −
+                            </button>
+
+                            <span id="product-quantity"
+                                  aria-live="polite">1</span>
+
+                            <button id="increase-quantity"
+                                    type="button"
+                                    aria-label="Aumentar cantidad">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button id="add-to-cart"
+                                class="add-to-cart"
+                                type="button">
+                            Agregar al carrito
+                        </button>
+
+                    </div>
+
+                    <!-- CONTACTO INDIVIDUAL -->
+                    <a id="product-contact"
+                       class="product-contact"
+                       href="contacto.html">
+
+                        Consultar sobre el producto
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- DESCRIPCIÓN -->
+            <section class="product-description">
+
+                <h2>Descripción del producto</h2>
+
+                <p id="product-description"></p>
+
+            </section>
+
+            <!-- OCHO CARACTERÍSTICAS -->
+            <section class="product-specifications">
+
+                <h2>Características del producto</h2>
+
+                <div class="specifications-grid">
+
+                    <!-- MARCA -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Marca</span>
+                            <strong id="spec-brand"></strong>
+                        </div>
+
+                        <img id="spec-brand-logo"
+                             class="brand-logo"
+                             alt=""
+                             hidden>
+
+                    </article>
+
+                    <!-- CATEGORÍA -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Categoría</span>
+                            <strong id="spec-category"></strong>
+                        </div>
+
+                        <div id="spec-category-icon"
+                             class="spec-icon"></div>
+
+                    </article>
+
+                    <!-- MATERIAL -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Material</span>
+                            <strong id="spec-material"></strong>
+                        </div>
+
+                    </article>
+
+                    <!-- PALETA DE COLORES -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Paleta de colores</span>
+                            <strong id="spec-colors"></strong>
+                        </div>
+
+                        <div id="spec-color-palette"
+                             class="spec-color-palette"></div>
+
+                    </article>
+
+                    <!-- PRECIO EN DÓLARES -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Precio en USD (aprox.)</span>
+                            <strong id="spec-usd"
+                                    class="spec-green"></strong>
+                        </div>
+
+                        <div class="spec-icon dollar-icon">
+                            <svg viewBox="0 0 80 42" aria-hidden="true">
+                                <rect x="2" y="3" width="76" height="36"
+                                    rx="5" stroke="white"
+                                    stroke-width="2" fill="none"/>
+
+                                <circle cx="40" cy="21" r="12"
+                                    stroke="#49b86a"
+                                    stroke-width="1.5" fill="none"/>
+
+                                    <text x="40" y="28"
+                                    text-anchor="middle"
+                                    font-size="22"
+                                    fill="#49b86a">$</text>
+
+                                    <path d="M8 10 H16 M64 32 H72"
+                                    stroke="white"
+                                    stroke-width="2"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                    </article>
+
+                    <!-- CALIFICACIÓN -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Calificación</span>
+                            <strong id="spec-rating"></strong>
+                        </div>
+
+                        <div id="spec-stars"
+                             class="spec-stars"></div>
+
+                    </article>
+
+                    <!-- DISPONIBILIDAD -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Disponibilidad</span>
+                            <strong id="spec-stock"></strong>
+                        </div>
+
+                    </article>
+
+                    <!-- TALLAS -->
+                    <article class="spec-card">
+
+                        <div>
+                            <span>Tallas (MX)</span>
+                            <strong id="spec-sizes"></strong>
+                        </div>
+
+                        <div class="spec-icon">↔</div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- GUÍA DE TALLAS -->
+        <dialog id="size-guide" class="size-guide">
+
+            <h2>Guía de tallas</h2>
+
+            <p>
+                Las tallas del catálogo están expresadas
+                en centímetros (MX).
+            </p>
+
+            <p>
+                Mide tu pie desde el talón hasta el dedo
+                más largo. Consulta la guía específica
+                del fabricante antes de elegir tu talla.
+            </p>
+
+            <form method="dialog">
+                <button type="submit">Cerrar</button>
+            </form>
+
+        </dialog>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="product-footer">
+
+        <a href="index.html" class="product-logo">
+            SHOES X
+        </a>
+
+        <p>Camina con estilo.</p>
+
+        <a href="contacto.html">Ayuda y soporte</a>
+
+        <p>© 2026 SHOES X · Proyecto académico</p>
+
+    </footer>
+
+    <script src="js/producto.js" defer></script>
+
+</body>
+</html>

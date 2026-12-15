@@ -247,3 +247,166 @@ footer a:hover {
     background: var(--green);
     border-color: var(--green);
 }
+
+/* ========================================
+   SHOES X - OFERTAS DEL CATALOGO
+======================================== */
+
+.sx-offer-price {
+    margin: 8px 0;
+}
+
+.sx-original-price {
+    color: #999999;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: line-through;
+    margin: 0 0 6px;
+}
+
+.sx-offer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sx-discounted-price {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #e51d2d;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.sx-discount-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #a51d29;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+
+/* ALINEACION DE PRODUCTOS DESTACADOS */
+
+#destacados .product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+#destacados .product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#destacados .product-info .btn {
+    margin-top: auto;
+}
+
+
+/* REFINAMIENTO VISUAL DE PRODUCTOS DESTACADOS */
+
+#destacados .product-info h3 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    min-height: 50px;
+}
+
+#destacados .sx-original-price {
+    font-size: 14px;
+}
+
+#destacados .price,
+#destacados .sx-discounted-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+#destacados .sx-discount-badge {
+    font-size: 13px;
+    padding: 6px 9px;
+}
+
+#destacados .rating {
+    font-size: 16px;
+}
+
+#destacados .product-info .btn {
+    font-size: 16px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: auto;
+    transition: 0.2s;
+}
+
+#destacados .product-info .btn:hover {
+    background: var(--accent);
+    color: #000000;
+}
+
+
+/* VERDE MODERADO EN BOTONES DE DETALLES */
+
+#destacados .product-info .btn,
+.sx-card .sx-detail {
+    color: #328c4c;
+    border-color: #328c4c;
+}
+
+#destacados .product-info .btn:hover,
+.sx-card .sx-detail:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000000;
+}
+
+
+/* ETIQUETAS DE PRODUCTOS DESTACADOS */
+
+.sx-card {
+    position: relative;
+}
+
+.sx-featured-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    background: #193c25;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+
+/* UNIFORMIDAD DE IMAGENES DESTACADAS */
+
+#destacados .product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
