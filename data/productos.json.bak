@@ -1,0 +1,1721 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  1,
+                      "nombre":  "Air Jordan 1 High Dior",
+                      "marca":  "Jordan",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  250582,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño de corte alto con monograma lateral y suela azul translúcida.",
+                      "colores":  [
+                                      "Gris",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y textil",
+                      "stock":  12,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/air-jordan-1-high-dior.png"
+                  },
+                  {
+                      "id":  2,
+                      "nombre":  "Air Jordan 1 Low Travis Scott Mocha",
+                      "marca":  "Jordan",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  49256,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta baja con Swoosh invertido y tonos tierra.",
+                      "colores":  [
+                                      "Café",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y gamuza",
+                      "stock":  19,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/air-jordan-1-low-travis-scott-mocha.png"
+                  },
+                  {
+                      "id":  3,
+                      "nombre":  "Air Jordan 4 Retro Thunder",
+                      "marca":  "Jordan",
+                      "categoria":  "Lifestyle",
+                      "precio":  8121,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño retro con detalles amarillos y amortiguación visible.",
+                      "colores":  [
+                                      "Negro",
+                                      "Amarillo"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Nobuk y malla",
+                      "stock":  26,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/air-jordan-4-retro-thunder.png"
+                  },
+                  {
+                      "id":  4,
+                      "nombre":  "Golden Goose Marathon Blue Black",
+                      "marca":  "Golden Goose",
+                      "categoria":  "Lifestyle",
+                      "precio":  12981,
+                      "moneda":  "MXN",
+                      "descripcion":  "Estética de running retro con estrella lateral.",
+                      "colores":  [
+                                      "Azul",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y gamuza",
+                      "stock":  9,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/golden-goose-marathon-blue-black.png"
+                  },
+                  {
+                      "id":  5,
+                      "nombre":  "Nike Air Force 1 Off-White Black MoMA",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  109318,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta negra con Swoosh plateado y etiqueta distintiva.",
+                      "colores":  [
+                                      "Negro",
+                                      "Plata"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel",
+                      "stock":  16,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-black-moma.png"
+                  },
+                  {
+                      "id":  6,
+                      "nombre":  "Nike Air Force 1 Off-White ComplexCon",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  226640,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño blanco con Swoosh metálico y detalles contrastantes.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Plata"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel",
+                      "stock":  23,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-complexcon.png"
+                  },
+                  {
+                      "id":  7,
+                      "nombre":  "Nike Air Force 1 Off-White Grey",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  35000,
+                      "moneda":  "MXN",
+                      "descripcion":  "Acabado gris monocromático con detalles de colaboración.",
+                      "colores":  [
+                                      "Gris"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel",
+                      "stock":  6,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-grey.png"
+                  },
+                  {
+                      "id":  8,
+                      "nombre":  "Nike Air Force 1 Off-White MCA Blue",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  27004.9,
+                      "moneda":  "MXN",
+                      "descripcion":  "Acabado azul intenso con Swoosh plateado y etiqueta roja.",
+                      "colores":  [
+                                      "Azul",
+                                      "Plata"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel",
+                      "stock":  13,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-mca-blue.png"
+                  },
+                  {
+                      "id":  9,
+                      "nombre":  "Nike Air Force 1 Off-White The Ten",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  36798,
+                      "moneda":  "MXN",
+                      "descripcion":  "Construcción de estética deconstruida y detalles translúcidos.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Crema"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y material sintético",
+                      "stock":  20,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-the-ten.png"
+                  },
+                  {
+                      "id":  10,
+                      "nombre":  "Nike Air Force 1 Off-White University Gold",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  29386,
+                      "moneda":  "MXN",
+                      "descripcion":  "Acabado amarillo con detalles metálicos.",
+                      "colores":  [
+                                      "Amarillo",
+                                      "Plata"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel",
+                      "stock":  27,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-university-gold.png"
+                  },
+                  {
+                      "id":  11,
+                      "nombre":  "Nike Air Force 1 Off-White Volt",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  12540,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño fluorescente con Swoosh negro contrastante.",
+                      "colores":  [
+                                      "Verde neón",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y material sintético",
+                      "stock":  10,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-volt.png"
+                  },
+                  {
+                      "id":  12,
+                      "nombre":  "Nike Book 1 Flagstaff",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  2920,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta baja verde con suela color goma.",
+                      "colores":  [
+                                      "Verde oscuro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  17,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/nike-book-1-flagstaff.png"
+                  },
+                  {
+                      "id":  13,
+                      "nombre":  "Nike Ja 3 Black Blue",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  2999,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño deportivo negro con detalles azules y metálicos.",
+                      "colores":  [
+                                      "Negro",
+                                      "Azul"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y material sintético",
+                      "stock":  24,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/nike-ja-3-black-blue.png"
+                  },
+                  {
+                      "id":  14,
+                      "nombre":  "Nike KD 18 Aunt Pearl",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  3999,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño deportivo rosa con motivos decorativos.",
+                      "colores":  [
+                                      "Rosa"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y material sintético",
+                      "stock":  7,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/nike-kd-18-aunt-pearl.png"
+                  },
+                  {
+                      "id":  15,
+                      "nombre":  "Nike Kobe 9 Green Mint",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  4499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta deportiva baja en tonos verde menta.",
+                      "colores":  [
+                                      "Verde menta"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y material sintético",
+                      "stock":  14,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/nike-kobe-9-green-mint.png"
+                  },
+                  {
+                      "id":  16,
+                      "nombre":  "Nike Kyrie 7 Purple",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  3999,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño deportivo morado con detalles rosas y dorados.",
+                      "colores":  [
+                                      "Morado",
+                                      "Rosa"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y material sintético",
+                      "stock":  21,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/nike-kyrie-7-purple.png"
+                  },
+                  {
+                      "id":  17,
+                      "nombre":  "Nike LeBron Chinese New Year",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  5499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño crema con bordados decorativos y agujetas rojas.",
+                      "colores":  [
+                                      "Crema",
+                                      "Rojo"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil tejido",
+                      "stock":  28,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/nike-lebron-20-chinese-new-year.png"
+                  },
+                  {
+                      "id":  18,
+                      "nombre":  "Nike Zoom Freak Burgundy",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  2799,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta deportiva color vino con detalles gráficos.",
+                      "colores":  [
+                                      "Vino",
+                                      "Morado"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y material sintético",
+                      "stock":  11,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/nike-zoom-freak-5-burgundy.png"
+                  },
+                  {
+                      "id":  19,
+                      "nombre":  "Vans Old Skool Black White",
+                      "marca":  "Vans",
+                      "categoria":  "Skateboarding",
+                      "precio":  1299,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño clásico con franja lateral blanca y suela de goma.",
+                      "colores":  [
+                                      "Negro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Lona y gamuza",
+                      "stock":  18,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/vans-old-skool-black-white.png"
+                  },
+                  {
+                      "id":  20,
+                      "nombre":  "Nike Air Force 1 Off-White Black White",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  13006,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño negro con Swoosh blanco y etiqueta azul clara.",
+                      "colores":  [
+                                      "Negro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y material sintético",
+                      "stock":  25,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/nike-air-force-1-off-white-black-white.png"
+                  },
+                  {
+                      "id":  21,
+                      "nombre":  "Nike Kobe 5 Protro Bruce Lee",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  8120,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta baja amarilla con detalles negros y rojos inspirados en Bruce Lee.",
+                      "colores":  [
+                                      "Amarillo",
+                                      "Negro",
+                                      "Rojo"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Sintético y malla",
+                      "stock":  15,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/nike-kobe-5-protro-bruce-lee.jpeg"
+                  },
+                  {
+                      "id":  22,
+                      "nombre":  "Nike Air Zoom GT Cut 1 Sabrina",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  11500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Calzado de cancha de perfil bajo con detalles en verde menta.",
+                      "colores":  [
+                                      "Verde menta",
+                                      "Gris"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y sintético",
+                      "stock":  22,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/nike-air-zoom-gt-cut-1-sabrina.jpeg"
+                  },
+                  {
+                      "id":  23,
+                      "nombre":  "Nike Kyrie 4 Confetti",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  8500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño multicolor asimétrico con motivos de confeti.",
+                      "colores":  [
+                                      "Multicolor"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y sintético",
+                      "stock":  6,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/nike-kyrie-4-confetti.jpeg"
+                  },
+                  {
+                      "id":  24,
+                      "nombre":  "ANTA KAI 1 Artist on Court",
+                      "marca":  "ANTA",
+                      "categoria":  "Básquetbol",
+                      "precio":  7964,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta de baloncesto con patrones gráficos y tonos morados.",
+                      "colores":  [
+                                      "Morado",
+                                      "Rosa"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y sintético",
+                      "stock":  13,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/anta-kai-1-artist-on-court.jpeg"
+                  },
+                  {
+                      "id":  25,
+                      "nombre":  "Nike Sabrina 2 Conductor",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  2999,
+                      "moneda":  "MXN",
+                      "descripcion":  "Modelo de perfil bajo con amortiguación para cambios de dirección.",
+                      "colores":  [
+                                      "Azul",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y sintético",
+                      "stock":  20,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/nike-sabrina-2-conductor.jpeg"
+                  },
+                  {
+                      "id":  26,
+                      "nombre":  "Nike Kobe 6 Protro Reverse Grinch",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  5949,
+                      "moneda":  "MXN",
+                      "descripcion":  "Exterior rojo de textura escamada con agujetas verdes.",
+                      "colores":  [
+                                      "Rojo",
+                                      "Verde"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Sintético y textil",
+                      "stock":  27,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/nike-kobe-6-reverse-grinch.jpeg"
+                  },
+                  {
+                      "id":  27,
+                      "nombre":  "Nike Kobe 9 Elite High Protro",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  5499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta de corte alto con cuello extendido y exterior tejido.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Multicolor"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil tejido y sintético",
+                      "stock":  11,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/nike-kobe-9-elite-high-protro.jpeg"
+                  },
+                  {
+                      "id":  28,
+                      "nombre":  "Nike Sabrina 2 Black Label",
+                      "marca":  "Nike",
+                      "categoria":  "Básquetbol",
+                      "precio":  8500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Edición de acabado oscuro con detalles contrastantes.",
+                      "colores":  [
+                                      "Negro",
+                                      "Crema"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Textil y sintético",
+                      "stock":  18,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/nike-sabrina-2-black-label.jpeg"
+                  },
+                  {
+                      "id":  29,
+                      "nombre":  "DC Court Graffik Black Red",
+                      "marca":  "DC",
+                      "categoria":  "Skateboarding",
+                      "precio":  1900,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta voluminosa con lengüeta acolchada y logotipo lateral.",
+                      "colores":  [
+                                      "Negro",
+                                      "Rojo"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y sintético",
+                      "stock":  25,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/dc-court-graffik-black-red.jpeg"
+                  },
+                  {
+                      "id":  30,
+                      "nombre":  "Nike SB Zoom Blazer Mid Cream Red",
+                      "marca":  "Nike",
+                      "categoria":  "Skateboarding",
+                      "precio":  2399,
+                      "moneda":  "MXN",
+                      "descripcion":  "Corte medio con Swoosh rojo y suela de goma.",
+                      "colores":  [
+                                      "Crema",
+                                      "Rojo"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  9,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/nike-sb-zoom-blazer-mid-cream-red.jpeg"
+                  },
+                  {
+                      "id":  31,
+                      "nombre":  "Vans Skate Half Cab Red Black",
+                      "marca":  "Vans",
+                      "categoria":  "Skateboarding",
+                      "precio":  1899,
+                      "moneda":  "MXN",
+                      "descripcion":  "Modelo de corte medio con paneles acolchados.",
+                      "colores":  [
+                                      "Rojo",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y lona",
+                      "stock":  16,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/vans-skate-half-cab-red-black.jpeg"
+                  },
+                  {
+                      "id":  32,
+                      "nombre":  "Nike SB Dunk Low Orange Lobster",
+                      "marca":  "Nike",
+                      "categoria":  "Skateboarding",
+                      "precio":  7480,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración Concepts con tonos naranja y detalles interiores a cuadros.",
+                      "colores":  [
+                                      "Naranja",
+                                      "Negro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  23,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/nike-sb-dunk-low-orange-lobster.jpeg"
+                  },
+                  {
+                      "id":  33,
+                      "nombre":  "Nike SB Air Max Ishod",
+                      "marca":  "Nike",
+                      "categoria":  "Skateboarding",
+                      "precio":  2499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta de skate con paneles transpirables y unidad Air.",
+                      "colores":  [
+                                      "Rojo",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y piel",
+                      "stock":  7,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/nike-sb-air-max-ishod.jpeg"
+                  },
+                  {
+                      "id":  34,
+                      "nombre":  "Converse CONS One Star Pro",
+                      "marca":  "Converse",
+                      "categoria":  "Skateboarding",
+                      "precio":  1799,
+                      "moneda":  "MXN",
+                      "descripcion":  "Perfil bajo con estrella lateral y suela de goma.",
+                      "colores":  [
+                                      "Negro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  14,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/converse-cons-one-star-pro.jpeg"
+                  },
+                  {
+                      "id":  35,
+                      "nombre":  "Nike SB Dunk Low Jarritos",
+                      "marca":  "Nike",
+                      "categoria":  "Skateboarding",
+                      "precio":  14500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración inspirada en los refrescos Jarritos.",
+                      "colores":  [
+                                      "Crema",
+                                      "Verde",
+                                      "Naranja"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Lona y piel",
+                      "stock":  21,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/nike-sb-dunk-low-jarritos.jpeg"
+                  },
+                  {
+                      "id":  36,
+                      "nombre":  "Nike SB Dunk Low Purple Lobster",
+                      "marca":  "Nike",
+                      "categoria":  "Skateboarding",
+                      "precio":  12712,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración Concepts con paneles morados y detalles a cuadros.",
+                      "colores":  [
+                                      "Morado",
+                                      "Negro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  28,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/nike-sb-dunk-low-purple-lobster.jpeg"
+                  },
+                  {
+                      "id":  37,
+                      "nombre":  "Vans Knu Skool Black White",
+                      "marca":  "Vans",
+                      "categoria":  "Skateboarding",
+                      "precio":  1699,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño retro de skate con franja lateral voluminosa.",
+                      "colores":  [
+                                      "Negro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y lona",
+                      "stock":  12,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/vans-knu-skool-black-white.jpeg"
+                  },
+                  {
+                      "id":  38,
+                      "nombre":  "Etnies Marana Black Gum",
+                      "marca":  "Etnies",
+                      "categoria":  "Skateboarding",
+                      "precio":  1790,
+                      "moneda":  "MXN",
+                      "descripcion":  "Calzado de skate con puntera reforzada y suela de goma.",
+                      "colores":  [
+                                      "Negro",
+                                      "Café"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  19,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/etnies-marana-black-gum.jpeg"
+                  },
+                  {
+                      "id":  39,
+                      "nombre":  "Air Jordan 4 SB Navy",
+                      "marca":  "Jordan",
+                      "categoria":  "Skateboarding",
+                      "precio":  8500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Adaptación de la silueta AJ4 para skate con detalles azul marino.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Azul marino"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y gamuza",
+                      "stock":  26,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/air-jordan-4-sb-navy.jpeg"
+                  },
+                  {
+                      "id":  40,
+                      "nombre":  "Nike SB Dunk Low Adobe",
+                      "marca":  "Nike",
+                      "categoria":  "Skateboarding",
+                      "precio":  2999,
+                      "moneda":  "MXN",
+                      "descripcion":  "Modelo de skate en tonos rojizos con suela de goma.",
+                      "colores":  [
+                                      "Rojo",
+                                      "Rosa"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y lona",
+                      "stock":  10,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/nike-sb-dunk-low-adobe.jpeg"
+                  },
+                  {
+                      "id":  41,
+                      "nombre":  "Adidas Forum 84 Low ADV",
+                      "marca":  "Adidas",
+                      "categoria":  "Skateboarding",
+                      "precio":  2499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta retro de corte bajo adaptada al skate.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Azul"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y sintético",
+                      "stock":  17,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/adidas-forum-84-low-adv.jpeg"
+                  },
+                  {
+                      "id":  42,
+                      "nombre":  "Adidas Campus ADV Black",
+                      "marca":  "Adidas",
+                      "categoria":  "Skateboarding",
+                      "precio":  2099,
+                      "moneda":  "MXN",
+                      "descripcion":  "Modelo de skate con tres franjas y puntera reforzada.",
+                      "colores":  [
+                                      "Negro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  24,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/adidas-campus-adv-black.jpeg"
+                  },
+                  {
+                      "id":  43,
+                      "nombre":  "Adidas Campus 00s Green",
+                      "marca":  "Adidas",
+                      "categoria":  "Lifestyle",
+                      "precio":  2299,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta urbana de proporciones amplias con tres franjas blancas.",
+                      "colores":  [
+                                      "Verde",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  8,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/adidas-campus-00s-green.jpeg"
+                  },
+                  {
+                      "id":  44,
+                      "nombre":  "Golden Goose Super-Star White Black",
+                      "marca":  "Golden Goose",
+                      "categoria":  "Lifestyle",
+                      "precio":  8400,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta de piel con estrella lateral y acabado envejecido.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y gamuza",
+                      "stock":  15,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/golden-goose-super-star-white-black.jpeg"
+                  },
+                  {
+                      "id":  45,
+                      "nombre":  "Air Jordan 4 University Blue",
+                      "marca":  "Jordan",
+                      "categoria":  "Lifestyle",
+                      "precio":  15800,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño retro con paneles azul universitario y detalles moteados.",
+                      "colores":  [
+                                      "Azul",
+                                      "Gris",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y malla",
+                      "stock":  22,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/air-jordan-4-university-blue.jpeg"
+                  },
+                  {
+                      "id":  46,
+                      "nombre":  "Adidas Handball Spezial Light Blue",
+                      "marca":  "Adidas",
+                      "categoria":  "Lifestyle",
+                      "precio":  2499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta clásica de cancha cubierta con suela de goma.",
+                      "colores":  [
+                                      "Azul claro",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  6,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/adidas-handball-spezial-light-blue.jpeg"
+                  },
+                  {
+                      "id":  47,
+                      "nombre":  "New Balance 550 White Green",
+                      "marca":  "New Balance",
+                      "categoria":  "Lifestyle",
+                      "precio":  2699,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño retro de baloncesto adaptado al uso cotidiano.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Verde"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y sintético",
+                      "stock":  13,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/new-balance-550-white-green.jpeg"
+                  },
+                  {
+                      "id":  48,
+                      "nombre":  "Puma Speedcat OG Red",
+                      "marca":  "Puma",
+                      "categoria":  "Lifestyle",
+                      "precio":  2199,
+                      "moneda":  "MXN",
+                      "descripcion":  "Perfil bajo inspirado en el automovilismo.",
+                      "colores":  [
+                                      "Rojo",
+                                      "Blanco"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  20,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/puma-speedcat-og-red.jpeg"
+                  },
+                  {
+                      "id":  49,
+                      "nombre":  "ASICS GEL-KAYANO 14 Cream Black",
+                      "marca":  "ASICS",
+                      "categoria":  "Lifestyle",
+                      "precio":  3799,
+                      "moneda":  "MXN",
+                      "descripcion":  "Estética de running retro con capas y amortiguación GEL.",
+                      "colores":  [
+                                      "Crema",
+                                      "Negro",
+                                      "Plata"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y sintético",
+                      "stock":  27,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/asics-gel-kayano-14-cream-black.jpeg"
+                  },
+                  {
+                      "id":  50,
+                      "nombre":  "New Balance 2002R Protection Pack",
+                      "marca":  "New Balance",
+                      "categoria":  "Lifestyle",
+                      "precio":  5500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta running con paneles de bordes irregulares.",
+                      "colores":  [
+                                      "Gris"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y malla",
+                      "stock":  11,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/new-balance-2002r-protection-pack.jpeg"
+                  },
+                  {
+                      "id":  51,
+                      "nombre":  "Nike Air Max Plus Sunset",
+                      "marca":  "Nike",
+                      "categoria":  "Lifestyle",
+                      "precio":  4499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño con degradado cálido y estructuras laterales onduladas.",
+                      "colores":  [
+                                      "Naranja",
+                                      "Amarillo",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla y sintético",
+                      "stock":  18,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/nike-air-max-plus-sunset.jpeg"
+                  },
+                  {
+                      "id":  52,
+                      "nombre":  "Air Jordan 1 High Lost \u0026 Found",
+                      "marca":  "Jordan",
+                      "categoria":  "Lifestyle",
+                      "precio":  5998.8,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta Chicago de corte alto con acabado envejecido.",
+                      "colores":  [
+                                      "Rojo",
+                                      "Blanco",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel",
+                      "stock":  25,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/air-jordan-1-high-lost-and-found.jpeg"
+                  },
+                  {
+                      "id":  53,
+                      "nombre":  "Nike Dunk Low Cacao Wow",
+                      "marca":  "Nike",
+                      "categoria":  "Lifestyle",
+                      "precio":  3258,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño clásico de corte bajo en tonos chocolate.",
+                      "colores":  [
+                                      "Café",
+                                      "Crema"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel",
+                      "stock":  9,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/nike-dunk-low-cacao-wow.jpeg"
+                  },
+                  {
+                      "id":  54,
+                      "nombre":  "Adidas Gazelle Indoor Burgundy",
+                      "marca":  "Adidas",
+                      "categoria":  "Lifestyle",
+                      "precio":  2499,
+                      "moneda":  "MXN",
+                      "descripcion":  "Silueta retro con franjas rosas y suela de goma translúcida.",
+                      "colores":  [
+                                      "Vino",
+                                      "Rosa"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y textil",
+                      "stock":  16,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/adidas-gazelle-indoor-burgundy.jpeg"
+                  },
+                  {
+                      "id":  55,
+                      "nombre":  "Adidas Yeezy 700 Wave Runner",
+                      "marca":  "Adidas",
+                      "categoria":  "Lifestyle",
+                      "precio":  8500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Diseño voluminoso con paneles superpuestos y acentos naranja.",
+                      "colores":  [
+                                      "Gris",
+                                      "Negro",
+                                      "Naranja"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Malla, gamuza y piel",
+                      "stock":  23,
+                      "calificacion":  4.9,
+                      "imagen":  "assets/images/adidas-yeezy-700-wave-runner.jpeg"
+                  },
+                  {
+                      "id":  56,
+                      "nombre":  "Adidas x Bad Bunny Forum Low First Café",
+                      "marca":  "Adidas",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  12500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración con Bad Bunny inspirada en el café y cierre de hebilla.",
+                      "colores":  [
+                                      "Café",
+                                      "Crema"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y gamuza",
+                      "stock":  7,
+                      "calificacion":  4.3,
+                      "imagen":  "assets/images/adidas-bad-bunny-forum-low-first-cafe.jpeg"
+                  },
+                  {
+                      "id":  57,
+                      "nombre":  "Nike SB Dunk Low Ben \u0026 Jerry\u0027s Chunky Dunky",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  16167,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración con Ben \u0026 Jerry\u0027s de estética multicolor.",
+                      "colores":  [
+                                      "Azul",
+                                      "Verde",
+                                      "Amarillo",
+                                      "Blanco",
+                                      "Negro"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y textil",
+                      "stock":  14,
+                      "calificacion":  4.4,
+                      "imagen":  "assets/images/nike-sb-dunk-low-chunky-dunky.jpeg"
+                  },
+                  {
+                      "id":  58,
+                      "nombre":  "Air Jordan 4 KAWS Grey",
+                      "marca":  "Jordan",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  60200,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración con KAWS de acabado gris y detalles gráficos.",
+                      "colores":  [
+                                      "Gris"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza",
+                      "stock":  21,
+                      "calificacion":  4.5,
+                      "imagen":  "assets/images/air-jordan-4-kaws-grey.jpeg"
+                  },
+                  {
+                      "id":  59,
+                      "nombre":  "Air Jordan 4 Union LA Guava Ice",
+                      "marca":  "Jordan",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  20000,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración Union LA con tonos pastel y estética retro.",
+                      "colores":  [
+                                      "Rosa",
+                                      "Azul",
+                                      "Crema"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y malla",
+                      "stock":  28,
+                      "calificacion":  4.6,
+                      "imagen":  "assets/images/air-jordan-4-union-la-guava-ice.jpeg"
+                  },
+                  {
+                      "id":  60,
+                      "nombre":  "New Balance 2002R Salehe Bembury",
+                      "marca":  "New Balance",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  11500,
+                      "moneda":  "MXN",
+                      "descripcion":  "Colaboración Peace Be The Journey inspirada en paisajes naturales.",
+                      "colores":  [
+                                      "Naranja",
+                                      "Azul",
+                                      "Amarillo"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Gamuza y malla",
+                      "stock":  12,
+                      "calificacion":  4.7,
+                      "imagen":  "assets/images/new-balance-2002r-salehe-bembury.jpeg"
+                  },
+                  {
+                      "id":  61,
+                      "nombre":  "Nike Dunk Low Off-White Lot 1",
+                      "marca":  "Nike",
+                      "categoria":  "Ediciones especiales",
+                      "precio":  24704.4,
+                      "moneda":  "MXN",
+                      "descripcion":  "Edición Off-White con cordones adicionales y estética deconstruida.",
+                      "colores":  [
+                                      "Blanco",
+                                      "Plata",
+                                      "Amarillo"
+                                  ],
+                      "tallas":  [
+                                     25,
+                                     25.5,
+                                     26,
+                                     26.5,
+                                     27,
+                                     27.5,
+                                     28,
+                                     28.5,
+                                     29
+                                 ],
+                      "material":  "Piel y textil",
+                      "stock":  19,
+                      "calificacion":  4.8,
+                      "imagen":  "assets/images/nike-dunk-low-off-white-lot-1.jpeg"
+                  }
+              ],
+    "Count":  61
+}
