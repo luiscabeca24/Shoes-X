@@ -1,0 +1,630 @@
+const categoryIcons = {
+    "Básquetbol": "🏀",
+    "Skateboarding": "🛹",
+    "Lifestyle": "👟",
+    "Ediciones especiales": "💎"
+};
+
+
+/* ========================================
+   SHOES X - CARRITO
+   VERSION DE PRUEBA VISUAL
+======================================== */
+
+const cartMoney = new Intl.NumberFormat("es-MX", {
+    style: "currency",
+    currency: "MXN"
+});
+
+const SHIPPING_COST = 300;
+
+
+
+function cartFinalPrice(product) {
+    const discount = Number(product.descuento) || 0;
+
+    return Math.round(
+        Number(product.precio) * (100 - discount)
+    ) / 100;
+}
+
+function cartElement(tag, className, content) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (content !== undefined) element.textContent = content;
+
+    return element;
+}
+
+function createCartItem(product, item) {
+
+    const card = cartElement("article", "cart-item");
+
+    const imageLink = cartElement("a", "cart-item-image");
+    imageLink.href = `producto.html?id=${product.id}`;
+
+    const image = document.createElement("img");
+    image.src = product.imagen;
+    image.alt = product.nombre;
+    imageLink.append(image);
+
+    const details = cartElement("div", "cart-item-details");
+
+    const brand = cartElement(
+        "span", "cart-item-brand", product.marca
+    );
+
+    const name = cartElement(
+        "a", "cart-item-name", product.nombre
+    );
+
+    name.href = imageLink.href;
+
+    const colors = Array.isArray(product.colores)
+        ? product.colores.join(", ")
+        : product.colores;
+
+    const meta = cartElement(
+        "p",
+        "cart-item-meta",
+        `Talla: ${item.size} MX | Color: ${colors}`
+    );
+
+    const priceBox = document.createElement("div");
+    const priceRow = cartElement("div", "cart-price-row");
+
+    const discount = Number(product.descuento) || 0;
+
+    const price = cartElement(
+        "span",
+        "cart-price",
+        cartMoney.format(cartFinalPrice(product))
+    );
+
+    if (discount > 0) {
+
+        const original = cartElement(
+            "div",
+            "cart-original-price",
+            cartMoney.format(product.precio)
+        );
+
+        price.classList.add("cart-price-offer");
+
+        const badge = cartElement(
+            "span",
+            "sx-discount-badge",
+            `-${discount}% OFF`
+        );
+
+        priceBox.append(original);
+        priceRow.append(price, badge);
+
+    } else {
+        priceRow.append(price);
+    }
+
+    priceBox.append(priceRow);
+
+    const quantity = cartElement("div", "cart-quantity");
+
+    const minus = cartElement("button", "", "−");
+    const number = cartElement("span", "", item.quantity);
+    const plus = cartElement("button", "", "+");
+
+    minus.type = "button";
+    plus.type = "button";
+
+    minus.setAttribute("aria-label", "Disminuir cantidad");
+    plus.setAttribute("aria-label", "Aumentar cantidad");
+
+    minus.disabled = item.quantity <= 1;
+
+    plus.disabled = item.quantity >= Number(product.stock);
+
+    async function changeQuantity(change) {
+
+        if (changeQuantity.busy) return;
+
+        const newQuantity = item.quantity + change;
+
+        if (newQuantity < 1) return;
+
+        changeQuantity.busy = true;
+
+        minus.disabled = true;
+        plus.disabled = true;
+
+        try {
+
+            await ShoesXDB.updateCartQuantity(
+                product.id,
+                item.size,
+                newQuantity,
+                product.stock
+            );
+
+            await loadCart();
+
+        } catch (error) {
+
+            alert(error.message);
+
+            console.error(error);
+
+        } finally {
+
+            changeQuantity.busy = false;
+
+            minus.disabled = item.quantity <= 1;
+
+            plus.disabled =
+                item.quantity >= Number(product.stock);
+        }
+    }
+
+    minus.addEventListener("click", () => {
+        changeQuantity(-1);
+    });
+
+    plus.addEventListener("click", () => {
+        changeQuantity(1);
+    });
+
+    quantity.append(minus, number, plus);
+
+    details.append(
+        brand,
+        name,
+        meta,
+        priceBox,
+        quantity
+    );
+
+    const actions = cartElement("div", "cart-item-actions");
+    const remove = cartElement("button", "cart-remove");
+
+    remove.type = "button";
+    remove.setAttribute("aria-label", "Eliminar producto");
+
+    remove.innerHTML = `
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M3 6h18"/>
+            <path d="M8 6V4h8v2"/>
+            <path d="M5 6l1 15h12l1-15"/>
+            <path d="M10 10v7M14 10v7"/>
+        </svg>
+    `;
+
+    remove.addEventListener("click", async () => {
+
+        if (remove.disabled) return;
+
+        remove.disabled = true;
+
+        try {
+
+            await ShoesXDB.removeFromCart(
+                product.id,
+                item.size
+            );
+
+            await loadCart();
+
+        } catch (error) {
+
+            alert("No se pudo eliminar el producto.");
+            console.error(error);
+
+        } finally {
+
+            remove.disabled = false;
+        }
+    });
+
+    actions.append(remove);
+
+    const category = cartElement("div", "cart-item-category");
+
+    const categoryName = cartElement(
+        "span",
+        "cart-category-name",
+        product.categoria
+    );
+
+    const categoryIcon = cartElement(
+        "span",
+        "cart-category-icon",
+        categoryIcons[product.categoria] || "👟"
+    );
+
+    category.append(categoryName, categoryIcon);
+
+    card.append(imageLink, details, actions, category);
+
+    return card;
+}
+
+async function loadCart() {
+
+    const container = document.getElementById("cart-items");
+
+    try {
+
+        const response = await fetch("data/productos.json");
+
+        if (!response.ok) {
+            throw new Error("No se pudo cargar el catalogo.");
+        }
+
+        const products = await response.json();
+
+        let subtotal = 0;
+        let savings = 0;
+        let units = 0;
+
+        container.replaceChildren();
+
+        const breakdown = document.getElementById("cart-breakdown");
+        breakdown.replaceChildren();
+
+        const cartItems = await ShoesXDB.getCart();
+
+        for (const item of cartItems) {
+
+            const product = products.find(
+                p => Number(p.id) === item.productId
+            );
+
+            if (!product) continue;
+
+            const finalPrice = cartFinalPrice(product);
+
+            subtotal += finalPrice * item.quantity;
+
+            savings += (
+                Number(product.precio) - finalPrice
+            ) * item.quantity;
+
+            units += item.quantity;
+
+            breakdown.append(
+                createBreakdownItem(product, item)
+            );
+
+            container.append(
+                createCartItem(product, item)
+            );
+        }
+
+        const shipping = units > 0 ? SHIPPING_COST + (units * 50) : 0;
+
+        document.getElementById("cart-count").textContent =
+            `${units} productos en tu carrito`;
+
+        document.getElementById("cart-subtotal").textContent =
+            cartMoney.format(subtotal);
+
+        document.getElementById("cart-shipping").textContent =
+            cartMoney.format(shipping);
+
+        document.getElementById("cart-savings").textContent =
+            cartMoney.format(savings);
+
+        currentSubtotal = subtotal;
+        currentShipping = shipping;
+
+        updateEmptyCartState(units);
+
+        updateCouponTotal();
+
+    } catch (error) {
+
+        container.textContent = "No se pudieron cargar los productos.";
+        console.error(error);
+
+    }
+}
+
+loadCart();
+
+
+/* ========================================
+   SHOES X - CUPONES PROMOCIONALES
+======================================== */
+
+let activeCoupon = null;
+let currentSubtotal = 0;
+let currentShipping = 0;
+
+function updateCouponTotal() {
+
+    /* LIMPIAR CUPONES CUANDO EL CARRITO ESTA VACIO */
+
+    if (currentSubtotal <= 0) {
+        activeCoupon = null;
+
+        sessionStorage.removeItem("shoesx-coupon");
+
+        document.getElementById("coupon").value = "";
+        document.getElementById("coupon-message").textContent = "";
+    }
+
+    const percentage = activeCoupon
+        ? Number(activeCoupon.descuento)
+        : 0;
+
+    const discount = Math.round(
+        currentSubtotal * percentage
+    ) / 100;
+
+    const total = Math.round(
+        (currentSubtotal - discount + currentShipping) * 100
+    ) / 100;
+
+    document.getElementById("cart-total").textContent =
+        cartMoney.format(total);
+
+    document.getElementById("coupon-discount").textContent =
+        "-" + cartMoney.format(discount);
+
+    document.getElementById("coupon-discount-row").hidden =
+        !activeCoupon || currentSubtotal <= 0;
+
+    document.getElementById("coupon-active").hidden =
+        !activeCoupon;
+
+    document.getElementById("coupon-active-text").textContent =
+        activeCoupon
+            ? `✓ Cupon aplicado: ${percentage}% OFF`
+            : "";
+}
+
+function couponMessage(text, type) {
+
+    const message = document.getElementById("coupon-message");
+
+    message.textContent = text;
+    message.className = `coupon-message ${type}`;
+}
+
+async function applyCoupon() {
+
+    const input = document.getElementById("coupon");
+    const button = document.getElementById("coupon-apply");
+
+    const code = input.value.trim();
+
+    if (currentSubtotal <= 0) {
+        couponMessage("Tu carrito esta vacio.", "error");
+        return;
+    }
+
+    if (!/^\d{4}-\d{4}-\d{4}-\d{4}$/.test(code)) {
+        couponMessage("Introduce un codigo valido de 16 digitos.", "error");
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch("data/cupones.json");
+
+        if (!response.ok) {
+            throw new Error("No se pudieron verificar los cupones.");
+        }
+
+        const coupons = await response.json();
+
+        const coupon = coupons.find(c =>
+            c.codigo === code &&
+            c.activo === true &&
+            [10,20,30,40,50,60,70,80,90].includes(Number(c.descuento))
+        );
+
+        if (!coupon) {
+            couponMessage("Codigo incorrecto o no disponible.", "error");
+            return;
+        }
+
+        activeCoupon = coupon;
+
+        sessionStorage.setItem("shoesx-coupon", coupon.codigo);
+
+        input.value = "";
+
+        couponMessage("Codigo aplicado correctamente.", "success");
+
+        updateCouponTotal();
+
+    } catch (error) {
+
+        couponMessage("No se pudo verificar el codigo.", "error");
+        console.error(error);
+
+    } finally {
+
+        button.disabled = false;
+    }
+}
+
+function removeCoupon() {
+
+    activeCoupon = null;
+
+    sessionStorage.removeItem("shoesx-coupon");
+
+    couponMessage("Codigo promocional retirado.", "success");
+
+    updateCouponTotal();
+}
+
+async function restoreCoupon() {
+
+    const savedCode = sessionStorage.getItem("shoesx-coupon");
+
+    if (!savedCode) return;
+
+    try {
+
+        const response = await fetch("data/cupones.json");
+
+        if (!response.ok) return;
+
+        const coupons = await response.json();
+
+        activeCoupon = coupons.find(c =>
+            c.codigo === savedCode &&
+            c.activo === true &&
+            [10,20,30,40,50,60,70,80,90].includes(Number(c.descuento))
+        ) || null;
+
+        if (!activeCoupon) {
+            sessionStorage.removeItem("shoesx-coupon");
+        }
+
+        updateCouponTotal();
+
+    } catch (error) {
+
+        console.error(error);
+    }
+}
+
+document.getElementById("coupon-apply")
+    .addEventListener("click", applyCoupon);
+
+document.getElementById("coupon-remove")
+    .addEventListener("click", removeCoupon);
+
+document.getElementById("coupon")
+    .addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+            applyCoupon();
+        }
+    });
+
+restoreCoupon();
+
+
+/* DESGLOSE INDIVIDUAL DEL SUBTOTAL */
+
+function createBreakdownItem(product, item) {
+
+    const row = cartElement("div", "cart-breakdown-row");
+
+    const name = cartElement(
+        "span",
+        "cart-breakdown-name",
+        product.nombre
+    );
+
+    if (item.quantity > 1) {
+
+        const quantity = cartElement(
+            "span",
+            "cart-breakdown-quantity",
+            ` × ${item.quantity}`
+        );
+
+        name.append(quantity);
+    }
+
+    name.title = product.nombre;
+
+    const line = cartElement(
+        "span",
+        "cart-breakdown-line"
+    );
+
+    const price = cartElement(
+        "span",
+        "cart-breakdown-price",
+        cartMoney.format(
+            cartFinalPrice(product) * item.quantity
+        )
+    );
+
+    row.append(name, line, price);
+
+    return row;
+}
+
+
+/* INTERFAZ DEL CARRITO VACIO */
+
+function renderEmptyCart() {
+
+    const container = document.getElementById("cart-items");
+
+    container.innerHTML = `
+        <section class="cart-empty-state">
+
+            <div class="cart-empty-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+                </svg>
+            </div>
+
+            <h2>Tu carrito está vacío</h2>
+
+            <p>
+                Tu próximo par de sneakers te está esperando.
+                Explora nuestra colección y encuentra tu estilo.
+            </p>
+
+            <div class="cart-empty-actions">
+                <a class="cart-empty-primary" href="catalogo.html">
+                    Explorar catálogo
+                </a>
+
+                <a class="cart-empty-secondary"
+                   href="catalogo.html?favoritos=1">
+                    Ver favoritos
+                </a>
+            </div>
+
+        </section>
+    `;
+}
+
+function updateEmptyCartState(units) {
+
+    const empty = units === 0;
+
+    document.getElementById("empty-cart-banner").hidden = !empty;
+
+    document.querySelector(".cart-checkout").disabled = empty;
+    document.querySelector(".cart-edit").disabled = empty;
+
+    document.getElementById("coupon").disabled = empty;
+    document.getElementById("coupon-apply").disabled = empty;
+
+    document.querySelector(".cart-continue").hidden = empty;
+
+    document.getElementById("cart-count").textContent =
+        units === 1
+            ? "1 producto en tu carrito"
+            : `${units} productos en tu carrito`;
+
+    if (empty) {
+        renderEmptyCart();
+    }
+}

@@ -1,3 +1,29 @@
+
+/* PRODUCTO DESTACADO DINAMICO */
+
+function actualizarProductoDestacado(products) {
+    const periodo = Math.floor(Date.now() / (3 * 60 * 60 * 1000));
+    let semilla = periodo >>> 0;
+
+    function aleatorio() {
+        semilla = (Math.imul(1664525, semilla) + 1013904223) >>> 0;
+        return semilla / 4294967296;
+    }
+
+    const lista = [...products];
+
+    for (let i = lista.length - 1; i > 0; i--) {
+        const j = Math.floor(aleatorio() * (i + 1));
+        [lista[i], lista[j]] = [lista[j], lista[i]];
+    }
+
+    const destacados = lista.slice(0, 4)
+        .map(p => Number(p.id));
+
+    $("product-featured").hidden =
+        !destacados.includes(Number(product.id));
+}
+
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -418,29 +444,54 @@ function renderSpecifications() {
 ======================================== */
 
 function initCart() {
-    $("add-to-cart").addEventListener("click", () => {
-        if (selectedSize === null) {
-            $("size-message").textContent =
-                "Selecciona una talla antes de continuar.";
 
+    const button = $("add-to-cart");
+    const message = $("size-message");
+
+    button.addEventListener("click", async () => {
+
+        message.textContent = "";
+
+        if (selectedSize === null) {
+            message.textContent =
+                "Selecciona una talla antes de continuar.";
             return;
         }
 
         if (quantity > Number(product.stock)) {
-            $("size-message").textContent =
+            message.textContent =
                 "No hay suficientes unidades disponibles.";
-
             return;
         }
 
-        alert(
-            `Producto seleccionado:\n\n` +
-            `${product.nombre}\n` +
-            `Talla: ${selectedSize} MX\n` +
-            `Cantidad: ${quantity}\n` +
-            `Total: ${mxn.format(getFinalPrice() * quantity)}\n\n` +
-            `El carrito se conectará en la siguiente etapa.`
-        );
+        const originalText = button.textContent;
+
+        button.disabled = true;
+
+        try {
+
+            await ShoesXDB.addToCart(
+                product.id,
+                selectedSize,
+                quantity,
+                product.stock
+            );
+
+            button.textContent = "Producto agregado";
+
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.disabled = false;
+            }, 1500);
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            button.textContent = originalText;
+            button.disabled = false;
+
+            console.error(error);
+        }
     });
 }
 
@@ -574,6 +625,21 @@ async function init() {
         }
 
         renderProduct();
+
+        actualizarProductoDestacado(products);
+
+        let ultimoPeriodoProducto =
+            Math.floor(Date.now() / (3 * 60 * 60 * 1000));
+
+        setInterval(() => {
+            const periodoActual =
+                Math.floor(Date.now() / (3 * 60 * 60 * 1000));
+
+            if (periodoActual !== ultimoPeriodoProducto) {
+                ultimoPeriodoProducto = periodoActual;
+                actualizarProductoDestacado(products);
+            }
+        }, 1000);
 
     } catch (error) {
         $("product-error").textContent = error.message;

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi carrito | SHOES X</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/carrito.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/database.js" defer></script>
+    <script src="js/carrito.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+      <a class="logo" href="index.html">SHOES X</a>
+      <nav aria-label="Principal">
+        <a class="active" href="index.html">Inicio</a
+        ><a href="catalogo.html">Catálogo</a><a href="catalogo.html?ofertas=1">Ofertas</a
+        ><a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="actions">
+        <a href="catalogo.html?favoritos=1">♡ Favoritos</a
+        ><a href="carrito.html">Carrito</a><a href="perfil.html">Perfil</a>
+      </div>
+    </header>
+
+    <main class="cart-page">
+
+        <div class="cart-breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <span>Mi carrito</span>
+        </div>
+
+        <div class="cart-heading">
+            <div>
+                <h1>Mi carrito</h1>
+                <p id="cart-count">2 productos en tu carrito</p>
+            </div>
+
+            <button class="cart-edit">Editar carrito</button>
+        </div>
+
+        <section class="cart-layout">
+
+            <div class="cart-products">
+
+                <div id="cart-items"></div>
+
+                <a class="cart-continue" href="catalogo.html">
+                    ← Continuar comprando
+                </a>
+
+            </div>
+
+            <aside class="cart-summary">
+
+                <h2>Resumen del pedido</h2>
+
+                <div class="cart-coupon">
+                    <label for="coupon">Código de descuento</label>
+
+                    <div class="cart-coupon-row">
+                        <input
+                            id="coupon"
+                            type="text"
+                            placeholder="Introduce tu código"
+                        >
+                        <button id="coupon-apply" type="button">Aplicar</button>
+                    </div>
+                </div>
+
+                <div id="coupon-message" class="coupon-message" role="status"></div>
+
+                <div id="coupon-active" class="coupon-active" hidden>
+                    <span id="coupon-active-text"></span>
+                    <button id="coupon-remove" type="button">Quitar</button>
+                </div>
+
+                <div class="cart-totals">
+
+                    <div class="cart-total-row">
+                        <span>Subtotal</span>
+                        <strong id="cart-subtotal">$0.00</strong>
+                    </div>
+
+                    <div id="cart-breakdown" class="cart-breakdown"></div>
+
+                    <div class="cart-total-row">
+                        <span>
+                            Envío
+                            <span class="cart-info" tabindex="0">
+    ⓘ
+    <span class="cart-shipping-tooltip">
+        <strong>Información de envío</strong>
+        <span>Tarifa base: $300.00 MXN</span>
+        <span>Cargo por cada par: $50.00 MXN</span>
+        <span class="shipping-tooltip-note">
+            Los códigos promocionales no se aplican al envío.
+        </span>
+    </span>
+</span>
+                        </span>
+                        <strong id="cart-shipping">$300.00</strong>
+                    </div>
+
+                    <div class="cart-total-row cart-savings">
+                        <span>Ahorro en ofertas</span>
+                        <strong id="cart-savings">$0.00</strong>
+                    </div>
+
+                </div>
+
+                <div id="coupon-discount-row" class="coupon-discount-row" hidden>
+                    <span>Descuento promocional</span>
+                    <strong id="coupon-discount">$0.00</strong>
+                </div>
+
+                <div class="cart-grand-total">
+                    <span>Total</span>
+
+                    <div>
+                        <strong id="cart-total">$0.00</strong>
+                        <small>MXN</small>
+                    </div>
+                </div>
+
+                <button class="cart-checkout">
+                    PROCEDER AL PAGO
+                </button>
+
+            </aside>
+
+        </section>
+
+    <section id="empty-cart-banner" class="empty-cart-banner" hidden>
+    <a href="producto.html?id=48">
+        <img
+            src="assets/images/banner-carrito-puma-speedcat.png"
+            alt="Descubre los PUMA Speedcat Red"
+        >
+    </a>
+</section>
+
+</main>
+
+    <footer>
+      <a class="logo" href="index.html">SHOES X</a>
+      <p>Camina con estilo.</p>
+      <a href="contacto.html">Ayuda y soporte</a>
+      <p>© 2026 SHOES X · Proyecto académico</p>
+    </footer>
+
+</body>
+</html>

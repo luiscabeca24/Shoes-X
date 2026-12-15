@@ -1,0 +1,11 @@
+[
+    { "codigo": "7392-1846-5027-9138", "descuento": 10, "activo": true },
+    { "codigo": "8264-3917-6052-1489", "descuento": 20, "activo": true },
+    { "codigo": "5918-2473-8061-4295", "descuento": 30, "activo": true },
+    { "codigo": "4186-9025-7314-2687", "descuento": 40, "activo": true },
+    { "codigo": "9631-5842-1709-3256", "descuento": 50, "activo": true },
+    { "codigo": "2758-6149-3820-7461", "descuento": 60, "activo": true },
+    { "codigo": "8047-2639-5196-1832", "descuento": 70, "activo": true },
+    { "codigo": "6329-8154-4073-9628", "descuento": 80, "activo": true },
+    { "codigo": "9472-3068-1529-7843", "descuento": 90, "activo": true }
+]

@@ -410,3 +410,10 @@ footer a:hover {
     object-position: center;
     display: block;
 }
+
+
+/* POSICION DE ETIQUETAS DESTACADAS EN INICIO */
+
+#destacados .product-card {
+    position: relative;
+}

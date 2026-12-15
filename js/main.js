@@ -117,7 +117,11 @@ async function cargarDestacados() {
       detalle.href = enlace.href;
       detalle.textContent = "Detalles del producto";
       info.append(nombre, precio, rating, detalle);
-      tarjeta.append(enlace, favorito, info);
+      const destacado = document.createElement("span");
+      destacado.className = "sx-featured-badge";
+      destacado.textContent = "★ Destacado";
+
+      tarjeta.append(enlace, favorito, info, destacado);
       contenedor.append(tarjeta);
     }
   } catch (error) {

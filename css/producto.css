@@ -741,3 +741,118 @@ body {
         gap: 12px;
     }
 }
+
+
+/* ETIQUETA DE DESTACADO EN PRODUCTO */
+
+.product-gallery {
+    position: relative;
+}
+
+.product-gallery .sx-featured-badge {
+    top: 16px;
+    left: 16px;
+    font-size: 14px;
+    padding: 9px 13px;
+    z-index: 3;
+}
+
+#product-featured[hidden] {
+    display: none !important;
+}
+
+
+/* AJUSTE DEL LOGOTIPO GOLDEN GOOSE */
+
+#spec-brand-logo[src$="logo-golden-goose.png"] {
+    transform: translateX(-8px) scale(2.50);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO ASICS */
+
+#spec-brand-logo[src$="logo-asics.png"] {
+    transform: scale(1.50);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO NIKE */
+
+#spec-brand-logo[src$="logo-nike.png"] {
+    transform: scale(1.75);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO JORDAN */
+
+#spec-brand-logo[src$="logo-jordan.png"] {
+    transform: scale(1.60);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO ADIDAS */
+
+#spec-brand-logo[src$="logo-adidas.png"] {
+    transform: scale(1.20);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO ANTA */
+
+#spec-brand-logo[src$="logo-anta.png"] {
+    transform: scale(1.50);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO CONVERSE */
+
+#spec-brand-logo[src$="logo-converse.png"] {
+    transform: scale(1.75);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO DC */
+
+#spec-brand-logo[src$="logo-dc.png"] {
+    transform: scale(1.50);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO ETNIES */
+
+#spec-brand-logo[src$="logo-etnies.png"] {
+    transform: translateX(-29px) scale(1.60);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO NEW BALANCE */
+
+#spec-brand-logo[src$="logo-new-balance.png"] {
+    transform: scale(1.70);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO PUMA */
+
+#spec-brand-logo[src$="logo-puma.png"] {
+    transform: scale(1.70);
+    transform-origin: center;
+}
+
+
+/* AJUSTE DEL LOGOTIPO VANS */
+
+#spec-brand-logo[src$="logo-vans.png"] {
+    transform: translateX(-8px) scale(1.75);
+    transform-origin: center;
+}
