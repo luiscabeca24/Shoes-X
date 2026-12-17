@@ -544,3 +544,52 @@
     min-height: 16px;
     margin-top: 10px;
 }
+
+/* DESCARGAR COMPROBANTE PDF */
+
+.confirmation-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 32px;
+    padding: 16px;
+    background: transparent;
+    border: 1px solid #328546;
+    border-radius: 6px;
+    color: #4caf68;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background .2s,
+        color .2s,
+        border-color .2s;
+}
+
+.confirmation-download svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.confirmation-download:hover:not(:disabled) {
+    background: #328546;
+    color: #fff;
+}
+
+.confirmation-download:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.confirmation-download[hidden] {
+    display: none;
+}
+
+.confirmation-download:not([hidden]) + .confirmation-button {
+    margin-top: 12px;
+}

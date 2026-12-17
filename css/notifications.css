@@ -1,0 +1,184 @@
+/* NOTIFICACIONES DE DESHACER ELIMINACION */
+
+.cart-undo-stack {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 99999;
+    width: min(330px, calc(100vw - 50px));
+    max-height: calc(100vh - 50px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.cart-undo-stack:empty {
+    display: none;
+}
+
+.cart-undo-slot {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(15px);
+    transition:
+        grid-template-rows 0.24s ease,
+        opacity 0.24s ease,
+        transform 0.24s ease;
+}
+
+.cart-undo-slot.visible:not(.leaving) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cart-undo-wrapper {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.cart-undo-toast {
+    position: relative;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding: 20px;
+    border: 1px solid #48b568;
+    border-radius: 10px;
+    background: #151515;
+    color: #fff;
+}
+
+.cart-undo-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 20px 15px 0;
+}
+
+.cart-undo-close {
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.cart-undo-close:hover {
+    color: #fff;
+}
+
+.cart-undo-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.cart-undo-details img {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.cart-undo-information {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+.cart-undo-name {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.cart-undo-description {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.4;
+}
+
+.cart-undo-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 5px;
+    background: #328b49;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.cart-undo-button:hover:not(:disabled) {
+    background: #48b568;
+    color: #080808;
+}
+
+.cart-undo-button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.cart-undo-progress {
+    height: 3px;
+    background: #303030;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.cart-undo-bar {
+    width: 100%;
+    height: 100%;
+    background: #48b568;
+    transform-origin: left;
+    animation: cart-undo-countdown var(--sx-progress-duration, 7000ms) linear forwards;
+}
+
+@keyframes cart-undo-countdown {
+    from {
+        transform: scaleX(var(--sx-progress-start, 1));
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-undo-slot {
+        transition: none;
+    }
+}
+
+
+
+/* AVISO DE INICIO DE SESION */
+
+.sx-login-notification-message {
+    margin: 0 18px 16px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #fff;
+}
+
+a.cart-undo-button {
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+}
+
+.cart-undo-stack {
+    overscroll-behavior: contain;
+}

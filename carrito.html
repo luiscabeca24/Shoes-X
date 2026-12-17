@@ -11,9 +11,11 @@
     <link rel="stylesheet" href="css/carrito.css">
     <link rel="stylesheet" href="css/responsive.css">
 
+    <script src="js/notifications.js" defer></script>
     <script src="js/session-ui.js" defer></script>
     <script src="js/database.js" defer></script>
     <script src="js/carrito.js" defer></script>
+    <link rel="stylesheet" href="css/notifications.css">
 </head>
 
 <body>
@@ -58,7 +60,35 @@
                 <p id="cart-count">2 productos en tu carrito</p>
             </div>
 
-            <button class="cart-edit">Editar carrito</button>
+            <div class="cart-heading-actions">
+
+                <button class="cart-edit" type="button">
+                    Editar carrito
+                </button>
+
+                <button id="cart-clear"
+                        class="cart-clear"
+                        type="button"
+                        hidden>
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 6h18"/>
+                        <path d="M8 6V4h8v2"/>
+                        <path d="M5 6l1 15h12l1-15"/>
+                        <path d="M10 10v7M14 10v7"/>
+                    </svg>
+
+                    Vaciar carrito
+
+                </button>
+
+            </div>
         </div>
 
         <section class="cart-layout">
@@ -172,6 +202,56 @@
         <p>Junior QA Tester: &Aacute;ngel Ramces L&oacute;pez Gonz&aacute;lez</p>
       <p>© 2026 SHOES X · Proyecto académico</p>
     </footer>
+
+
+    <dialog id="cart-clear-dialog"
+            class="cart-clear-dialog"
+            aria-labelledby="cart-clear-title"
+            aria-describedby="cart-clear-description">
+
+        <div class="cart-clear-dialog-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="M5 6l1 15h12l1-15"/>
+                <path d="M10 10v7M14 10v7"/>
+
+            </svg>
+
+        </div>
+
+        <h2 id="cart-clear-title">
+            &iquest;Vaciar tu carrito?
+        </h2>
+
+        <p id="cart-clear-description"></p>
+
+        <p id="cart-clear-error" role="alert"></p>
+
+        <div class="cart-clear-dialog-actions">
+
+            <button id="cart-clear-cancel"
+                    type="button"
+                    autofocus>
+                Cancelar
+            </button>
+
+            <button id="cart-clear-confirm"
+                    type="button">
+                Vaciar carrito
+            </button>
+
+        </div>
+
+    </dialog>
 
 </body>
 </html>

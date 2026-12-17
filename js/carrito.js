@@ -17,6 +17,7 @@ const cartMoney = new Intl.NumberFormat("es-MX", {
 });
 
 const SHIPPING_COST = 300;
+let cartLoadVersion = 0;
 
 
 
@@ -303,16 +304,25 @@ function createCartItem(product, item, cartItems, rerender) {
 
     remove.addEventListener("click", async () => {
 
-        if (remove.disabled) return;
+        if (remove.disabled || clearingCart ||
+            openingClearCart || clearCartDialog.open) return;
+
+        cartUndoOperations++;
 
         remove.disabled = true;
 
         try {
 
-            await ShoesXDB.removeFromCart(
+            const removed = await ShoesXDB.removeFromCart(
                 product.id,
-                item.originalSize
+                item.originalSize,
+                shoesXCurrentUserId(),
+                true
             );
+
+            if (removed) {
+                showCartUndo(product, removed);
+            }
 
             pendingSizeChanges.delete(sizeKey);
 
@@ -325,6 +335,7 @@ function createCartItem(product, item, cartItems, rerender) {
 
         } finally {
 
+            cartUndoOperations--;
             remove.disabled = false;
         }
     });
@@ -354,6 +365,8 @@ function createCartItem(product, item, cartItems, rerender) {
 
 async function loadCart() {
 
+    const version = ++cartLoadVersion;
+
     const container = document.getElementById("cart-items");
 
     try {
@@ -370,7 +383,9 @@ async function loadCart() {
 
         const savedItems = await ShoesXDB.getCart();
 
-        renderCart(products, savedItems);
+        if (version === cartLoadVersion) {
+            renderCart(products, savedItems);
+        }
 
     } catch (error) {
         container.textContent = "No se pudieron cargar los productos.";
@@ -782,6 +797,8 @@ function updateEmptyCartState(units) {
     document.querySelector(".cart-checkout").disabled = empty || cartEditMode;
     document.querySelector(".cart-edit").disabled = empty;
 
+    document.getElementById("cart-clear").hidden = empty;
+
     document.getElementById("coupon").disabled = empty;
     document.getElementById("coupon-apply").disabled = empty;
 
@@ -928,3 +945,202 @@ document.addEventListener("visibilitychange", () => {
     }
 });
 
+
+
+/* VACIAR CARRITO */
+
+const clearCartButton = document.getElementById("cart-clear");
+const clearCartDialog = document.getElementById("cart-clear-dialog");
+const clearCartCancel = document.getElementById("cart-clear-cancel");
+const clearCartConfirm = document.getElementById("cart-clear-confirm");
+const clearCartDescription = document.getElementById("cart-clear-description");
+const clearCartError = document.getElementById("cart-clear-error");
+
+let clearingCart = false;
+let openingClearCart = false;
+let closingClearCart = false;
+let clearCartUserId = null;
+
+clearCartButton.addEventListener("click", async () => {
+
+    if (openingClearCart || clearingCart ||
+        editButton.disabled || cartUndoOperations > 0) return;
+
+    openingClearCart = true;
+
+    try {
+
+        clearCartUserId = shoesXCurrentUserId();
+
+        const items = await ShoesXDB.getCart(clearCartUserId);
+
+        const units = items.reduce(
+            (total, item) => total + Number(item.quantity),
+            0
+        );
+
+        if (units === 0) {
+            ++cartLoadVersion;
+            renderCart([], []);
+            return;
+        }
+
+        clearCartDescription.textContent =
+            units === 1
+                ? "Se eliminar\u00e1 1 producto de tu carrito. Esta acci\u00f3n no se puede deshacer."
+                : `Se eliminar\u00e1n los ${units} productos de tu carrito. Esta acci\u00f3n no se puede deshacer.`;
+
+        if (pendingSizeChanges.size > 0) {
+            clearCartDescription.textContent +=
+                " Tambi\u00e9n se descartar\u00e1n los cambios sin guardar.";
+        }
+
+        clearCartError.textContent = "";
+
+        clearCartDialog.showModal();
+
+        clearCartCancel.focus();
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        openingClearCart = false;
+
+    }
+
+});
+
+async function closeClearCartDialog() {
+
+    if (closingClearCart || !clearCartDialog.open) return;
+
+    closingClearCart = true;
+
+    clearCartDialog.classList.add("closing");
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        await new Promise(resolve => setTimeout(resolve, 180));
+    }
+
+    clearCartDialog.close();
+
+    clearCartDialog.classList.remove("closing");
+
+    closingClearCart = false;
+}
+
+clearCartCancel.addEventListener("click", () => {
+
+    if (!clearingCart) {
+        closeClearCartDialog();
+    }
+
+});
+
+clearCartDialog.addEventListener("cancel", event => {
+
+    event.preventDefault();
+
+    if (!clearingCart) {
+        closeClearCartDialog();
+    }
+
+});
+
+clearCartConfirm.addEventListener("click", async () => {
+
+    if (clearingCart || closingClearCart) return;
+
+    clearingCart = true;
+
+    clearCartConfirm.disabled = true;
+    clearCartCancel.disabled = true;
+
+    clearCartConfirm.textContent = "Vaciando...";
+    clearCartError.textContent = "";
+
+    try {
+
+        if (clearCartUserId !== shoesXCurrentUserId()) {
+            throw new Error("La cuenta ha cambiado.");
+        }
+
+        await ShoesXDB.clearCart(clearCartUserId);
+
+        dismissAllCartUndo();
+
+        ++cartLoadVersion;
+
+        pendingSizeChanges.clear();
+
+        renderCart([], []);
+
+        await closeClearCartDialog();
+
+        const heading = document.querySelector(".cart-heading h1");
+
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+
+    } catch (error) {
+
+        clearCartError.textContent =
+            "No se pudo vaciar el carrito. Intenta nuevamente.";
+
+        console.error(error);
+
+    } finally {
+
+        clearingCart = false;
+
+        clearCartConfirm.disabled = false;
+        clearCartCancel.disabled = false;
+
+        clearCartConfirm.textContent = "Vaciar carrito";
+
+    }
+
+});
+
+
+/* NOTIFICACIONES GLOBALES DEL CARRITO */
+
+let cartUndoOperations = 0;
+
+function showCartUndo(product, removed) {
+    ShoesXNotifications.showUndo(product, removed);
+}
+
+function dismissAllCartUndo() {
+    ShoesXNotifications.clearUndo();
+}
+
+ShoesXNotifications.setRestoreHooks({
+
+    beforeRestore(removed) {
+
+        if (clearingCart || openingClearCart ||
+            clearCartDialog.open) return false;
+
+        const key = `${removed.productId}:${removed.size}`;
+
+        if (pendingSizeChanges.has(key)) {
+            alert("Finaliza los cambios pendientes de esta talla.");
+            return false;
+        }
+
+        cartUndoOperations++;
+        return true;
+    },
+
+    async afterRestore() {
+        await loadCart();
+    },
+
+    restoreFinished() {
+        cartUndoOperations--;
+    }
+});

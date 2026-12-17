@@ -45,7 +45,9 @@ async function loadConfirmation() {
             : "Transferencia bancaria"
         );
 
-        setText("order-units", `${order.units} unidades`);
+        setText("order-units",
+            `${order.units} ${Number(order.units) === 1 ? "unidad" : "unidades"}`
+        );
 
         setText("order-subtotal", money.format(order.subtotal / 100));
 
@@ -101,6 +103,7 @@ async function loadConfirmation() {
 
         status.hidden = true;
         document.getElementById("confirmation-content").hidden = false;
+        document.getElementById("confirmation-download").hidden = false;
 
     } catch (error) {
         status.textContent = error.message;
@@ -202,3 +205,225 @@ function renderRewardCoupon(coupon) {
         }
     });
 }
+
+/* DESCARGAR COPIA DEL PEDIDO */
+
+const downloadConfirmationButton =
+    document.getElementById("confirmation-download");
+
+downloadConfirmationButton.addEventListener("click", async () => {
+
+    if (downloadConfirmationButton.disabled) return;
+
+    const label =
+        downloadConfirmationButton.querySelector("span");
+
+    downloadConfirmationButton.disabled = true;
+    label.textContent = "GENERANDO PDF...";
+
+    try {
+
+        const panel =
+            document.querySelector(".confirmation-panel");
+
+        const orderId =
+            document.getElementById("order-id").textContent.trim();
+
+        if (!orderId) {
+            throw new Error("No hay un pedido disponible.");
+        }
+
+        await document.fonts.ready;
+
+        await Promise.all(
+            [...panel.querySelectorAll("#order-items img")].map(
+                image => image.decode().catch(() => {})
+            )
+        );
+
+        const cuts = [];
+
+        const canvas = await html2canvas(panel, {
+
+            scale: 2,
+            backgroundColor: "#000000",
+            useCORS: true,
+            logging: false,
+
+            onclone(clonedDocument) {
+
+                const clonedPanel =
+                    clonedDocument.querySelector(".confirmation-panel");
+
+                clonedPanel.querySelectorAll(
+                    "#confirmation-download, " +
+                    ".confirmation-button, " +
+                    "#confirmation-status, " +
+                    "#reward-coupon"
+                ).forEach(element => element.remove());
+
+                clonedPanel.style.height = "auto";
+                clonedPanel.style.minHeight = "0";
+                clonedPanel.style.maxHeight = "none";
+
+                const top =
+                    clonedPanel.getBoundingClientRect().top;
+
+                clonedPanel.querySelectorAll(
+                    "#order-items .checkout-item, " +
+                    ".confirmation-costs"
+                ).forEach(element => {
+
+                    cuts.push(
+                        element.getBoundingClientRect().top - top
+                    );
+
+                });
+
+            }
+
+        });
+
+        if (!canvas.width || !canvas.height) {
+            throw new Error("No se pudo capturar el comprobante.");
+        }
+
+        const { jsPDF } = window.jspdf;
+
+        const pageWidth = 210;
+        const margin = 5;
+        const imageWidth = pageWidth - margin * 2;
+
+        const maxSlice = Math.floor(
+            canvas.width * 287 / imageWidth
+        );
+
+        const boundaries = cuts
+            .map(value => Math.floor(value * 2))
+            .filter(value => value > 0 && value < canvas.height)
+            .sort((a, b) => a - b);
+
+        boundaries.push(canvas.height);
+
+        let pdf = null;
+        let start = 0;
+
+        while (start < canvas.height) {
+
+            let end = canvas.height;
+
+            if (canvas.height - start > maxSlice) {
+
+                const limit = start + maxSlice;
+
+                const available = boundaries.filter(
+                    value => value > start && value <= limit
+                );
+
+                end = available.length
+                    ? available[available.length - 1]
+                    : boundaries.find(value => value > limit);
+            }
+
+            const sliceHeight = end - start;
+
+            const slice = document.createElement("canvas");
+
+            slice.width = canvas.width;
+            slice.height = sliceHeight;
+
+            const context = slice.getContext("2d");
+
+            context.drawImage(
+                canvas,
+                0, start,
+                canvas.width, sliceHeight,
+                0, 0,
+                slice.width, slice.height
+            );
+
+            const imageHeight =
+                sliceHeight * imageWidth / canvas.width;
+
+            const pageHeight =
+                imageHeight + margin * 2;
+
+            const orientation =
+                pageHeight >= pageWidth
+                    ? "portrait"
+                    : "landscape";
+
+            if (!pdf) {
+
+                pdf = new jsPDF({
+                    orientation,
+                    unit: "mm",
+                    format: [pageWidth, pageHeight],
+                    compress: true
+                });
+
+            } else {
+
+                pdf.addPage(
+                    [pageWidth, pageHeight],
+                    orientation
+                );
+
+            }
+
+            pdf.setFillColor(0, 0, 0);
+
+            pdf.rect(
+                0, 0, pageWidth, pageHeight, "F"
+            );
+
+            pdf.addImage(
+                slice.toDataURL("image/png"),
+                "PNG",
+                margin,
+                margin,
+                imageWidth,
+                imageHeight
+            );
+
+            slice.width = 0;
+            slice.height = 0;
+
+            start = end;
+        }
+
+        pdf.setProperties({
+            title: `SHOES X - Pedido ${orderId}`,
+            author: "SHOES X",
+            subject: "Comprobante de compra simulada"
+        });
+
+        pdf.save(`SHOES-X-Comprobante-${orderId}.pdf`);
+
+        canvas.width = 0;
+        canvas.height = 0;
+
+        label.textContent = "COPIA DESCARGADA";
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 2000)
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        label.textContent = "ERROR. INTENTAR DE NUEVO";
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 2500)
+        );
+
+    } finally {
+
+        label.textContent = "DESCARGAR UNA COPIA";
+        downloadConfirmationButton.disabled = false;
+
+    }
+
+});

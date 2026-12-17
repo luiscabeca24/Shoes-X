@@ -259,26 +259,39 @@ const ShoesXDB = (() => {
     }
 
     async function removeFromCart(
-        productId, size, userId = shoesXCurrentUserId()
+        productId, size,
+        userId = shoesXCurrentUserId(),
+        returnRemoved = false
     ) {
-
         const db = await open();
 
         return new Promise((resolve, reject) => {
-
             const transaction = db.transaction("cart", "readwrite");
-
             const store = transaction.objectStore("cart");
 
-            store.delete([
+            const key = [
                 userId,
                 Number(productId),
                 Number(size)
-            ]);
+            ];
+
+            let removed = null;
+
+            const request = store.get(key);
+
+            request.onsuccess = () => {
+                removed = request.result || null;
+
+                if (removed) {
+                    store.delete(key);
+                }
+            };
 
             transaction.oncomplete = () => {
-                resolve(true);
-                window.dispatchEvent(new Event("shoesx-cart-changed"));
+                resolve(returnRemoved ? removed : true);
+                window.dispatchEvent(
+                    new Event("shoesx-cart-changed")
+                );
             };
 
             transaction.onabort = () => reject(
@@ -286,9 +299,12 @@ const ShoesXDB = (() => {
                 new Error("No se pudo eliminar el producto.")
             );
 
-            transaction.onerror = () => reject(transaction.error);
+            transaction.onerror = () => reject(
+                transaction.error
+            );
         });
     }
+
     async function updateCartSize(
         productId, oldSize, newSize, allowedSizes, stock,
         userId = shoesXCurrentUserId()

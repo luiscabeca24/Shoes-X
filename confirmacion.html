@@ -11,9 +11,13 @@
     <link rel="stylesheet" href="css/checkout.css">
     <link rel="stylesheet" href="css/responsive.css">
 
+    <script src="js/notifications.js" defer></script>
     <script src="js/session-ui.js" defer></script>
     <script src="js/database.js" defer></script>
+    <script src="js/vendor/html2canvas.min.js" defer></script>
+    <script src="js/vendor/jspdf.umd.min.js" defer></script>
     <script src="js/confirmacion.js" defer></script>
+    <link rel="stylesheet" href="css/notifications.css">
 </head>
 
 <body>
@@ -170,6 +174,29 @@
             </section>
 
         </div>
+
+        <button id="confirmation-download"
+                class="confirmation-download"
+                type="button"
+                hidden>
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M5 16v4h14v-4"/>
+
+            </svg>
+
+            <span>DESCARGAR UNA COPIA</span>
+
+        </button>
 
         <a class="confirmation-button" href="catalogo.html">
             SEGUIR COMPRANDO

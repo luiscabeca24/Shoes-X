@@ -703,3 +703,31 @@ document.addEventListener("visibilitychange", () => {
         refreshCheckoutInventoryPeriod();
     }
 });
+
+
+/* RECUPERACION GLOBAL DE PRODUCTOS */
+
+ShoesXNotifications.setRestoreHooks({
+
+    beforeRestore() {
+
+        if (processingOrder ||
+            checkoutInventoryRefreshing ||
+            !checkoutState) return false;
+
+        checkoutInventoryRefreshing = true;
+
+        document.getElementById("checkout-confirm").disabled = true;
+
+        return true;
+    },
+
+    async afterRestore() {
+        await loadCheckout();
+    },
+
+    restoreFinished() {
+        checkoutInventoryRefreshing = false;
+        updateCheckoutButton();
+    }
+});

@@ -809,3 +809,37 @@ document.addEventListener("visibilitychange", () => {
         refreshSizeAvailability();
     }
 });
+
+
+/* RECUPERACION GLOBAL DE PRODUCTOS */
+
+ShoesXNotifications.setRestoreHooks({
+
+    beforeRestore() {
+
+        if (sizeCartBusy ||
+            sizeCartCooldown ||
+            !sizeStockReady) return false;
+
+        sizeCartBusy = true;
+
+        renderSizes();
+        renderStock();
+        updateQuantity();
+
+        return true;
+    },
+
+    async afterRestore() {
+        await refreshSizeAvailability();
+    },
+
+    restoreFinished() {
+
+        sizeCartBusy = false;
+
+        renderSizes();
+        renderStock();
+        updateQuantity();
+    }
+});
