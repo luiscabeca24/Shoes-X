@@ -29,7 +29,7 @@ async function loadConfirmation() {
             request.onerror = () => reject(request.error);
         });
 
-        if (!order || order.userId !== "guest" ||
+        if (!order || order.userId !== shoesXCurrentUserId() ||
             order.status !== "confirmed" || order.simulated !== true) {
             throw new Error("No se encontro el pedido solicitado.");
         }

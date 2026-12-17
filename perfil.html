@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SHOES X | Mi perfil</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/session-ui.js" defer></script>
+    <script src="js/database.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/perfil.js" defer></script>
+</head>
+<body>
+<header class="header">
+      <a class="logo" href="index.html">SHOES X</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Inicio</a
+        ><a href="catalogo.html">Catálogo</a><a href="catalogo.html?ofertas=1">Ofertas</a
+        ><a href="contacto.html">Ayuda y soporte</a>
+      </nav>
+      <div class="actions">
+        <a href="catalogo.html?favoritos=1">♡ Favoritos</a
+        ><a href="carrito.html">Carrito</a><a class="active" href="perfil.html">Perfil</a>
+      </div>
+    </header>
+
+<main class="profile-page" id="profile-page" hidden>
+
+    <div class="profile-breadcrumb">
+        <a href="index.html">Inicio</a> / Mi perfil
+    </div>
+
+    <h1>Mi perfil</h1>
+
+    <div class="profile-layout">
+
+        <aside class="profile-panel profile-sidebar">
+
+            <div class="profile-avatar" id="profile-avatar"></div>
+
+            <h2 id="profile-name"></h2>
+            <p id="profile-email"></p>
+
+            <nav class="profile-nav" aria-label="Mi cuenta">
+                <a href="#personal-info">Mi perfil</a>
+                <a href="#mis-compras">Mis compras</a>
+                <a href="catalogo.html?favoritos=1">Favoritos</a>
+                <a href="contacto.html">Ayuda y soporte</a>
+            </nav>
+
+            <button id="logout-button" type="button">
+                CERRAR SESIÓN
+            </button>
+
+        </aside>
+
+        <div class="profile-content">
+
+            <section id="personal-info" class="profile-panel">
+
+                <h2>Información personal</h2>
+
+                <form id="profile-form">
+                    <label for="profile-edit-name">Nombre completo</label>
+                    <input id="profile-edit-name"
+                           name="name" maxlength="100" required>
+
+                    <label for="profile-edit-email">Correo electrónico</label>
+                    <input id="profile-edit-email" readonly>
+
+                    <p id="profile-status" role="status"></p>
+
+                    <button class="account-submit" type="submit">
+                        GUARDAR CAMBIOS
+                    </button>
+                </form>
+
+            </section>
+
+            <section id="mis-compras" class="profile-panel">
+                <h2>Mis compras</h2>
+                <div id="profile-orders"></div>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+      <a class="logo" href="index.html">SHOES X</a>
+      <p>Camina con estilo.</p>
+      <p>CEO: Luis Octavio Mendoza Mora</p>
+        <p>Managing Director: Ángel Antonio Rivera Sevada</p>
+      <p>© 2026 SHOES X · Proyecto académico</p>
+    </footer>
+</body>
+</html>

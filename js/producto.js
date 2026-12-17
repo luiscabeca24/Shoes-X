@@ -28,7 +28,7 @@ function actualizarProductoDestacado(products) {
 
 const $ = (id) => document.getElementById(id);
 
-const FAVORITES_KEY = "shoesx-favoritos";
+const FAVORITES_KEY = shoesXFavoritesKey();
 const EXCHANGE_RATE = 18;
 
 const mxn = new Intl.NumberFormat("es-MX", {

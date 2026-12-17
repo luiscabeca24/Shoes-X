@@ -1,3 +1,7 @@
+function shoesXCurrentUserId() {
+    return sessionStorage.getItem("shoesx-user-id") || "guest";
+}
+
 /* ========================================
    SHOES X - INDEXEDDB
 ======================================== */
@@ -5,7 +9,7 @@
 const ShoesXDB = (() => {
 
     const DB_NAME = "SHOES_X_DB";
-    const DB_VERSION = 3;
+    const DB_VERSION = 4;
 
     let connection;
 
@@ -24,6 +28,16 @@ const ShoesXDB = (() => {
                 if (!db.objectStoreNames.contains("supportMessages")) {
                     db.createObjectStore("supportMessages", {
                         keyPath: "id"
+                    });
+                }
+
+                if (!db.objectStoreNames.contains("users")) {
+                    const users = db.createObjectStore("users", {
+                        keyPath: "id"
+                    });
+
+                    users.createIndex("email", "email", {
+                        unique: true
                     });
                 }
 
@@ -60,7 +74,7 @@ const ShoesXDB = (() => {
         return connection;
     }
 
-    async function getCart(userId = "guest") {
+    async function getCart(userId = shoesXCurrentUserId()) {
 
         const db = await open();
 
@@ -78,7 +92,7 @@ const ShoesXDB = (() => {
         });
     }
 
-    async function addToCart(productId, size, quantity, stock, userId = "guest") {
+    async function addToCart(productId, size, quantity, stock, userId = shoesXCurrentUserId()) {
 
         productId = Number(productId);
         size = Number(size);
@@ -159,7 +173,7 @@ const ShoesXDB = (() => {
 
 
     async function updateCartQuantity(
-        productId, size, quantity, stock, userId = "guest"
+        productId, size, quantity, stock, userId = shoesXCurrentUserId()
     ) {
 
         productId = Number(productId);
@@ -239,7 +253,7 @@ const ShoesXDB = (() => {
     }
 
     async function removeFromCart(
-        productId, size, userId = "guest"
+        productId, size, userId = shoesXCurrentUserId()
     ) {
 
         const db = await open();
@@ -268,7 +282,7 @@ const ShoesXDB = (() => {
     }
     async function updateCartSize(
         productId, oldSize, newSize, allowedSizes, stock,
-        userId = "guest"
+        userId = shoesXCurrentUserId()
     ) {
         productId = Number(productId);
         oldSize = Number(oldSize);
@@ -351,7 +365,7 @@ const ShoesXDB = (() => {
         });
     }
 
-    async function removeCartItems(items, userId = "guest") {
+    async function removeCartItems(items, userId = shoesXCurrentUserId()) {
         const db = await open();
 
         return new Promise((resolve, reject) => {
@@ -375,7 +389,7 @@ const ShoesXDB = (() => {
         });
     }
 
-    async function clearCart(userId = "guest") {
+    async function clearCart(userId = shoesXCurrentUserId()) {
         const db = await open();
 
         return new Promise((resolve, reject) => {
@@ -402,7 +416,7 @@ const ShoesXDB = (() => {
         });
     }
 
-    async function saveCartSizes(changes, userId = "guest") {
+    async function saveCartSizes(changes, userId = shoesXCurrentUserId()) {
         const db = await open();
 
         return new Promise((resolve, reject) => {
@@ -497,7 +511,129 @@ for (const item of items) {
         });
     }
 
-    async function confirmOrder(order, userId = "guest") {
+    async function mergeGuestCart(userId) {
+        const result = { moved: 0, adjusted: [] };
+
+        if (!userId || userId === "guest") {
+            throw new Error("Cuenta no válida.");
+        }
+
+        if (!(await getCart("guest")).length) return result;
+
+        const response = await fetch("data/productos.json");
+
+        if (!response.ok) {
+            throw new Error("No se pudo actualizar el inventario.");
+        }
+
+        const data = await response.json();
+        const products = Array.isArray(data) ? data : data.value;
+
+        if (!Array.isArray(products)) {
+            throw new Error("Inventario no disponible.");
+        }
+
+        const db = await open();
+
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(
+                ["cart", "orders"], "readwrite"
+            );
+
+            const cart = tx.objectStore("cart");
+            const index = cart.index("userId");
+
+            const soldRequest = tx.objectStore("orders").getAll();
+            const userRequest = index.getAll(userId);
+            const guestRequest = index.getAll("guest");
+
+            let validationError;
+
+            guestRequest.onsuccess = () => {
+                try {
+                    const sold = calculatePeriodSales(
+                        soldRequest.result,
+                        inventoryPeriod(Date.now())
+                    );
+
+                    const existing = new Map(
+                        userRequest.result.map(item => [
+                            inventoryKey(item.productId, item.size),
+                            item
+                        ])
+                    );
+
+                    for (const item of guestRequest.result) {
+                        const key = inventoryKey(
+                            item.productId, item.size
+                        );
+
+                        const previous = existing.get(key);
+
+                        const product = products.find(p =>
+                            Number(p.id) === Number(item.productId)
+                        );
+
+                        const stock = Number(
+                            product?.stockPorTalla?.[
+                                String(Number(item.size))
+                            ]
+                        );
+
+                        const available = Number.isInteger(stock)
+                            ? Math.max(0, stock - (sold.get(key) || 0))
+                            : 0;
+
+                        const requested =
+                            (previous?.quantity || 0) + item.quantity;
+
+                        const quantity = Math.min(requested, available);
+
+                        if (quantity < requested) {
+                            result.adjusted.push(
+                                (product?.nombre || "Producto") +
+                                ", talla " + item.size +
+                                ": " + quantity + " disponibles."
+                            );
+                        }
+
+                        if (quantity > 0) {
+                            cart.put({
+                                ...item,
+                                userId,
+                                quantity,
+                                addedAt: previous?.addedAt || item.addedAt
+                            });
+                        } else if (previous) {
+                            cart.delete([
+                                userId, item.productId, item.size
+                            ]);
+                        }
+
+                        cart.delete([
+                            "guest", item.productId, item.size
+                        ]);
+
+                        result.moved++;
+                    }
+                } catch (error) {
+                    validationError = error;
+                    tx.abort();
+                }
+            };
+
+            tx.oncomplete = () => resolve(result);
+            tx.onabort = () => reject(
+                validationError || tx.error ||
+                new Error("No se pudo conservar tu carrito.")
+            );
+        });
+    }
+
+    async function confirmOrder(order, userId = shoesXCurrentUserId()) {
+        if (userId === "guest" || userId !== shoesXCurrentUserId()) {
+            throw new Error("Inicia sesión antes de realizar la compra.");
+        }
         const response = await fetch("data/productos.json");
 
         if (!response.ok) {
@@ -754,6 +890,7 @@ for (const item of items) {
         removeCartItems,
         clearCart,
         saveCartSizes,
+        mergeGuestCart,
         confirmOrder,
         inventoryPeriod,
         getProductsWithInventory

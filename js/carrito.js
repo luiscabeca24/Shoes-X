@@ -835,7 +835,9 @@ document.querySelector(".cart-checkout").addEventListener("click", () => {
         return;
     }
 
-    window.location.href = "checkout.html";
+    window.location.href = shoesXCurrentUserId() === "guest"
+        ? "login.html?next=checkout"
+        : "checkout.html";
 });
 
 

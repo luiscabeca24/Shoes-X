@@ -5,7 +5,7 @@ const money = new Intl.NumberFormat("es-MX", {
   currency: "MXN",
 });
 const params = new URLSearchParams(location.search);
-const key = "shoesx-favoritos";
+const key = shoesXFavoritesKey();
 let products = [];
 let offersOnly = params.get("ofertas") === "1";
 function favorites() {

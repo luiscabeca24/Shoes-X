@@ -186,6 +186,10 @@ function createCheckoutItem(item) {
 }
 
 async function loadCheckout() {
+    if (shoesXCurrentUserId() === "guest") {
+        location.replace("login.html?next=checkout");
+        return;
+    }
     const container = document.getElementById("checkout-items");
     const message = document.getElementById("checkout-message");
 

@@ -30,7 +30,7 @@ const formatoMXN = new Intl.NumberFormat("es-MX", {
 });
 function favoritos() {
   try {
-    return JSON.parse(localStorage.getItem("shoesx-favoritos") || "[]");
+    return JSON.parse(localStorage.getItem(shoesXFavoritesKey()) || "[]");
   } catch {
     return [];
   }
@@ -72,7 +72,7 @@ async function cargarDestacados() {
         lista = lista.includes(p.id)
           ? lista.filter((id) => id !== p.id)
           : [...lista, p.id];
-        localStorage.setItem("shoesx-favoritos", JSON.stringify(lista));
+        localStorage.setItem(shoesXFavoritesKey(), JSON.stringify(lista));
         actualizar();
       });
       const info = document.createElement("div");
