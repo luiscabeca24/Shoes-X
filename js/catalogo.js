@@ -201,10 +201,13 @@ let ultimoPeriodoCatalogo = periodoCatalogo();
 
 function render() {
   document.getElementById("nav-catalogo")
-    .classList.toggle("active", !offersOnly);
+    .classList.toggle("active", !offersOnly && !$("fav").checked);
 
   document.getElementById("nav-ofertas")
     .classList.toggle("active", offersOnly);
+
+  document.querySelector('header a[href="catalogo.html?favoritos=1"]')
+    ?.classList.toggle("active", $("fav").checked);
 
   const q = normalize($("search").value.trim());
   const min = $("min").value === "" ? 0 : Number($("min").value);

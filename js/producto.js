@@ -618,9 +618,7 @@ function renderProduct() {
     $("product-description").textContent =
         product.descripcion;
 
-    $("product-contact").href =
-        `contacto.html?producto=${encodeURIComponent(product.id)}` +
-        `&nombre=${encodeURIComponent(product.nombre)}`;
+
 
     renderSizes();
     renderColors();
