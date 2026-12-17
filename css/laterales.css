@@ -117,3 +117,156 @@ aside img {
     transform: scale(1.015);
 }
 
+
+
+/* DISTRIBUCION PROPORCIONAL HOME */
+
+.sx-home-layout {
+    display: grid;
+    grid-template-columns: 14% minmax(0, 1fr) 14%;
+    gap: 1.5%;
+    width: 98%;
+    margin: 20px auto 0;
+    align-items: start;
+}
+
+/* BANNERS LATERALES */
+
+.sx-home-layout > .banner-lateral {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    align-self: stretch;
+}
+
+/* CONSERVAR PROPORCIONES DE IMAGENES */
+
+.sx-home-layout > .banner-lateral a {
+    position: absolute;
+    inset: 0;
+}
+
+.sx-home-layout > .banner-lateral img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+}
+
+/* CONTENIDO CENTRAL */
+
+.sx-home-layout > main.container {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 10px 0 60px;
+}
+
+.sx-home-layout > main.container > section:not(.hero) {
+    margin-inline: 1.82%;
+}
+
+.sx-home-layout main > section {
+    margin-bottom: clamp(20px, 2.36vw, 60px);
+}
+
+/* BANNER PRINCIPAL */
+
+.sx-home-layout .hero {
+    width: 100%;
+    margin-inline: 0;
+    min-height: clamp(180px, 21.6vw, 700px);
+    padding: clamp(15px, 1.96vw, 40px)
+             clamp(8px, 0.98vw, 20px);
+}
+
+.sx-home-layout .hero h1 {
+    font-size: clamp(20px, 3.44vw, 90px);
+}
+
+/* CUADRICULAS DE CATEGORIAS Y PRODUCTOS */
+
+.sx-home-layout .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(6px, 0.98vw, 26px);
+}
+
+.sx-home-layout .categories a {
+    height: clamp(85px, 9.34vw, 240px);
+}
+
+.sx-home-layout .categories span {
+    font-size: clamp(10px, 0.79vw, 20px);
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+}
+
+.sx-home-layout .offers {
+    min-height: clamp(140px, 13.76vw, 380px);
+}
+
+/* AJUSTES PARA RESOLUCIONES MENORES */
+
+@media (max-width: 1450px) {
+
+    .sx-home-layout #destacados .product-info {
+        padding: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .sx-home-layout #destacados .product-info h3 {
+        font-size: 14px;
+    }
+
+    .sx-home-layout #destacados .price,
+    .sx-home-layout #destacados .sx-discounted-price {
+        font-size: 17px;
+    }
+
+    .sx-home-layout #destacados .product-info .btn {
+        font-size: 12px;
+        padding: 9px 4px;
+    }
+
+    .sx-home-layout .sx-featured-badge {
+        font-size: 9px;
+        padding: 5px;
+        top: 6px;
+        left: 6px;
+    }
+
+    .sx-home-layout .favorite {
+        width: 28px;
+        height: 28px;
+        font-size: 19px;
+        right: 6px;
+        top: 6px;
+    }
+}
+
+/* PANTALLAS EXTREMADAMENTE ESTRECHAS */
+
+@media (max-width: 760px) {
+
+    .sx-home-layout .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sx-home-page .header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sx-home-page .header nav,
+    .sx-home-page .header .actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .sx-home-page .header .logo {
+        transform-origin: center;
+    }
+}

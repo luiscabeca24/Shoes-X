@@ -27,53 +27,17 @@ document.addEventListener("DOMContentLoaded", () => {
         </a>
     `;
 
-    document.body.appendChild(izquierdo);
-    document.body.appendChild(derecho);
-
-    /* ESPACIO DISPONIBLE PARA LOS BANNERS */
-
     const main = document.querySelector("main.container");
-    const hero = main?.querySelector(".hero");
 
-    function fitLateralBanners() {
-        if (!main) {
-            izquierdo.hidden = true;
-            derecho.hidden = true;
-            return;
-        }
+    if (!main) return;
 
-        const viewport = document.documentElement.clientWidth;
-        const content = main.getBoundingClientRect();
-        const heroRect = hero?.getBoundingClientRect() || content;
+    document.body.classList.add("sx-home-page");
 
-        const leftEdge = Math.min(content.left, heroRect.left);
-        const rightEdge = Math.max(content.right, heroRect.right);
+    const layout = document.createElement("div");
 
-        const available = Math.floor(
-            Math.min(leftEdge, viewport - rightEdge) - 20 - 24
-        );
+    layout.className = "sx-home-layout";
 
-        const visible = available >= 140;
-        const width = Math.min(280, available);
+    main.before(layout);
 
-        for (const banner of [izquierdo, derecho]) {
-            banner.hidden = !visible;
-
-            if (visible) {
-                banner.style.width = `${width}px`;
-            }
-        }
-    }
-
-    fitLateralBanners();
-
-    window.addEventListener("resize", fitLateralBanners);
-
-    if (main && typeof ResizeObserver !== "undefined") {
-        const observer = new ResizeObserver(fitLateralBanners);
-
-        observer.observe(main);
-
-        if (hero) observer.observe(hero);
-    }
+    layout.append(izquierdo, main, derecho);
 });

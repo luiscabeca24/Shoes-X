@@ -529,6 +529,12 @@ function initCart() {
 
         const originalText = button.textContent;
 
+        let confirmationTimer;
+        let recoveryTimer;
+        let recoveryTextTimer;
+
+        button.classList.add("sx-cart-entering");
+
         sizeCartBusy = true;
         renderSizes();
         renderStock();
@@ -542,13 +548,49 @@ function initCart() {
                 inventoryForSize(selectedSize)
             );
 
+            const confirmationStartedAt = performance.now();
+
+            const entryLabel = document.createElement("span");
+
+            entryLabel.className = "sx-cart-entry-label";
+            entryLabel.textContent = originalText;
+
+            button.replaceChildren(entryLabel);
+
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            button.classList.remove("sx-cart-entering");
+
             button.innerHTML = '<span class="sx-cart-check" aria-hidden="true">✓</span><span>Producto agregado al carrito</span>';
             sizeCartCooldown = true;
             button.classList.add("sx-cart-added");
 
-            const confirmationDelay = new Promise(resolve =>
-                setTimeout(resolve, 3000)
-            );
+            const confirmationDelay = new Promise(resolve => {
+
+                confirmationTimer = setTimeout(() => {
+
+                    button.classList.add("sx-cart-recovering");
+                    button.classList.remove("sx-cart-added");
+
+                    recoveryTextTimer = setTimeout(() => {
+
+                        const label = document.createElement("span");
+
+                        label.className = "sx-cart-ready-label";
+                        label.textContent = originalText;
+
+                        button.replaceChildren(label);
+
+                    }, 100);
+
+                    recoveryTimer = setTimeout(resolve, 500);
+
+                }, Math.max(
+                    0,
+                    2500 - (performance.now() - confirmationStartedAt)
+                ));
+
+            });
             quantity = 1;
 
             await refreshSizeAvailability();
@@ -570,7 +612,16 @@ function initCart() {
         } finally {
             sizeCartBusy = false;
             sizeCartCooldown = false;
-            button.classList.remove("sx-cart-added");
+            clearTimeout(confirmationTimer);
+            clearTimeout(recoveryTimer);
+            clearTimeout(recoveryTextTimer);
+
+            button.classList.remove(
+                "sx-cart-added",
+                "sx-cart-recovering",
+                "sx-cart-entering"
+            );
+
             button.textContent = originalText;
 
             renderSizes();

@@ -350,7 +350,7 @@ body {
     transition: 0.25s;
 }
 
-.add-to-cart:hover {
+.add-to-cart:hover:not(:disabled) {
     background: var(--product-green);
     color: black;
 }
@@ -863,3 +863,116 @@ body {
     text-decoration: line-through;
 }
 
+
+
+/* RECUPERACION VISUAL DEL CARRITO */
+
+#add-to-cart.sx-cart-recovering,
+#add-to-cart.sx-cart-recovering:hover,
+#add-to-cart.sx-cart-recovering:disabled {
+    background: #171717;
+    color: var(--product-green);
+    border-color: var(--product-green);
+    opacity: 1;
+    box-shadow: none;
+    transform: none;
+    animation: none;
+    transition:
+        background-color 200ms ease,
+        color 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+    cursor: default;
+}
+
+
+/* RECUPERACION FLUIDA DEL CARRITO */
+
+#add-to-cart.sx-cart-recovering,
+#add-to-cart.sx-cart-recovering:hover,
+#add-to-cart.sx-cart-recovering:disabled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    transition:
+        background-color 300ms ease-in-out,
+        color 300ms ease-in-out,
+        border-color 300ms ease-in-out,
+        box-shadow 300ms ease-in-out;
+}
+
+#add-to-cart.sx-cart-recovering > span:not(.sx-cart-ready-label) {
+    animation: sxCartTextOut 100ms ease forwards;
+}
+
+#add-to-cart.sx-cart-recovering .sx-cart-ready-label {
+    animation: sxCartTextIn 180ms ease forwards;
+}
+
+@keyframes sxCartTextOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes sxCartTextIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #add-to-cart.sx-cart-recovering,
+    #add-to-cart.sx-cart-recovering:hover,
+    #add-to-cart.sx-cart-recovering:disabled,
+    #add-to-cart.sx-cart-recovering > span,
+    #add-to-cart.sx-cart-recovering .sx-cart-ready-label {
+        transition: none;
+        animation: none;
+    }
+}
+
+
+/* ENTRADA FLUIDA DEL CARRITO */
+
+#add-to-cart.sx-cart-entering,
+#add-to-cart.sx-cart-entering:hover,
+#add-to-cart.sx-cart-entering:disabled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--product-green);
+    color: #080808;
+    border-color: var(--product-green);
+
+    opacity: 1;
+    cursor: default;
+
+    transition:
+        background-color 300ms ease-in-out,
+        color 300ms ease-in-out,
+        border-color 300ms ease-in-out,
+        box-shadow 300ms ease-in-out;
+}
+
+#add-to-cart.sx-cart-entering .sx-cart-entry-label {
+    animation: sxCartTextOut 100ms ease forwards;
+}
+
+#add-to-cart.sx-cart-added > span {
+    animation: sxCartTextIn 180ms ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #add-to-cart.sx-cart-entering,
+    #add-to-cart.sx-cart-entering:hover,
+    #add-to-cart.sx-cart-entering:disabled,
+    #add-to-cart.sx-cart-entering .sx-cart-entry-label,
+    #add-to-cart.sx-cart-added > span {
+        transition: none;
+        animation: none;
+    }
+}
