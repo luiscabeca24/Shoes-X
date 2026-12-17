@@ -200,6 +200,14 @@ function rotarCatalogo(productos) {
 let ultimoPeriodoCatalogo = periodoCatalogo();
 
 function render() {
+  document.title = offersOnly && $("fav").checked
+    ? "SHOES X | Favoritos en oferta"
+    : offersOnly
+      ? "SHOES X | Ofertas"
+      : $("fav").checked
+        ? "SHOES X | Favoritos"
+        : "SHOES X | Catálogo";
+
   document.getElementById("nav-catalogo")
     .classList.toggle("active", !offersOnly && !$("fav").checked);
 

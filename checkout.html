@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOES X | Pago</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/database.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a class="logo" href="index.html">SHOES X</a>
+
+        <nav aria-label="Principal">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="catalogo.html?ofertas=1">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="actions">
+            <a href="catalogo.html?favoritos=1">♡ Favoritos</a>
+            <a class="active" href="carrito.html">Carrito</a>
+            <a href="perfil.html">Perfil</a>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+
+        <div class="checkout-breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <a href="carrito.html">Mi carrito</a>
+            <span>/</span>
+            <span>Pago</span>
+        </div>
+
+        <h1>Finalizar compra</h1>
+
+        <div class="checkout-layout">
+
+            <form id="checkout-form">
+
+                <section class="checkout-panel">
+                    <h2>Dirección de envío</h2>
+
+                    <div class="checkout-fields">
+
+                        <label class="full-width">
+                            Nombre completo
+                            <input name="nombre" placeholder="Luis Octavio Mendoza Mora" autocomplete="name" required>
+                        </label>
+
+                        <label class="full-width">
+                            Calle y número
+                            <input name="direccion" placeholder="S. Martin Luther King Jr. Drive #123" autocomplete="street-address" required>
+                        </label>
+
+                        <label>
+                            Colonia / Zona
+                            <input name="colonia" placeholder="O-Block" required>
+                        </label>
+
+                        <label>
+                            Código postal
+                            <input name="codigoPostal" placeholder="60637" inputmode="numeric"
+                                   autocomplete="postal-code"
+                                   pattern="[0-9]{5}" maxlength="5" required>
+                        </label>
+
+                        <label>
+                            Ciudad
+                            <input name="ciudad" placeholder="Chicago" autocomplete="address-level2" required>
+                        </label>
+
+                        <label>
+                            Estado
+                            <input name="estado" placeholder="Illinois" autocomplete="address-level1" required>
+                        </label>
+
+                        <label class="full-width">
+                            Teléfono
+                            <input name="telefono" placeholder="+1 773 555 0142" type="tel"
+                                   autocomplete="tel" required>
+                        </label>
+
+                    </div>
+                </section>
+
+                <section class="checkout-panel">
+                    <h2>Método de pago</h2>
+
+                    <div class="payment-methods">
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span>Tarjeta de crédito / débito</span>
+                        </label>
+
+                        
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="transfer">
+                            <span>Transferencia bancaria</span>
+                        </label>
+
+                    </div>
+
+                    <div id="card-fields" class="payment-details">
+
+                        <h3>Datos de la tarjeta de prueba</h3>
+
+                        <div class="checkout-fields">
+
+                            <label class="full-width">
+    Nombre del titular de la tarjeta
+    <input type="text"
+           placeholder="Angel Antonio Rivera Zevada"
+           minlength="3"
+           maxlength="100"
+           autocomplete="off">
+</label>
+
+<label class="full-width">
+    Número de tarjeta
+                                <input id="card-number" placeholder="XXXX-XXXX-XXXX-XXXX" inputmode="numeric" maxlength="19" pattern="[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{4}" autocomplete="off">
+                            </label>
+
+                            <div class="card-expiration-field">
+    <span>Fecha de vencimiento</span>
+    <div class="card-expiration-selects">
+        <select id="card-month" aria-label="Mes"></select>
+        <span class="expiration-separator" aria-hidden="true">/</span>
+    <select id="card-year" aria-label="Año"></select>
+    </div>
+</div>
+
+                            <label>
+                                CVC
+                                <input id="card-cvc" placeholder="XXX" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off">
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div id="transfer-fields" class="payment-details" hidden>
+                        <p>Simulación de transferencia bancaria.</p>
+                    </div>
+
+                    <p class="checkout-note">
+                        Pago de demostración. No se realizarán cargos reales.
+                    </p>
+
+                </section>
+
+                <a class="checkout-back" href="carrito.html">
+                    ← Regresar al carrito
+                </a>
+
+            </form>
+
+            <aside class="checkout-summary">
+
+                <h2>Resumen del pedido</h2>
+
+                <div id="checkout-items" aria-live="polite">
+                    Cargando productos...
+                </div>
+
+                <div class="checkout-totals">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="checkout-subtotal">$0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Envío</span>
+                        <strong id="checkout-shipping">$0.00</strong>
+                    </div>
+
+                    <div class="checkout-savings">
+                        <span>Ahorro en ofertas</span>
+                        <strong id="checkout-savings">$0.00</strong>
+                    </div>
+
+                    <div id="checkout-coupon-row" hidden>
+                        <span>Descuento del cupón</span>
+                        <strong id="checkout-discount">$0.00</strong>
+                    </div>
+
+                </div>
+
+                <div class="checkout-total">
+                    <span>Total a pagar</span>
+
+                    <div>
+                        <strong id="checkout-total">$0.00</strong>
+                        <small>MXN</small>
+                    </div>
+                </div>
+
+                <button id="checkout-confirm"
+                        type="submit"
+                        form="checkout-form"
+                        disabled>
+                    CONFIRMAR PAGO
+                </button>
+
+                <p id="checkout-message" role="status"></p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <a class="logo" href="index.html">SHOES X</a>
+        <p>Camina con estilo.</p>
+        <a href="contacto.html">Ayuda y soporte</a>
+        <p>© 2026 SHOES X · Proyecto académico</p>
+    </footer>
+
+</body>
+</html>

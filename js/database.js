@@ -5,7 +5,7 @@
 const ShoesXDB = (() => {
 
     const DB_NAME = "SHOES_X_DB";
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
 
     let connection;
 
@@ -20,6 +20,16 @@ const ShoesXDB = (() => {
             request.onupgradeneeded = () => {
 
                 const db = request.result;
+
+                if (!db.objectStoreNames.contains("orders")) {
+                    const orders = db.createObjectStore("orders", {
+                        keyPath: "id"
+                    });
+
+                    orders.createIndex("userId", "userId", {
+                        unique: false
+                    });
+                }
 
                 if (!db.objectStoreNames.contains("cart")) {
 
@@ -475,6 +485,96 @@ for (const item of items) {
         });
     }
 
+    async function confirmOrder(order, userId = "guest") {
+        const db = await open();
+
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(
+                ["cart", "orders"], "readwrite"
+            );
+
+            const cart = transaction.objectStore("cart");
+            const orders = transaction.objectStore("orders");
+
+            const request = cart.index("userId").getAll(userId);
+
+            let validationError;
+            let savedOrder;
+
+            request.onsuccess = () => {
+                try {
+                    const items = request.result;
+
+                    if (!items.length) {
+                        throw new Error("El carrito esta vacio.");
+                    }
+
+                    const expected = new Map(
+                        order.items.map(item => [
+                            `${item.productId}:${item.size}`,
+                            item.quantity
+                        ])
+                    );
+
+                    if (items.length !== expected.size ||
+                        items.some(item =>
+                            expected.get(
+                                `${item.productId}:${item.size}`
+                            ) !== item.quantity
+                        )) {
+                        throw new Error(
+                            "El carrito cambio. Revisa nuevamente tu pedido."
+                        );
+                    }
+
+                    savedOrder = {
+                        id: "SX-" + crypto.randomUUID(),
+                        userId,
+                        createdAt: new Date().toISOString(),
+                        status: "confirmed",
+                        simulated: true,
+                        paymentMethod: order.paymentMethod,
+                        items: order.items.map(item => ({
+                            productId: item.productId,
+                            size: item.size,
+                            quantity: item.quantity,
+                            name: item.name,
+                            image: item.image,
+                            lineTotal: item.lineTotal
+                        })),
+                        subtotal: order.subtotal,
+                        shipping: order.shipping,
+                        savings: order.savings,
+                        couponDiscount: order.couponDiscount,
+                        total: order.total,
+                        units: order.units
+                    };
+
+                    orders.add(savedOrder);
+
+                    for (const item of items) {
+                        cart.delete([
+                            userId,
+                            item.productId,
+                            item.size
+                        ]);
+                    }
+
+                } catch (error) {
+                    validationError = error;
+                    transaction.abort();
+                }
+            };
+
+            transaction.oncomplete = () => resolve(savedOrder);
+
+            transaction.onabort = () => reject(
+                validationError || transaction.error ||
+                new Error("No se pudo registrar el pedido.")
+            );
+        });
+    }
+
     return {
         open,
         getCart,
@@ -484,7 +584,8 @@ for (const item of items) {
         updateCartSize,
         removeCartItems,
         clearCart,
-        saveCartSizes
+        saveCartSizes,
+        confirmOrder
     };
 
 })();

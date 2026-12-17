@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOES X | Confirmación</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/database.js" defer></script>
+    <script src="js/confirmacion.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a class="logo" href="index.html">SHOES X</a>
+
+        <nav aria-label="Principal">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="catalogo.html?ofertas=1">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="actions">
+            <a href="catalogo.html?favoritos=1">♡ Favoritos</a>
+            <a class="active" href="carrito.html">Carrito</a>
+            <a href="perfil.html">Perfil</a>
+        </div>
+    </header>
+
+    <main class="checkout-page confirmation-page">
+
+    <section class="checkout-panel confirmation-panel">
+
+        <p id="confirmation-status" role="status">
+            Consultando pedido...
+        </p>
+
+        <div id="confirmation-content" hidden>
+
+            <div class="confirmation-icon">&#10003;</div>
+
+            <h1>¡Compra confirmada!</h1>
+
+            <p>Tu pedido se ha registrado correctamente.</p>
+
+            <p class="checkout-note">
+                Compra de demostración. No se realizaron cargos reales.
+            </p>
+
+            <div class="confirmation-details checkout-totals">
+
+                <div>
+                    <span>Número de pedido</span>
+                    <strong id="order-id"></strong>
+                </div>
+
+                <div>
+                    <span>Fecha de compra</span>
+                    <strong id="order-date"></strong>
+                </div>
+
+                <div>
+                    <span>Método de pago</span>
+                    <strong id="order-payment"></strong>
+                </div>
+
+                <div>
+                    <span>Productos</span>
+                    <strong id="order-units"></strong>
+                </div>
+
+            </div>
+
+            <div id="order-items"></div>
+
+            <div class="checkout-total">
+                <span>Total de la compra</span>
+                <strong id="order-total"></strong>
+            </div>
+
+        </div>
+
+        <a class="confirmation-button" href="catalogo.html">
+            SEGUIR COMPRANDO
+        </a>
+
+    </section>
+
+</main>
+
+    <footer>
+        <a class="logo" href="index.html">SHOES X</a>
+        <p>Camina con estilo.</p>
+        <a href="contacto.html">Ayuda y soporte</a>
+        <p>© 2026 SHOES X · Proyecto académico</p>
+    </footer>
+
+</body>
+</html>

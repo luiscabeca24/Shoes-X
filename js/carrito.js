@@ -740,3 +740,44 @@ editButton.addEventListener("click", async () => {
     await loadCart();
 });
 
+
+
+/* NAVEGACION AL CHECKOUT */
+
+document.querySelector(".cart-checkout").addEventListener("click", () => {
+    if (cartEditMode) {
+        alert("Finaliza la edicion del carrito antes de continuar.");
+        return;
+    }
+
+    window.location.href = "checkout.html";
+});
+
+
+/* AVISO DE COMPRA COMPLETADA */
+
+window.addEventListener("pageshow", event => {
+
+    const navigation = performance.getEntriesByType("navigation")[0];
+
+    const returned = event.persisted ||
+        navigation?.type === "back_forward";
+
+    const completedOrder = sessionStorage.getItem(
+        "shoesx-order-completed"
+    );
+
+    sessionStorage.removeItem("shoesx-order-completed");
+
+    if (returned && completedOrder) {
+
+        alert("Tu compra ya fue confirmada correctamente. De click a aceptar para volver al inicio.");
+
+        window.location.replace("index.html");
+        return;
+    }
+
+    if (event.persisted) {
+        window.location.reload();
+    }
+});

@@ -598,7 +598,7 @@ function renderProductPricing() {
 }
 
 function renderProduct() {
-    document.title = `${product.nombre} | SHOES X`;
+    document.title = `SHOES X | ${product.nombre}`;
 
     $("breadcrumb-name").textContent = product.nombre;
 
