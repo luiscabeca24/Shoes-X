@@ -9,9 +9,12 @@
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/checkout-phone.css">
     <link rel="stylesheet" href="css/responsive.css">
 
     <script src="js/database.js" defer></script>
+    <script src="js/vendor/libphonenumber-max.js" defer></script>
+    <script src="js/checkout-phone.js" defer></script>
     <script src="js/checkout.js" defer></script>
 </head>
 
@@ -87,11 +90,63 @@
                             <input name="estado" placeholder="Illinois" autocomplete="address-level1" required>
                         </label>
 
-                        <label class="full-width">
-                            Teléfono
-                            <input name="telefono" placeholder="+1 773 555 0142" type="tel"
-                                   autocomplete="tel" required>
-                        </label>
+                        <div class="full-width sx-phone-field">
+    <label for="checkout-phone">Teléfono</label>
+
+    <div class="sx-phone-row">
+
+        <div class="sx-phone-selector">
+
+            <button type="button"
+                    id="phone-country-button"
+                    aria-expanded="false"
+                    aria-controls="phone-country-menu">
+
+                <img id="phone-country-flag"
+                     src="assets/flags/mx.svg"
+                     alt="">
+
+                <span id="phone-country-code">MX +52</span>
+
+                <span class="sx-phone-arrow">⌄</span>
+            </button>
+
+            <div id="phone-country-menu"
+                 class="sx-phone-menu"
+                 hidden>
+
+                <input type="search"
+                       id="phone-country-search"
+                       placeholder="Buscar país"
+                       aria-label="Buscar país"
+                       autocomplete="off">
+
+                <div id="phone-country-list"
+                     class="sx-phone-list"
+                     aria-label="Países disponibles">
+                </div>
+
+            </div>
+
+        </div>
+
+        <input id="checkout-phone"
+               name="telefono"
+               type="tel"
+               inputmode="numeric"
+               autocomplete="tel-national"
+               placeholder="Número telefónico"
+               pattern="[0-9]+"
+               aria-describedby="phone-validation-message"
+               required>
+
+    </div>
+
+    <small id="phone-validation-message"
+           class="sx-phone-message"
+           aria-live="polite"></small>
+
+</div>
 
                     </div>
                 </section>

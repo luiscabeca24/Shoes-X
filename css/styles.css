@@ -417,3 +417,73 @@ footer a:hover {
 #destacados .product-card {
     position: relative;
 }
+
+
+/* CONFIRMACION VISUAL AL AGREGAR AL CARRITO */
+
+#add-to-cart {
+    transition:
+        background-color 250ms ease,
+        color 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease,
+        transform 250ms ease;
+}
+
+#add-to-cart.sx-cart-added,
+#add-to-cart.sx-cart-added:disabled {
+    background-color: #43b96b;
+    border-color: #43b96b;
+    color: #080808;
+    opacity: 1;
+    filter: none;
+    cursor: default;
+    box-shadow: 0 0 15px rgba(67, 185, 107, 0.25);
+    animation: sxCartConfirmation 250ms ease;
+}
+
+@keyframes sxCartConfirmation {
+    0% {
+        transform: scale(0.98);
+    }
+
+    60% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #add-to-cart,
+    #add-to-cart.sx-cart-added {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* ICONO CIRCULAR DE CONFIRMACION */
+
+#add-to-cart.sx-cart-added {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sx-cart-check {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 1.8px solid currentColor;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+

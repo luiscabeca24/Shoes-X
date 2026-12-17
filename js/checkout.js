@@ -77,7 +77,9 @@ async function buildCheckoutState() {
         throw new Error("No se pudo cargar el catalogo.");
     }
 
-    const products = await response.json();
+    const products = await ShoesXDB.getProductsWithInventory(
+            await response.json()
+        );
     const cartItems = await ShoesXDB.getCart();
 
     let subtotal = 0;
@@ -346,6 +348,104 @@ cardYear.addEventListener("change", validateCardExpiration);
 validateCardExpiration();
 
 
+/* VALIDACION DE CARACTERES DEL CHECKOUT */
+
+const checkoutTextRules = [
+    {
+        selector: '[name="nombre"]',
+        invalid: /[^\p{L}\p{M} ]/gu,
+        valid: /^\p{L}[\p{L}\p{M} ]*$/u,
+        message: "Escribe un nombre utilizando solo letras y espacios."
+    },
+    {
+        selector: '[name="ciudad"]',
+        invalid: /[^\p{L}\p{M} ]/gu,
+        valid: /^\p{L}[\p{L}\p{M} ]*$/u,
+        message: "Escribe una ciudad utilizando solo letras y espacios."
+    },
+    {
+        selector: '[name="estado"]',
+        invalid: /[^\p{L}\p{M} ]/gu,
+        valid: /^\p{L}[\p{L}\p{M} ]*$/u,
+        message: "Escribe un estado utilizando solo letras y espacios."
+    },
+    {
+        selector: '#card-fields input[type="text"]',
+        invalid: /[^\p{L}\p{M} ]/gu,
+        valid: /^\p{L}[\p{L}\p{M} ]*$/u,
+        message: "Escribe el nombre del titular utilizando solo letras y espacios."
+    },
+    {
+        selector: '[name="direccion"]',
+        invalid: /[^\p{L}\p{M}0-9 .,#/()'-]/gu,
+        valid: /^(?=.*[\p{L}0-9])[\p{L}\p{M}0-9 .,#/()'-]+$/u,
+        message: "Escribe una direccion valida."
+    },
+    {
+        selector: '[name="colonia"]',
+        invalid: /[^\p{L}\p{M}0-9 .'-]/gu,
+        valid: /^(?=.*[\p{L}0-9])[\p{L}\p{M}0-9 .'-]+$/u,
+        message: "Escribe una colonia valida."
+    },
+    {
+        selector: '[name="codigoPostal"]',
+        invalid: /[^0-9]/g,
+        valid: /^[0-9]{5}$/,
+        message: "El codigo postal debe contener 5 digitos."
+    }
+];
+
+function validateCheckoutTextFields() {
+
+    if (typeof window.validateCheckoutPhone === "function") {
+        window.validateCheckoutPhone();
+    } else {
+        document.querySelector('[name="telefono"]')
+            .setCustomValidity("No se pudo validar el telefono.");
+    }
+
+    for (const rule of checkoutTextRules) {
+
+        const field = document.querySelector(rule.selector);
+
+        if (!field) continue;
+
+        const value = field.value.trim();
+
+        field.setCustomValidity(
+            field.disabled || rule.valid.test(value)
+                ? ""
+                : rule.message
+        );
+    }
+}
+
+for (const rule of checkoutTextRules) {
+
+    const field = document.querySelector(rule.selector);
+
+    if (!field) continue;
+
+    field.addEventListener("input", () => {
+
+        field.value = field.value
+            .normalize("NFC")
+            .replace(rule.invalid, "");
+
+        validateCheckoutTextFields();
+    });
+
+    field.addEventListener("blur", () => {
+
+        field.value = field.value
+            .trim()
+            .replace(/ +/g, " ");
+
+        validateCheckoutTextFields();
+    });
+}
+
+
 /* VALIDACION DEL METODO DE PAGO */
 
 function validatePaymentFields() {
@@ -372,6 +472,7 @@ validatePaymentFields();
 /* PROCESAR PEDIDO SIMULADO */
 
 let processingOrder = false;
+let checkoutInventoryRefreshing = false;
 
 function checkoutFingerprint(state) {
     return JSON.stringify({
@@ -390,10 +491,11 @@ function checkoutFingerprint(state) {
 checkoutForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    if (processingOrder || !checkoutState) return;
+    if (processingOrder || checkoutInventoryRefreshing || !checkoutState) return;
 
     validatePaymentFields();
     validateCardExpiration();
+    validateCheckoutTextFields();
 
     if (!checkoutForm.reportValidity()) return;
 
@@ -489,6 +591,7 @@ checkoutForm.addEventListener("submit", async event => {
 function updateCheckoutButton() {
     validatePaymentFields();
     validateCardExpiration();
+    validateCheckoutTextFields();
 
     const fieldsValid = [...checkoutForm.elements]
         .filter(field => field.willValidate)
@@ -507,6 +610,7 @@ function updateCheckoutButton() {
 
     document.getElementById("checkout-confirm").disabled =
         processingOrder ||
+        checkoutInventoryRefreshing ||
         !checkoutState ||
         !checkoutState.items.length ||
         checkoutState.issues.length > 0 ||
@@ -521,3 +625,45 @@ function updateCheckoutButton() {
 window.addEventListener("pageshow", updateCheckoutButton);
 
 updateCheckoutButton();
+
+
+/* REABASTECIMIENTO AUTOMATICO DEL CHECKOUT */
+
+let checkoutInventoryPeriod = ShoesXDB.inventoryPeriod();
+
+async function refreshCheckoutInventoryPeriod() {
+
+    const currentPeriod = ShoesXDB.inventoryPeriod();
+
+    if (currentPeriod === checkoutInventoryPeriod ||
+        processingOrder ||
+        checkoutInventoryRefreshing) {
+        return;
+    }
+
+    checkoutInventoryRefreshing = true;
+    updateCheckoutButton();
+
+    try {
+
+        await loadCheckout();
+
+        checkoutInventoryPeriod = currentPeriod;
+
+    } catch (error) {
+        console.error(error);
+
+    } finally {
+
+        checkoutInventoryRefreshing = false;
+        updateCheckoutButton();
+    }
+}
+
+setInterval(refreshCheckoutInventoryPeriod, 1000);
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        refreshCheckoutInventoryPeriod();
+    }
+});

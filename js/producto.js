@@ -194,6 +194,8 @@ function renderStars(container, rating) {
    TALLAS
 ======================================== */
 
+let productInventoryBase = null;
+let sizeInventoryVersion = 0;
 let sizeCartItems = [];
 let sizeStockReady = false;
 let sizeCartBusy = false;
@@ -214,10 +216,28 @@ function availableForSize(size) {
 }
 
 async function refreshSizeAvailability() {
+
+    const version = ++sizeInventoryVersion;
+
     try {
-        sizeCartItems = await ShoesXDB.getCart();
+
+        const [updatedProducts, cartItems] = await Promise.all([
+            ShoesXDB.getProductsWithInventory([productInventoryBase]),
+            ShoesXDB.getCart()
+        ]);
+
+        if (version !== sizeInventoryVersion) return;
+
+        product.stockPorTalla = updatedProducts[0].stockPorTalla;
+        product.stock = updatedProducts[0].stock;
+
+        sizeCartItems = cartItems;
         sizeStockReady = true;
+
     } catch (error) {
+
+        if (version !== sizeInventoryVersion) return;
+
         sizeStockReady = false;
         console.error(error);
     }
@@ -521,10 +541,16 @@ function initCart() {
                 inventoryForSize(selectedSize)
             );
 
-            button.textContent = "Producto agregado";
+            button.innerHTML = '<span class="sx-cart-check" aria-hidden="true">✓</span><span>Producto agregado al carrito</span>';
+            button.classList.add("sx-cart-added");
+
+            const confirmationDelay = new Promise(resolve =>
+                setTimeout(resolve, 3000)
+            );
             quantity = 1;
 
             await refreshSizeAvailability();
+            await confirmationDelay;
 
             
 
@@ -535,6 +561,7 @@ function initCart() {
 
         } finally {
             sizeCartBusy = false;
+            button.classList.remove("sx-cart-added");
             button.textContent = originalText;
 
             renderSizes();
@@ -654,7 +681,11 @@ async function init() {
             throw new Error("No se pudo cargar el catálogo.");
         }
 
-        const data = await response.json();
+        const rawData = await response.json();
+
+        const data = await ShoesXDB.getProductsWithInventory(
+            Array.isArray(rawData) ? rawData : rawData.value
+        );
 
         const products = Array.isArray(data)
             ? data
@@ -672,6 +703,10 @@ async function init() {
             throw new Error("El producto solicitado no existe.");
         }
 
+        productInventoryBase = (
+            Array.isArray(rawData) ? rawData : rawData.value
+        ).find(item => Number(item.id) === id);
+
         renderProduct();
 
         actualizarProductoDestacado(products);
@@ -683,8 +718,9 @@ async function init() {
             const periodoActual =
                 Math.floor(Date.now() / (3 * 60 * 60 * 1000));
 
-            if (periodoActual !== ultimoPeriodoProducto) {
+            if (periodoActual !== ultimoPeriodoProducto && !sizeCartBusy) {
                 ultimoPeriodoProducto = periodoActual;
+                refreshSizeAvailability();
                 actualizarProductoDestacado(products);
             }
         }, 1000);
@@ -698,3 +734,18 @@ async function init() {
 }
 
 init();
+
+
+/* ACTUALIZAR INVENTARIO AL REGRESAR A LA PAGINA */
+
+window.addEventListener("pageshow", event => {
+    if (event.persisted && productInventoryBase && !sizeCartBusy) {
+        refreshSizeAvailability();
+    }
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && productInventoryBase && !sizeCartBusy) {
+        refreshSizeAvailability();
+    }
+});

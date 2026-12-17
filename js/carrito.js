@@ -312,7 +312,9 @@ async function loadCart() {
             throw new Error("No se pudo cargar el catalogo.");
         }
 
-        const products = await response.json();
+        const products = await ShoesXDB.getProductsWithInventory(
+            await response.json()
+        );
 
         let subtotal = 0;
         let savings = 0;
@@ -781,3 +783,44 @@ window.addEventListener("pageshow", event => {
         window.location.reload();
     }
 });
+
+/* REABASTECIMIENTO AUTOMATICO DEL CARRITO */
+
+let cartInventoryPeriod = ShoesXDB.inventoryPeriod();
+let cartInventoryRefreshing = false;
+
+async function refreshCartInventoryPeriod() {
+
+    const currentPeriod = ShoesXDB.inventoryPeriod();
+
+    if (currentPeriod === cartInventoryPeriod ||
+        cartEditMode ||
+        editButton.disabled ||
+        cartInventoryRefreshing) {
+        return;
+    }
+
+    cartInventoryRefreshing = true;
+
+    try {
+
+        await loadCart();
+
+        cartInventoryPeriod = currentPeriod;
+
+    } catch (error) {
+        console.error(error);
+
+    } finally {
+        cartInventoryRefreshing = false;
+    }
+}
+
+setInterval(refreshCartInventoryPeriod, 1000);
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        refreshCartInventoryPeriod();
+    }
+});
+

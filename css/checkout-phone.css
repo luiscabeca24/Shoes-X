@@ -1,0 +1,150 @@
+/* SELECTOR INTERNACIONAL DE TELEFONO */
+
+.sx-phone-field {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.sx-phone-field > label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.sx-phone-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    min-width: 0;
+}
+
+.sx-phone-selector {
+    position: relative;
+    flex: 0 0 138px;
+}
+
+#phone-country-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #363636;
+    border-radius: 5px;
+    background: #0d0d0d;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+#phone-country-button:hover,
+#phone-country-button[aria-expanded="true"] {
+    border-color: #43b96b;
+}
+
+.sx-phone-selector img {
+    width: 23px;
+    height: 17px;
+    object-fit: cover;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+#phone-country-code {
+    white-space: nowrap;
+}
+
+.sx-phone-arrow {
+    color: #43b96b;
+    font-size: 16px;
+}
+
+#checkout-phone {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.sx-phone-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 100;
+    width: min(280px, 80vw);
+    padding: 10px;
+    border: 1px solid #363636;
+    border-radius: 8px;
+    background: #151515;
+    box-shadow: 0 10px 30px #0008;
+}
+
+.sx-phone-menu[hidden] {
+    display: none !important;
+}
+
+#phone-country-search {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.sx-phone-list {
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #444 #151515;
+}
+
+.sx-phone-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: #eee;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.sx-phone-option:hover,
+.sx-phone-option:focus-visible {
+    background: #252525;
+}
+
+.sx-phone-option.selected {
+    background: #172d20;
+    color: #43b96b;
+}
+
+.sx-phone-dial {
+    margin-left: auto;
+    color: #a9a9a9;
+}
+
+.sx-phone-option.selected .sx-phone-dial {
+    color: #43b96b;
+}
+
+.sx-phone-empty {
+    padding: 10px;
+    color: #999;
+    font-size: 13px;
+}
+
+.sx-phone-message {
+    display: block;
+    margin-top: 6px;
+    color: #e97979;
+    font-size: 12px;
+}
+
+.sx-phone-message:empty {
+    display: none;
+}

@@ -486,6 +486,19 @@ for (const item of items) {
     }
 
     async function confirmOrder(order, userId = "guest") {
+        const response = await fetch("data/productos.json");
+
+        if (!response.ok) {
+            throw new Error("No se pudo verificar el inventario.");
+        }
+
+        const data = await response.json();
+        const baseProducts = Array.isArray(data) ? data : data.value;
+
+        if (!Array.isArray(baseProducts)) {
+            throw new Error("Inventario no disponible.");
+        }
+
         const db = await open();
 
         return new Promise((resolve, reject) => {
@@ -496,6 +509,7 @@ for (const item of items) {
             const cart = transaction.objectStore("cart");
             const orders = transaction.objectStore("orders");
 
+            const soldRequest = orders.getAll();
             const request = cart.index("userId").getAll(userId);
 
             let validationError;
@@ -527,10 +541,56 @@ for (const item of items) {
                         );
                     }
 
+                    /* VALIDACION FINAL DEL INVENTARIO */
+
+                    const confirmedAt = new Date();
+
+                    const sold = calculatePeriodSales(
+                        soldRequest.result,
+                        inventoryPeriod(confirmedAt.getTime())
+                    );
+
+                    for (const item of items) {
+
+                        const product = baseProducts.find(p =>
+                            Number(p.id) === Number(item.productId)
+                        );
+
+                        const originalStock = Number(
+                            product?.stockPorTalla?.[
+                                String(Number(item.size))
+                            ]
+                        );
+
+                        const key = inventoryKey(
+                            item.productId,
+                            item.size
+                        );
+
+                        const available = Math.max(
+                            0,
+                            originalStock - (sold.get(key) || 0)
+                        );
+
+                        if (!product ||
+                            !Number.isInteger(originalStock) ||
+                            originalStock < 0 ||
+                            !Number.isInteger(item.quantity) ||
+                            item.quantity < 1 ||
+                            item.quantity > available) {
+
+                            throw new Error(
+                                "Existencias insuficientes para " +
+                                (product?.nombre || "el producto") +
+                                ", talla " + item.size + "."
+                            );
+                        }
+                    }
+
                     savedOrder = {
                         id: "SX-" + crypto.randomUUID(),
                         userId,
-                        createdAt: new Date().toISOString(),
+                        createdAt: confirmedAt.toISOString(),
                         status: "confirmed",
                         simulated: true,
                         paymentMethod: order.paymentMethod,
@@ -575,6 +635,93 @@ for (const item of items) {
         });
     }
 
+    /* INVENTARIO DINAMICO */
+
+    const INVENTORY_INTERVAL = 3 * 60 * 60 * 1000;
+
+    function inventoryPeriod(time = Date.now()) {
+        return Math.floor(time / INVENTORY_INTERVAL);
+    }
+
+    function inventoryKey(productId, size) {
+        return `${Number(productId)}:${Number(size)}`;
+    }
+
+    function calculatePeriodSales(orders, period = inventoryPeriod()) {
+
+        const sold = new Map();
+
+        for (const order of orders) {
+
+            if (order.status !== "confirmed" ||
+                order.simulated !== true) {
+                continue;
+            }
+
+            const orderPeriod = inventoryPeriod(
+                Date.parse(order.createdAt)
+            );
+
+            if (orderPeriod !== period) continue;
+
+            for (const item of order.items || []) {
+
+                const key = inventoryKey(
+                    item.productId,
+                    item.size
+                );
+
+                sold.set(
+                    key,
+                    (sold.get(key) || 0) + Number(item.quantity)
+                );
+            }
+        }
+
+        return sold;
+    }
+
+    async function getProductsWithInventory(products) {
+
+        const db = await open();
+
+        const orders = await new Promise((resolve, reject) => {
+
+            const request = db.transaction("orders", "readonly")
+                .objectStore("orders")
+                .getAll();
+
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+
+        const sold = calculatePeriodSales(orders);
+
+        return products.map(product => {
+
+            const stockPorTalla = {};
+
+            for (const [size, stock] of Object.entries(
+                product.stockPorTalla || {}
+            )) {
+
+                const key = inventoryKey(product.id, size);
+
+                stockPorTalla[size] = Math.max(
+                    0,
+                    Number(stock) - (sold.get(key) || 0)
+                );
+            }
+
+            return {
+                ...product,
+                stockPorTalla,
+                stock: Object.values(stockPorTalla)
+                    .reduce((sum, stock) => sum + stock, 0)
+            };
+        });
+    }
+
     return {
         open,
         getCart,
@@ -585,7 +732,9 @@ for (const item of items) {
         removeCartItems,
         clearCart,
         saveCartSizes,
-        confirmOrder
+        confirmOrder,
+        inventoryPeriod,
+        getProductsWithInventory
     };
 
 })();
