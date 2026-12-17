@@ -537,7 +537,40 @@ checkoutForm.addEventListener("submit", async event => {
             return;
         }
 
+        let rewardCoupon = null;
+
+        try {
+            const couponResponse = await fetch("data/cupones.json");
+
+            if (couponResponse.ok) {
+                const coupons = await couponResponse.json();
+
+                const availableCoupons = coupons.filter(coupon =>
+                    coupon.activo === true &&
+                    [10,20,30,40,50,60,70,80,90].includes(
+                        Number(coupon.descuento)
+                    ) &&
+                    /^\d{4}-\d{4}-\d{4}-\d{4}$/.test(coupon.codigo)
+                );
+
+                if (availableCoupons.length > 0) {
+                    const selected = availableCoupons[
+                        Math.floor(Math.random() * availableCoupons.length)
+                    ];
+
+                    rewardCoupon = {
+                        codigo: selected.codigo,
+                        descuento: Number(selected.descuento)
+                    };
+                }
+            }
+
+        } catch (error) {
+            console.error("No se pudo generar la recompensa.", error);
+        }
+
         const order = await ShoesXDB.confirmOrder({
+            rewardCoupon,
             paymentMethod,
             items: state.items.map(item => ({
                 productId: Number(item.product.id),

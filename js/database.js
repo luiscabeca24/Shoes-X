@@ -599,6 +599,15 @@ for (const item of items) {
                         }
                     }
 
+                    const firstPurchase = !soldRequest.result.some(previousOrder =>
+                        previousOrder.userId === userId &&
+                        previousOrder.status === "confirmed" &&
+                        previousOrder.simulated === true
+                    );
+
+                    const winsReward =
+                        firstPurchase || Math.random() < 0.10;
+
                     savedOrder = {
                         id: "SX-" + crypto.randomUUID(),
                         userId,
@@ -606,6 +615,7 @@ for (const item of items) {
                         status: "confirmed",
                         simulated: true,
                         paymentMethod: order.paymentMethod,
+                        rewardCoupon: winsReward ? (order.rewardCoupon ?? null) : null,
                         items: order.items.map(item => ({
                             productId: item.productId,
                             size: item.size,

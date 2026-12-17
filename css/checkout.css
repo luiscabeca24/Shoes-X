@@ -441,3 +441,106 @@
     }
 }
 
+
+
+/* RECOMPENSA POR COMPRA */
+
+.reward-coupon[hidden] {
+    display: none !important;
+}
+
+.reward-coupon {
+    margin: 30px 0;
+    padding: 28px 22px;
+    border: 1px solid #48b56870;
+    border-radius: 10px;
+    background: #101c14;
+    text-align: center;
+}
+
+.reward-icon {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 15px;
+    background: #48b56818;
+    border-radius: 50%;
+    color: #48b568;
+}
+
+.reward-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.reward-coupon h2 {
+    color: #fff;
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.reward-coupon p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+.reward-discount {
+    color: #48b568;
+    font-size: 44px;
+    font-weight: 800;
+    margin: 15px 0 20px;
+}
+
+.reward-code-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #0b0b0b;
+    border: 1px dashed #48b568;
+    border-radius: 6px;
+    padding: 15px;
+}
+
+#reward-code {
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: #48b568;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+#reward-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #48b56818;
+    border: 1px solid #48b56860;
+    color: #48b568;
+    border-radius: 5px;
+    padding: 9px 13px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+#reward-copy:hover {
+    background: #48b568;
+    color: #080808;
+}
+
+#reward-copy svg {
+    width: 16px;
+    height: 16px;
+}
+
+#reward-copy-status {
+    color: #48b568;
+    display: block;
+    font-size: 12px;
+    min-height: 16px;
+    margin-top: 10px;
+}

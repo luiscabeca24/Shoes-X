@@ -79,6 +79,8 @@ async function loadConfirmation() {
             container.append(row);
         }
 
+        renderRewardCoupon(order.rewardCoupon);
+
         status.hidden = true;
         document.getElementById("confirmation-content").hidden = false;
 
@@ -89,3 +91,42 @@ async function loadConfirmation() {
 }
 
 loadConfirmation();
+
+/* RECOMPENSA POR COMPRA */
+
+function renderRewardCoupon(coupon) {
+    if (!coupon ||
+        ![10,20,30,40,50,60,70,80,90].includes(
+            Number(coupon.descuento)
+        ) ||
+        !/^\d{4}-\d{4}-\d{4}-\d{4}$/.test(coupon.codigo)
+    ) {
+        return;
+    }
+
+    const panel = document.getElementById("reward-coupon");
+    const button = document.getElementById("reward-copy");
+    const message = document.getElementById("reward-copy-status");
+
+    setText("reward-discount", `${coupon.descuento}% OFF`);
+    setText("reward-code", coupon.codigo);
+
+    panel.hidden = false;
+
+    button.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(coupon.codigo);
+
+            button.querySelector("span").textContent = "Copiado";
+            message.textContent = "\u2713 Codigo copiado correctamente.";
+
+            setTimeout(() => {
+                button.querySelector("span").textContent = "Copiar";
+                message.textContent = "";
+            }, 2500);
+
+        } catch (error) {
+            message.textContent = "Selecciona y copia el codigo manualmente.";
+        }
+    });
+}
