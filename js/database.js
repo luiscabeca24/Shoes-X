@@ -418,7 +418,12 @@ const ShoesXDB = (() => {
                         );
 
                         if (!current ||
-                            !change.allowedSizes.includes(change.newSize)) {
+                            !change.allowedSizes.includes(change.newSize) ||
+                            (change.expectedQuantity !== undefined &&
+                             current.quantity !== change.expectedQuantity) ||
+                            (change.quantity !== undefined &&
+                             (!Number.isInteger(change.quantity) ||
+                              change.quantity < 1))) {
                             throw new Error("Cambio de talla no valido.");
                         }
 
@@ -433,7 +438,8 @@ const ShoesXDB = (() => {
 
                         const updated = {
                             ...item,
-                            size: change ? change.newSize : item.size
+                            size: change ? change.newSize : item.size,
+                            quantity: change?.quantity ?? item.quantity
                         };
 
                         const key = `${updated.productId}:${updated.size}`;

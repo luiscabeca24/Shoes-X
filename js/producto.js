@@ -199,6 +199,7 @@ let sizeInventoryVersion = 0;
 let sizeCartItems = [];
 let sizeStockReady = false;
 let sizeCartBusy = false;
+let sizeCartCooldown = false;
 
 function inventoryForSize(size) {
     return Number(product.stockPorTalla?.[String(Number(size))]) || 0;
@@ -297,7 +298,7 @@ function renderStock() {
     specStock.classList.remove("stock-low", "stock-empty", "spec-green");
 
     $("add-to-cart").disabled =
-        !sizeStockReady || sizeCartBusy || stock === 0;
+        !sizeStockReady || sizeCartBusy || sizeCartCooldown || stock === 0;
 
     if (!sizeStockReady) {
         mainStock.textContent = "Consultando existencias...";
@@ -512,7 +513,7 @@ function initCart() {
     const message = $("size-message");
 
     button.addEventListener("click", async () => {
-        if (sizeCartBusy || !sizeStockReady) return;
+        if (sizeCartBusy || sizeCartCooldown || !sizeStockReady) return;
 
         message.textContent = "";
 
@@ -542,6 +543,7 @@ function initCart() {
             );
 
             button.innerHTML = '<span class="sx-cart-check" aria-hidden="true">✓</span><span>Producto agregado al carrito</span>';
+            sizeCartCooldown = true;
             button.classList.add("sx-cart-added");
 
             const confirmationDelay = new Promise(resolve =>
@@ -550,6 +552,12 @@ function initCart() {
             quantity = 1;
 
             await refreshSizeAvailability();
+            sizeCartBusy = false;
+
+            renderSizes();
+            renderStock();
+            updateQuantity();
+
             await confirmationDelay;
 
             
@@ -561,6 +569,7 @@ function initCart() {
 
         } finally {
             sizeCartBusy = false;
+            sizeCartCooldown = false;
             button.classList.remove("sx-cart-added");
             button.textContent = originalText;
 

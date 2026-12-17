@@ -37,7 +37,7 @@ function cartElement(tag, className, content) {
     return element;
 }
 
-function createCartItem(product, item) {
+function createCartItem(product, item, cartItems, rerender) {
 
     const card = cartElement("article", "cart-item");
 
@@ -79,44 +79,94 @@ function createCartItem(product, item) {
 
     sizeSelect.setAttribute("aria-label", "Cambiar talla del producto");
 
+    const sizeKey = `${product.id}:${item.originalSize}`;
+
+    function stockForSize(size) {
+        return Number(product.stockPorTalla?.[String(Number(size))]) || 0;
+    }
+
+    function availableSize(size) {
+        const reserved = cartItems.reduce((sum, other) => {
+            if (
+                Number(other.productId) === Number(product.id) &&
+                Number(other.originalSize) !== Number(item.originalSize) &&
+                Number(other.size) === Number(size)
+            ) {
+                return sum + Number(other.quantity);
+            }
+
+            return sum;
+        }, 0);
+
+        return Math.max(0, stockForSize(size) - reserved);
+    }
+
+    function saveDraft(newSize, newQuantity, notice = "") {
+        pendingSizeChanges.set(sizeKey, {
+            productId: Number(product.id),
+            oldSize: Number(item.originalSize),
+            newSize: Number(newSize),
+            allowedSizes: product.tallas.map(Number),
+            stock: stockForSize(newSize),
+            quantity: newQuantity,
+            expectedQuantity: item.originalQuantity,
+            notice
+        });
+
+        rerender();
+    }
+
     for (const size of product.tallas) {
         const option = document.createElement("option");
+        const available = availableSize(size);
+        const selected = Number(size) === Number(item.size);
 
         option.value = size;
-        option.textContent = `${size} MX`;
-        option.selected = Number(size) === Number(item.size);
+        option.selected = selected;
+        option.disabled = available === 0 && !selected;
+
+        option.textContent = available === 0
+            ? `${size} MX - Sin disponibilidad`
+            : `${size} MX`;
 
         sizeSelect.append(option);
     }
 
-    const sizeKey = `${product.id}:${item.size}`;
-
-    if (pendingSizeChanges.has(sizeKey)) {
-        sizeSelect.value =
-            pendingSizeChanges.get(sizeKey).newSize;
-    }
-
     sizeSelect.addEventListener("change", () => {
         const newSize = Number(sizeSelect.value);
+        const available = availableSize(newSize);
 
-        if (newSize === Number(item.size)) {
-            pendingSizeChanges.delete(sizeKey);
-        } else {
-            pendingSizeChanges.set(sizeKey, {
-                productId: Number(product.id),
-                oldSize: Number(item.size),
-                newSize,
-                allowedSizes: product.tallas.map(Number),
-                stock: Number(product.stockPorTalla?.[String(newSize)]) || 0
-            });
+        if (available < 1) {
+            sizeSelect.value = item.size;
+            return;
         }
 
-        meta.textContent =
-            `Talla: ${newSize} MX | Color: ${colors}`;
+        const adjustedQuantity = Math.min(item.quantity, available);
+
+        const notice = adjustedQuantity < item.quantity
+            ? `\u26A0\uFE0E Solo hay ${adjustedQuantity} ${adjustedQuantity === 1 ? "unidad disponible" : "unidades disponibles"} para esta talla. Se ajustó la cantidad automáticamente.`
+            : "";
+
+        saveDraft(newSize, adjustedQuantity, notice);
     });
 
     sizeLabel.append(sizeSelect);
     sizeEditor.append(sizeLabel);
+
+    const stockNotice = cartElement(
+        "p",
+        "cart-size-stock-notice",
+        pendingSizeChanges.get(sizeKey)?.notice || ""
+    );
+
+    stockNotice.setAttribute("role", "status");
+    stockNotice.style.color = "#ffb347";
+    stockNotice.style.fontSize = "13px";
+    stockNotice.style.fontWeight = "600";
+    stockNotice.style.margin = "8px 0 0";
+    stockNotice.hidden = !stockNotice.textContent;
+
+    sizeEditor.append(stockNotice);
 
     const priceBox = document.createElement("div");
     const priceRow = cartElement("div", "cart-price-row");
@@ -167,47 +217,47 @@ function createCartItem(product, item) {
     plus.setAttribute("aria-label", "Aumentar cantidad");
 
     minus.disabled = item.quantity <= 1;
-
-    plus.disabled = item.quantity >= (Number(product.stockPorTalla?.[String(Number(item.size))]) || 0);
+    plus.disabled = item.quantity >= availableSize(item.size);
 
     async function changeQuantity(change) {
-
         if (changeQuantity.busy) return;
 
         const newQuantity = item.quantity + change;
 
-        if (newQuantity < 1) return;
+        if (
+            newQuantity < 1 ||
+            newQuantity > availableSize(item.size)
+        ) {
+            return;
+        }
+
+        if (cartEditMode) {
+            saveDraft(item.size, newQuantity);
+            return;
+        }
 
         changeQuantity.busy = true;
-
         minus.disabled = true;
         plus.disabled = true;
 
         try {
-
             await ShoesXDB.updateCartQuantity(
                 product.id,
                 item.size,
                 newQuantity,
-                (Number(product.stockPorTalla?.[String(Number(item.size))]) || 0)
+                stockForSize(item.size)
             );
 
             await loadCart();
 
         } catch (error) {
-
             alert(error.message);
-
             console.error(error);
 
         } finally {
-
             changeQuantity.busy = false;
-
             minus.disabled = item.quantity <= 1;
-
-            plus.disabled =
-                item.quantity >= (Number(product.stockPorTalla?.[String(Number(item.size))]) || 0);
+            plus.disabled = item.quantity >= availableSize(item.size);
         }
     }
 
@@ -261,8 +311,10 @@ function createCartItem(product, item) {
 
             await ShoesXDB.removeFromCart(
                 product.id,
-                item.size
+                item.originalSize
             );
+
+            pendingSizeChanges.delete(sizeKey);
 
             await loadCart();
 
@@ -316,73 +368,104 @@ async function loadCart() {
             await response.json()
         );
 
-        let subtotal = 0;
-        let savings = 0;
-        let units = 0;
+        const savedItems = await ShoesXDB.getCart();
 
-        container.replaceChildren();
-
-        const breakdown = document.getElementById("cart-breakdown");
-        breakdown.replaceChildren();
-
-        const cartItems = await ShoesXDB.getCart();
-
-        for (const item of cartItems) {
-
-            const product = products.find(
-                p => Number(p.id) === item.productId
-            );
-
-            if (!product) continue;
-
-            const finalPrice = cartFinalPrice(product);
-
-            subtotal += finalPrice * item.quantity;
-
-            savings += (
-                Number(product.precio) - finalPrice
-            ) * item.quantity;
-
-            units += item.quantity;
-
-            breakdown.append(
-                createBreakdownItem(product, item, cartItems)
-            );
-
-            container.append(
-                createCartItem(product, item)
-            );
-        }
-
-        const shipping = units > 0 ? SHIPPING_COST + (units * 50) : 0;
-
-        document.getElementById("cart-count").textContent =
-            `${units} productos en tu carrito`;
-
-        document.getElementById("cart-subtotal").textContent =
-            cartMoney.format(subtotal);
-
-        document.getElementById("cart-shipping").textContent =
-            cartMoney.format(shipping);
-
-        document.getElementById("cart-savings").textContent =
-            cartMoney.format(savings);
-
-        currentSubtotal = subtotal;
-        currentShipping = shipping;
-
-        updateEmptyCartState(units);
-
-        updateCouponTotal();
+        renderCart(products, savedItems);
 
     } catch (error) {
-
         container.textContent = "No se pudieron cargar los productos.";
         console.error(error);
-
     }
 }
 
+function renderCart(products, savedItems) {
+    const container = document.getElementById("cart-items");
+    const breakdown = document.getElementById("cart-breakdown");
+
+    container.replaceChildren();
+    breakdown.replaceChildren();
+
+    const cartItems = savedItems.map(item => {
+        const key = `${item.productId}:${item.size}`;
+        const draft = pendingSizeChanges.get(key);
+
+        return {
+            ...item,
+            originalSize: item.size,
+            originalQuantity: item.quantity,
+            size: draft ? draft.newSize : item.size,
+            quantity: draft ? draft.quantity : item.quantity
+        };
+    });
+
+    let subtotal = 0;
+    let savings = 0;
+    let units = 0;
+
+    for (const item of cartItems) {
+        const product = products.find(
+            p => Number(p.id) === Number(item.productId)
+        );
+
+        if (!product) continue;
+
+        const finalPrice = cartFinalPrice(product);
+
+        subtotal += finalPrice * item.quantity;
+
+        savings += (
+            Number(product.precio) - finalPrice
+        ) * item.quantity;
+
+        units += item.quantity;
+
+        breakdown.append(
+            createBreakdownItem(product, item, cartItems)
+        );
+
+        container.append(
+            createCartItem(
+                product,
+                item,
+                cartItems,
+                () => renderCart(products, savedItems)
+            )
+        );
+    }
+
+    const shipping = units > 0
+        ? SHIPPING_COST + (units * 50)
+        : 0;
+
+    document.getElementById("cart-count").textContent =
+        `${units} productos en tu carrito`;
+
+    document.getElementById("cart-subtotal").textContent =
+        cartMoney.format(subtotal);
+
+    document.getElementById("cart-shipping").textContent =
+        cartMoney.format(shipping);
+
+    document.getElementById("cart-savings").textContent =
+        cartMoney.format(savings);
+
+    currentSubtotal = subtotal;
+    currentShipping = shipping;
+
+    if (units === 0) {
+        cartEditMode = false;
+        pendingSizeChanges.clear();
+
+        document.querySelector(".cart-page")
+            .classList.remove("editing");
+
+        editButton.textContent = "Editar carrito";
+        editButton.setAttribute("aria-pressed", "false");
+    }
+
+    updateEmptyCartState(units);
+    updateCouponTotal();
+}
 loadCart();
 
 
@@ -677,7 +760,7 @@ function updateEmptyCartState(units) {
 
     document.getElementById("empty-cart-banner").hidden = !empty;
 
-    document.querySelector(".cart-checkout").disabled = empty;
+    document.querySelector(".cart-checkout").disabled = empty || cartEditMode;
     document.querySelector(".cart-edit").disabled = empty;
 
     document.getElementById("coupon").disabled = empty;
