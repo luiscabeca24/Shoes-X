@@ -5,7 +5,7 @@
 const ShoesXDB = (() => {
 
     const DB_NAME = "SHOES_X_DB";
-    const DB_VERSION = 2;
+    const DB_VERSION = 3;
 
     let connection;
 
@@ -20,6 +20,12 @@ const ShoesXDB = (() => {
             request.onupgradeneeded = () => {
 
                 const db = request.result;
+
+                if (!db.objectStoreNames.contains("supportMessages")) {
+                    db.createObjectStore("supportMessages", {
+                        keyPath: "id"
+                    });
+                }
 
                 if (!db.objectStoreNames.contains("orders")) {
                     const orders = db.createObjectStore("orders", {

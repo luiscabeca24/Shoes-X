@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <title>SHOES X | Ayuda y soporte</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/contacto.css">
+    <script src="js/database.js" defer></script>
+    <script src="js/contacto.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+      <a class="logo" href="index.html">SHOES X</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Inicio</a
+        ><a href="catalogo.html">Catálogo</a><a href="catalogo.html?ofertas=1">Ofertas</a
+        ><a class="active" aria-current="page" href="contacto.html">Ayuda y soporte</a>
+      </nav>
+      <div class="actions">
+        <a href="catalogo.html?favoritos=1">♡ Favoritos</a
+        ><a href="carrito.html">Carrito</a><a href="perfil.html">Perfil</a>
+      </div>
+    </header>
+
+<main class="support-page">
+
+    <div class="support-breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <span>Ayuda y soporte</span>
+    </div>
+
+    <h1>Ayuda y soporte</h1>
+
+    <p class="support-intro">
+        Estamos aquí para ayudarte con tus compras y resolver tus dudas.
+    </p>
+
+    <div class="support-grid">
+
+        <section class="support-panel">
+            <h2>Envíanos un mensaje</h2>
+
+            <form id="support-form">
+
+                <div class="support-field">
+                    <label for="support-name">Nombre completo</label>
+                    <input id="support-name"
+                           name="nombre"
+                           autocomplete="name"
+                           placeholder="Nombre y apellidos"
+                           maxlength="100"
+                           required>
+                </div>
+
+                <div class="support-field">
+                    <label for="support-email">Correo electrónico</label>
+                    <input id="support-email"
+                           name="correo"
+                           type="email"
+                           autocomplete="email"
+                           placeholder="correo@ejemplo.com"
+                           maxlength="150"
+                           required>
+                </div>
+
+                <div class="support-field">
+                    <label for="support-reason">Motivo de contacto</label>
+                    <select id="support-reason" name="motivo" required>
+                        <option value="">Selecciona un motivo</option>
+                        <option value="pedidos">Consultas sobre pedidos</option>
+                        <option value="envios">Envíos y entregas</option>
+                        <option value="devoluciones">Cambios y devoluciones</option>
+                        <option value="productos">Consultas sobre productos</option>
+                        <option value="pagos">Métodos de pago</option>
+                        <option value="otro">Otro motivo</option>
+                    </select>
+                </div>
+
+                <div class="support-field">
+                    <label for="support-order">
+                        Número de pedido <small>(opcional)</small>
+                    </label>
+                    <input id="support-order"
+                           name="pedido"
+                           placeholder="SX-..."
+                           maxlength="80"
+                           autocomplete="off">
+                </div>
+
+                <div class="support-field">
+                    <label for="support-product">
+                        Producto <small>(opcional)</small>
+                    </label>
+                    <select id="support-product" name="producto">
+                        <option value="">Selecciona un producto</option>
+                    </select>
+                </div>
+
+                <div class="support-field">
+                    <label for="support-message">Mensaje</label>
+                    <textarea id="support-message"
+                              name="mensaje"
+                              rows="6"
+                              minlength="10"
+                              maxlength="1000"
+                              placeholder="¿En qué podemos ayudarte?"
+                              required></textarea>
+                    <small id="support-counter">0 / 1000 caracteres</small>
+                </div>
+
+                <div id="support-status" role="status" aria-live="polite" hidden></div>
+
+                <button class="support-submit"
+                        id="support-submit"
+                        type="submit"
+                        disabled>
+                    ENVIAR MENSAJE
+                </button>
+
+                <p class="support-demo">
+                    Envío de demostración. Las solicitudes se registran localmente.
+                </p>
+
+            </form>
+        </section>
+
+        <aside class="support-sidebar">
+
+            <section class="support-panel">
+                <h2>Atención al cliente</h2>
+
+                <div class="support-quick-links">
+
+                    <button type="button" data-reason="pedidos">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                            <path d="M3 8v8l9 5 9-5V8M12 13v8"/>
+                        </svg>
+                        Consultas sobre pedidos
+                    </button>
+
+                    <button type="button" data-reason="envios">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 5h12v12H3zM15 9h4l3 4v4h-7"/>
+                            <circle cx="7" cy="18" r="2"/>
+                            <circle cx="18" cy="18" r="2"/>
+                        </svg>
+                        Envíos y entregas
+                    </button>
+
+                    <button type="button" data-reason="devoluciones">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 7a8 8 0 0 0-14-1L3 10"/>
+                            <path d="M3 4v6h6M4 17a8 8 0 0 0 14 1l3-4"/>
+                            <path d="M21 20v-6h-6"/>
+                        </svg>
+                        Cambios y devoluciones
+                    </button>
+
+                    <button type="button" data-reason="productos">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 3h8l10 10-8 8L3 11z"/>
+                            <circle cx="7.5" cy="7.5" r="1.5"/>
+                        </svg>
+                        Consultas sobre productos
+                    </button>
+
+                    <button type="button" data-reason="pagos">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="M3 10h18M7 15h4"/>
+                        </svg>
+                        Métodos de pago
+                    </button>
+
+                </div>
+            </section>
+
+            <section class="support-panel support-faq">
+                <h2>Preguntas frecuentes</h2>
+
+                <details>
+                    <summary>¿Cómo consulto mi pedido?</summary>
+                    <p>Al finalizar una compra recibirás un número de pedido.
+                       Puedes utilizarlo en este formulario para realizar una consulta.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cómo funcionan las tallas?</summary>
+                    <p>Las tallas están expresadas en numeración mexicana (MX).
+                       Puedes consultar la guía de tallas en la página de cada producto.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cuándo se reabastece el inventario?</summary>
+                    <p>El inventario de demostración se restablece cada tres horas.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cómo utilizo un cupón?</summary>
+                    <p>Introduce tu código de descuento en el resumen del carrito
+                       y presiona Aplicar antes de proceder al pago.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué métodos de pago aceptan?</summary>
+                    <p>La tienda permite simular pagos con tarjeta de crédito,
+                       débito y transferencia bancaria. No se realizan cargos reales.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cómo solicito un cambio o devolución?</summary>
+                    <p>Selecciona Cambios y devoluciones, introduce el número
+                       de pedido y describe tu solicitud.</p>
+                </details>
+
+            </section>
+
+        </aside>
+
+    </div>
+</main>
+
+<footer>
+      <a class="logo" href="index.html">SHOES X</a>
+      <p>Camina con estilo.</p>
+      <p>CEO: Luis Octavio Mendoza Mora</p>
+        <p>Managing Director: Ángel Antonio Rivera Sevada</p>
+      <p>© 2026 SHOES X · Proyecto académico</p>
+    </footer>
+
+</body>
+</html>
