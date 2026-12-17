@@ -33,11 +33,7 @@ body {
 
 /* Ocultar laterales en pantallas pequeñas */
 
-@media (max-width: 1450px) {
-    .banner-lateral {
-        display: none;
-    }
-}
+.banner-lateral[hidden] { display: none !important; }
 
 /* Color de los banners laterales */
 aside img {

@@ -67,6 +67,14 @@ async function getCheckoutCoupon() {
         throw new Error("El cupon ya no esta disponible. Regresa al carrito.");
     }
 
+    if (await shoesXCouponWasUsed(coupon.codigo)) {
+        sessionStorage.removeItem("shoesx-coupon");
+
+        throw new Error(
+            "Este cup\u00f3n ya fue utilizado. Regresa al carrito."
+        );
+    }
+
     return coupon;
 }
 
@@ -541,7 +549,7 @@ checkoutForm.addEventListener("submit", async event => {
             return;
         }
 
-        let rewardCoupon = null;
+        let rewardCandidates = [];
 
         try {
             const couponResponse = await fetch("data/cupones.json");
@@ -549,24 +557,13 @@ checkoutForm.addEventListener("submit", async event => {
             if (couponResponse.ok) {
                 const coupons = await couponResponse.json();
 
-                const availableCoupons = coupons.filter(coupon =>
+                rewardCandidates = coupons.filter(coupon =>
                     coupon.activo === true &&
                     [10,20,30,40,50,60,70,80,90].includes(
                         Number(coupon.descuento)
                     ) &&
                     /^\d{4}-\d{4}-\d{4}-\d{4}$/.test(coupon.codigo)
                 );
-
-                if (availableCoupons.length > 0) {
-                    const selected = availableCoupons[
-                        Math.floor(Math.random() * availableCoupons.length)
-                    ];
-
-                    rewardCoupon = {
-                        codigo: selected.codigo,
-                        descuento: Number(selected.descuento)
-                    };
-                }
             }
 
         } catch (error) {
@@ -574,7 +571,8 @@ checkoutForm.addEventListener("submit", async event => {
         }
 
         const order = await ShoesXDB.confirmOrder({
-            rewardCoupon,
+            rewardCandidates,
+            couponCode: state.coupon?.codigo || null,
             paymentMethod,
             items: state.items.map(item => ({
                 productId: Number(item.product.id),
@@ -602,6 +600,7 @@ checkoutForm.addEventListener("submit", async event => {
 
         try {
             sessionStorage.setItem("shoesx-order-completed", order.id);
+            sessionStorage.setItem("shoesx-reward-pending", order.id);
         } catch (error) {
             console.error(error);
         }

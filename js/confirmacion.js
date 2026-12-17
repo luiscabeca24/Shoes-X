@@ -47,6 +47,22 @@ async function loadConfirmation() {
 
         setText("order-units", `${order.units} unidades`);
 
+        setText("order-subtotal", money.format(order.subtotal / 100));
+
+        setText("order-shipping", money.format(order.shipping / 100));
+
+        setText("order-savings", money.format((order.savings || 0) / 100));
+
+        const couponDiscount = Number(order.couponDiscount || 0);
+
+        setText(
+            "order-coupon-discount",
+            "-" + money.format(couponDiscount / 100)
+        );
+
+        document.getElementById("order-coupon-row").hidden =
+            couponDiscount <= 0;
+
         setText("order-total", money.format(order.total / 100));
 
         const container = document.getElementById("order-items");
@@ -79,7 +95,9 @@ async function loadConfirmation() {
             container.append(row);
         }
 
-        renderRewardCoupon(order.rewardCoupon);
+        if (allowRewardForVisit(order.id)) {
+            renderRewardCoupon(order.rewardCoupon);
+        }
 
         status.hidden = true;
         document.getElementById("confirmation-content").hidden = false;
@@ -89,6 +107,60 @@ async function loadConfirmation() {
         console.error(error);
     }
 }
+
+/* VISUALIZACION TEMPORAL DE LA RECOMPENSA */
+
+let rewardVisitEnded = false;
+
+function allowRewardForVisit(orderId) {
+    const navigation =
+        performance.getEntriesByType("navigation")[0]?.type;
+
+    const pending =
+        sessionStorage.getItem("shoesx-reward-pending");
+
+    sessionStorage.removeItem("shoesx-reward-pending");
+
+    const originalVisit =
+        navigation !== "back_forward" &&
+        pending === orderId;
+
+    const validReload =
+        navigation === "reload" &&
+        history.state?.shoesxRewardOrder === orderId;
+
+    const allowed =
+        !rewardVisitEnded &&
+        (originalVisit || validReload);
+
+    history.replaceState({
+        ...history.state,
+        shoesxRewardOrder: allowed ? orderId : null
+    }, "");
+
+    return allowed;
+}
+
+window.addEventListener("pagehide", () => {
+    rewardVisitEnded = true;
+
+    document.getElementById("reward-coupon").hidden = true;
+    setText("reward-code", "");
+});
+
+window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+
+    rewardVisitEnded = true;
+
+    history.replaceState({
+        ...history.state,
+        shoesxRewardOrder: null
+    }, "");
+
+    document.getElementById("reward-coupon").hidden = true;
+    setText("reward-code", "");
+});
 
 loadConfirmation();
 

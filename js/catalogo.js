@@ -359,3 +359,17 @@ setInterval(() => {
     }
   }
 }, 1000);
+
+
+/* ACCESO DIRECTO AL BUSCADOR */
+
+if (new URLSearchParams(location.search).get("buscar") === "1") {
+    requestAnimationFrame(() => {
+        const search = document.getElementById("search");
+
+        if (search) {
+            search.focus();
+            search.select();
+        }
+    });
+}

@@ -22,11 +22,18 @@
 }
 
 .account-logo {
-    color: #48b568;
-    font-weight: 900;
-    font-size: 30px;
+    display: block;
+    width: fit-content;
+    color: var(--accent, #48b568);
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(18px, 5vw, 30px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    transform: scale(1.75, 1.25);
+    transform-origin: center;
     text-align: center;
-    margin: 0 0 25px;
+    margin: 0 auto 25px;
 }
 
 .account-panel h1 {
@@ -646,4 +653,33 @@
 .logout-login:hover {
     color: #000;
     background: #48b568;
+}
+
+/* ESPACIADO DEL PERFIL */
+
+.profile-page .profile-content {
+    gap: 24px;
+    justify-content: flex-start;
+}
+
+.profile-page .profile-content > .profile-panel {
+    margin: 0;
+}
+/* PESTANAS DEL PERFIL */
+
+#profile-page .profile-content > .profile-panel[hidden],
+#purchases-promo-banner[hidden] {
+    display: none !important;
+}
+/* BANNER DE INFORMACION PERSONAL */
+
+#personal-promo-banner,
+#purchases-promo-banner {
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#personal-promo-banner[hidden] {
+    display: none !important;
 }

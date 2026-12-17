@@ -160,7 +160,10 @@ const ShoesXDB = (() => {
                 store.put(result);
             };
 
-            transaction.oncomplete = () => resolve(result);
+            transaction.oncomplete = () => {
+                resolve(result);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 validationError || transaction.error ||
@@ -240,7 +243,10 @@ const ShoesXDB = (() => {
                 store.put(result);
             };
 
-            transaction.oncomplete = () => resolve(result);
+            transaction.oncomplete = () => {
+                resolve(result);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 validationError ||
@@ -270,7 +276,10 @@ const ShoesXDB = (() => {
                 Number(size)
             ]);
 
-            transaction.oncomplete = () => resolve(true);
+            transaction.oncomplete = () => {
+                resolve(true);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 transaction.error ||
@@ -356,7 +365,10 @@ const ShoesXDB = (() => {
                 store.put(result);
             };
 
-            transaction.oncomplete = () => resolve(result);
+            transaction.oncomplete = () => {
+                resolve(result);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 validationError || transaction.error ||
@@ -380,7 +392,10 @@ const ShoesXDB = (() => {
                 ]);
             }
 
-            transaction.oncomplete = () => resolve(true);
+            transaction.oncomplete = () => {
+                resolve(true);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 transaction.error ||
@@ -407,7 +422,10 @@ const ShoesXDB = (() => {
                 }
             };
 
-            transaction.oncomplete = () => resolve(true);
+            transaction.oncomplete = () => {
+                resolve(true);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 transaction.error ||
@@ -502,7 +520,10 @@ for (const item of items) {
                 }
             };
 
-            transaction.oncomplete = () => resolve(true);
+            transaction.oncomplete = () => {
+                resolve(true);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 validationError || transaction.error ||
@@ -622,7 +643,10 @@ for (const item of items) {
                 }
             };
 
-            tx.oncomplete = () => resolve(result);
+            tx.oncomplete = () => {
+                resolve(result);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
             tx.onabort = () => reject(
                 validationError || tx.error ||
                 new Error("No se pudo conservar tu carrito.")
@@ -691,6 +715,20 @@ for (const item of items) {
 
                     /* VALIDACION FINAL DEL INVENTARIO */
 
+                    const couponCode = order.couponCode || null;
+
+                    if (order.couponDiscount > 0 && !couponCode) {
+                        throw new Error("Falta el codigo del cupon.");
+                    }
+
+                    if (couponCode && soldRequest.result.some(previous =>
+                        previous.status === "confirmed" &&
+                        previous.simulated === true &&
+                        previous.couponCode === couponCode
+                    )) {
+                        throw new Error("Este cupon ya fue utilizado.");
+                    }
+
                     const confirmedAt = new Date();
 
                     const sold = calculatePeriodSales(
@@ -744,6 +782,32 @@ for (const item of items) {
                     const winsReward =
                         firstPurchase || Math.random() < 0.10;
 
+                    const unavailableCodes = new Set();
+
+                    for (const previous of soldRequest.result) {
+                        if (previous.status !== "confirmed" ||
+                            previous.simulated !== true) continue;
+
+                        if (previous.couponCode) {
+                            unavailableCodes.add(previous.couponCode);
+                        }
+
+                        if (previous.rewardCoupon?.codigo) {
+                            unavailableCodes.add(previous.rewardCoupon.codigo);
+                        }
+                    }
+
+                    if (couponCode) unavailableCodes.add(couponCode);
+
+                    const rewardPool = (order.rewardCandidates || []).filter(
+                        coupon => !unavailableCodes.has(coupon.codigo)
+                    );
+
+                    const selectedReward =
+                        winsReward && rewardPool.length > 0
+                            ? rewardPool[Math.floor(Math.random() * rewardPool.length)]
+                            : null;
+
                     savedOrder = {
                         id: "SX-" + crypto.randomUUID(),
                         userId,
@@ -751,7 +815,12 @@ for (const item of items) {
                         status: "confirmed",
                         simulated: true,
                         paymentMethod: order.paymentMethod,
-                        rewardCoupon: winsReward ? (order.rewardCoupon ?? null) : null,
+                        rewardCoupon: selectedReward
+                            ? {
+                                codigo: selectedReward.codigo,
+                                descuento: Number(selectedReward.descuento)
+                            }
+                            : null,
                         items: order.items.map(item => ({
                             productId: item.productId,
                             size: item.size,
@@ -763,6 +832,7 @@ for (const item of items) {
                         subtotal: order.subtotal,
                         shipping: order.shipping,
                         savings: order.savings,
+                        couponCode,
                         couponDiscount: order.couponDiscount,
                         total: order.total,
                         units: order.units
@@ -784,7 +854,10 @@ for (const item of items) {
                 }
             };
 
-            transaction.oncomplete = () => resolve(savedOrder);
+            transaction.oncomplete = () => {
+                resolve(savedOrder);
+                window.dispatchEvent(new Event("shoesx-cart-changed"));
+            };
 
             transaction.onabort = () => reject(
                 validationError || transaction.error ||
@@ -897,3 +970,26 @@ for (const item of items) {
     };
 
 })();
+
+/* VALIDACION DE CUPONES UTILIZADOS */
+
+async function shoesXCouponWasUsed(code) {
+    if (!code) return false;
+
+    const db = await ShoesXDB.open();
+
+    return new Promise((resolve, reject) => {
+        const request = db.transaction("orders", "readonly")
+            .objectStore("orders").getAll();
+
+        request.onsuccess = () => resolve(
+            request.result.some(order =>
+                order.status === "confirmed" &&
+                order.simulated === true &&
+                order.couponCode === code
+            )
+        );
+
+        request.onerror = () => reject(request.error);
+    });
+}

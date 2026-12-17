@@ -45,6 +45,7 @@ async function loadProfileOrders(userId) {
 
     const container = document.getElementById("profile-orders");
     container.replaceChildren();
+    document.querySelector("#purchases-promo-banner")?.remove();
 
     const confirmed = orders.filter(order =>
         order.status === "confirmed"
@@ -55,14 +56,25 @@ async function loadProfileOrders(userId) {
     if (!confirmed.length) {
         const empty = document.createElement("p");
         empty.className = "profile-empty";
-        empty.textContent = "Todavía no tienes compras registradas.";
+        empty.textContent = "Todav\u00eda no tienes compras registradas.";
 
-        const link = document.createElement("a");
-        link.href = "catalogo.html";
-        link.className = "profile-shop";
-        link.textContent = "Explorar catálogo";
+        const banner = document.createElement("a");
+        banner.id = "purchases-promo-banner";
+        banner.href = "producto.html?id=24";
+        banner.className = "profile-promo-banner";
+        banner.setAttribute("aria-label", "Descubre los ANTA KAI 1 Artist On Court");
 
-        container.append(empty, link);
+        const image = document.createElement("img");
+        image.src = "assets/images/banner-perfil-kyrie.png";
+        image.alt = "ANTA KAI 1 Artist On Court - SHOES X";
+
+        banner.append(image);
+        container.append(empty);
+
+        banner.hidden = location.hash !== "#mis-compras";
+
+        document.getElementById("mis-compras").after(banner);
+
         return;
     }
 
@@ -299,6 +311,25 @@ function updateProfileNavigation() {
         ? "#mis-compras"
         : "#personal-info";
 
+    const purchasesActive = current === "#mis-compras";
+
+    document.getElementById("personal-promo-banner").hidden =
+        purchasesActive;
+
+    document.getElementById("personal-info").hidden =
+        purchasesActive;
+
+    document.getElementById("mis-compras").hidden =
+        !purchasesActive;
+
+    const promo = document.querySelector(
+        "#purchases-promo-banner"
+    );
+
+    if (promo) {
+        promo.hidden = !purchasesActive;
+    }
+
     document.querySelectorAll(".profile-nav a").forEach(link => {
         const active = link.getAttribute("href") === current;
 
@@ -313,6 +344,7 @@ function updateProfileNavigation() {
 }
 
 window.addEventListener("hashchange", updateProfileNavigation);
+window.addEventListener("popstate", updateProfileNavigation);
 
 updateProfileNavigation();
 
@@ -323,8 +355,25 @@ document.querySelector(".profile-nav")
     .addEventListener("click", event => {
         const link = event.target.closest("a");
 
-        if (link && link.classList.contains("active")) {
-            event.preventDefault();
+        if (!link) return;
+
+        const target = link.getAttribute("href");
+
+        if (target !== "#personal-info" &&
+            target !== "#mis-compras") {
+            return;
         }
+
+        event.preventDefault();
+
+        if (link.classList.contains("active")) return;
+
+        history.pushState(null, "", target);
+        updateProfileNavigation();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
     });
 

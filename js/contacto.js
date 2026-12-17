@@ -42,9 +42,9 @@ function updateSupportForm() {
     );
 
     supportMessage.setCustomValidity(
-        supportMessage.value.trim().length >= 10
+        supportMessage.value.trim().length > 0
             ? ""
-            : "Escribe un mensaje de al menos 10 caracteres."
+            : "Escribe un mensaje."
     );
 
     supportOrder.setCustomValidity(

@@ -568,6 +568,20 @@ async function applyCoupon() {
             return;
         }
 
+        if (await shoesXCouponWasUsed(coupon.codigo)) {
+            if (activeCoupon?.codigo === coupon.codigo) {
+                activeCoupon = null;
+                sessionStorage.removeItem("shoesx-coupon");
+                updateCouponTotal();
+            }
+
+            couponMessage(
+                "Este cup\u00f3n ya fue utilizado.",
+                "error"
+            );
+            return;
+        }
+
         activeCoupon = coupon;
 
         sessionStorage.setItem("shoesx-coupon", coupon.codigo);
@@ -619,6 +633,11 @@ async function restoreCoupon() {
             c.activo === true &&
             [10,20,30,40,50,60,70,80,90].includes(Number(c.descuento))
         ) || null;
+
+        if (activeCoupon &&
+            await shoesXCouponWasUsed(activeCoupon.codigo)) {
+            activeCoupon = null;
+        }
 
         if (!activeCoupon) {
             sessionStorage.removeItem("shoesx-coupon");

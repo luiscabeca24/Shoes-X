@@ -29,6 +29,19 @@
         </nav>
 
         <div class="actions">
+        <a class="header-search" href="catalogo.html?buscar=1">
+  <svg viewBox="0 0 24 24"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="1.8"
+       stroke-linecap="round"
+       aria-hidden="true"
+       focusable="false">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m16 16 5 5"/>
+  </svg>
+  <span>Buscar</span>
+</a>
             <a href="catalogo.html?favoritos=1">♡ Favoritos</a>
             <a class="active" href="carrito.html">Carrito</a>
             <a href="perfil.html">Perfil</a>
@@ -81,6 +94,31 @@
 
             <div id="order-items"></div>
 
+            <div class="confirmation-costs">
+
+                <div class="confirmation-cost-row">
+                    <span>Subtotal</span>
+                    <strong id="order-subtotal"></strong>
+                </div>
+
+                <div class="confirmation-cost-row">
+                    <span>Env&iacute;o</span>
+                    <strong id="order-shipping"></strong>
+                </div>
+
+                <div class="confirmation-cost-row">
+                    <span>Ahorro en ofertas</span>
+                    <strong id="order-savings"></strong>
+                </div>
+
+                <div class="confirmation-cost-row"
+                     id="order-coupon-row" hidden>
+                    <span>Descuento del cup&oacute;n</span>
+                    <strong id="order-coupon-discount"></strong>
+                </div>
+
+            </div>
+
             <div class="checkout-total">
                 <span>Total de la compra</span>
                 <strong id="order-total"></strong>
@@ -107,7 +145,7 @@
 
                 <h2>¡Gracias por comprar en SHOES X!</h2>
 
-                <p>Disfruta de este descuento en tu próxima compra.</p>
+                <p>Disfruta de este descuento en tu próxima compra.<br>Guarda tu c&oacute;digo antes de salir de esta p&aacute;gina, ya que no volver&aacute; a mostrarse.</p>
 
                 <div id="reward-discount" class="reward-discount"></div>
 
@@ -146,6 +184,7 @@
         <p>Camina con estilo.</p>
         <p>CEO: Luis Octavio Mendoza Mora</p>
         <p>Managing Director: Ángel Antonio Rivera Sevada</p>
+        <p>Junior QA Tester: &Aacute;ngel Ramces L&oacute;pez Gonz&aacute;lez</p>
         <p>© 2026 SHOES X · Proyecto académico</p>
     </footer>
 
