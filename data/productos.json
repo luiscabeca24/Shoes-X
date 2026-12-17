@@ -25,10 +25,21 @@
                        29
                    ],
         "material":  "Piel y textil",
-        "stock":  12,
+        "stock":  84,
         "calificacion":  4.4,
         "imagen":  "assets/images/air-jordan-1-high-dior.png",
-        "descuento":  30
+        "descuento":  30,
+        "stockPorTalla":  {
+                              "25":  6,
+                              "25.5":  15,
+                              "26":  4,
+                              "26.5":  11,
+                              "27":  13,
+                              "27.5":  3,
+                              "28":  15,
+                              "28.5":  4,
+                              "29":  13
+                          }
     },
     {
         "id":  2,
@@ -56,10 +67,21 @@
                        29
                    ],
         "material":  "Piel y gamuza",
-        "stock":  19,
+        "stock":  88,
         "calificacion":  4.5,
         "imagen":  "assets/images/air-jordan-1-low-travis-scott-mocha.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  10,
+                              "25.5":  12,
+                              "26":  10,
+                              "26.5":  9,
+                              "27":  15,
+                              "27.5":  10,
+                              "28":  7,
+                              "28.5":  5,
+                              "29":  10
+                          }
     },
     {
         "id":  3,
@@ -85,10 +107,21 @@
                        29
                    ],
         "material":  "Nobuk y malla",
-        "stock":  26,
+        "stock":  75,
         "calificacion":  4.6,
         "imagen":  "assets/images/air-jordan-4-retro-thunder.png",
-        "descuento":  15
+        "descuento":  15,
+        "stockPorTalla":  {
+                              "25":  5,
+                              "25.5":  16,
+                              "26":  9,
+                              "26.5":  7,
+                              "27":  3,
+                              "27.5":  16,
+                              "28":  9,
+                              "28.5":  3,
+                              "29":  7
+                          }
     },
     {
         "id":  4,
@@ -116,10 +149,21 @@
                        29
                    ],
         "material":  "Textil y gamuza",
-        "stock":  9,
+        "stock":  107,
         "calificacion":  4.7,
         "imagen":  "assets/images/golden-goose-marathon-blue-black.png",
-        "descuento":  30
+        "descuento":  30,
+        "stockPorTalla":  {
+                              "25":  13,
+                              "25.5":  16,
+                              "26":  15,
+                              "26.5":  6,
+                              "27":  10,
+                              "27.5":  16,
+                              "28":  8,
+                              "28.5":  12,
+                              "29":  11
+                          }
     },
     {
         "id":  5,
@@ -147,10 +191,21 @@
                        29
                    ],
         "material":  "Piel",
-        "stock":  16,
+        "stock":  77,
         "calificacion":  4.8,
         "imagen":  "assets/images/nike-air-force-1-off-white-black-moma.png",
-        "descuento":  10
+        "descuento":  10,
+        "stockPorTalla":  {
+                              "25":  10,
+                              "25.5":  6,
+                              "26":  10,
+                              "26.5":  5,
+                              "27":  9,
+                              "27.5":  3,
+                              "28":  9,
+                              "28.5":  11,
+                              "29":  14
+                          }
     },
     {
         "id":  6,
@@ -179,10 +234,21 @@
                        29
                    ],
         "material":  "Piel",
-        "stock":  23,
+        "stock":  90,
         "calificacion":  4.9,
         "imagen":  "assets/images/nike-air-force-1-off-white-complexcon.png",
-        "descuento":  30
+        "descuento":  30,
+        "stockPorTalla":  {
+                              "25":  9,
+                              "25.5":  7,
+                              "26":  14,
+                              "26.5":  7,
+                              "27":  5,
+                              "27.5":  12,
+                              "28":  12,
+                              "28.5":  8,
+                              "29":  16
+                          }
     },
     {
         "id":  7,
@@ -210,10 +276,21 @@
                        29
                    ],
         "material":  "Piel",
-        "stock":  6,
+        "stock":  81,
         "calificacion":  4.3,
         "imagen":  "assets/images/nike-air-force-1-off-white-grey.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  5,
+                              "25.5":  13,
+                              "26":  6,
+                              "26.5":  5,
+                              "27":  7,
+                              "27.5":  11,
+                              "28":  12,
+                              "28.5":  12,
+                              "29":  10
+                          }
     },
     {
         "id":  8,
@@ -241,10 +318,21 @@
                        29
                    ],
         "material":  "Piel",
-        "stock":  13,
+        "stock":  85,
         "calificacion":  4.4,
         "imagen":  "assets/images/nike-air-force-1-off-white-mca-blue.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  16,
+                              "25.5":  9,
+                              "26":  13,
+                              "26.5":  14,
+                              "27":  12,
+                              "27.5":  3,
+                              "28":  3,
+                              "28.5":  10,
+                              "29":  5
+                          }
     },
     {
         "id":  9,
@@ -273,10 +361,21 @@
                        29
                    ],
         "material":  "Textil y material sintético",
-        "stock":  20,
+        "stock":  88,
         "calificacion":  4.5,
         "imagen":  "assets/images/nike-air-force-1-off-white-the-ten.png",
-        "descuento":  30
+        "descuento":  30,
+        "stockPorTalla":  {
+                              "25":  10,
+                              "25.5":  13,
+                              "26":  7,
+                              "26.5":  14,
+                              "27":  10,
+                              "27.5":  13,
+                              "28":  6,
+                              "28.5":  3,
+                              "29":  12
+                          }
     },
     {
         "id":  10,
@@ -305,10 +404,21 @@
                        29
                    ],
         "material":  "Piel",
-        "stock":  27,
+        "stock":  98,
         "calificacion":  4.6,
         "imagen":  "assets/images/nike-air-force-1-off-white-university-gold.png",
-        "descuento":  10
+        "descuento":  10,
+        "stockPorTalla":  {
+                              "25":  10,
+                              "25.5":  15,
+                              "26":  4,
+                              "26.5":  13,
+                              "27":  9,
+                              "27.5":  13,
+                              "28":  14,
+                              "28.5":  14,
+                              "29":  6
+                          }
     },
     {
         "id":  11,
@@ -336,10 +446,21 @@
                        29
                    ],
         "material":  "Textil y material sintético",
-        "stock":  10,
+        "stock":  76,
         "calificacion":  4.7,
         "imagen":  "assets/images/nike-air-force-1-off-white-volt.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  4,
+                              "25.5":  15,
+                              "26":  5,
+                              "26.5":  4,
+                              "27":  16,
+                              "27.5":  5,
+                              "28":  5,
+                              "28.5":  8,
+                              "29":  14
+                          }
     },
     {
         "id":  12,
@@ -366,10 +487,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  17,
+        "stock":  104,
         "calificacion":  4.8,
         "imagen":  "assets/images/nike-book-1-flagstaff.png",
-        "descuento":  25
+        "descuento":  25,
+        "stockPorTalla":  {
+                              "25":  16,
+                              "25.5":  12,
+                              "26":  12,
+                              "26.5":  8,
+                              "27":  14,
+                              "27.5":  7,
+                              "28":  10,
+                              "28.5":  14,
+                              "29":  11
+                          }
     },
     {
         "id":  13,
@@ -396,10 +528,21 @@
                        29
                    ],
         "material":  "Textil y material sintético",
-        "stock":  24,
+        "stock":  84,
         "calificacion":  4.9,
         "imagen":  "assets/images/nike-ja-3-black-blue.png",
-        "descuento":  25
+        "descuento":  25,
+        "stockPorTalla":  {
+                              "25":  15,
+                              "25.5":  14,
+                              "26":  3,
+                              "26.5":  11,
+                              "27":  14,
+                              "27.5":  7,
+                              "28":  12,
+                              "28.5":  5,
+                              "29":  3
+                          }
     },
     {
         "id":  14,
@@ -426,10 +569,21 @@
                        29
                    ],
         "material":  "Malla y material sintético",
-        "stock":  7,
+        "stock":  73,
         "calificacion":  4.3,
         "imagen":  "assets/images/nike-kd-18-aunt-pearl.png",
-        "descuento":  25
+        "descuento":  25,
+        "stockPorTalla":  {
+                              "25":  3,
+                              "25.5":  14,
+                              "26":  12,
+                              "26.5":  6,
+                              "27":  3,
+                              "27.5":  4,
+                              "28":  11,
+                              "28.5":  15,
+                              "29":  5
+                          }
     },
     {
         "id":  15,
@@ -456,10 +610,21 @@
                        29
                    ],
         "material":  "Malla y material sintético",
-        "stock":  14,
+        "stock":  100,
         "calificacion":  4.4,
         "imagen":  "assets/images/nike-kobe-9-green-mint.png",
-        "descuento":  10
+        "descuento":  10,
+        "stockPorTalla":  {
+                              "25":  12,
+                              "25.5":  11,
+                              "26":  16,
+                              "26.5":  7,
+                              "27":  16,
+                              "27.5":  9,
+                              "28":  15,
+                              "28.5":  5,
+                              "29":  9
+                          }
     },
     {
         "id":  16,
@@ -488,10 +653,21 @@
                        29
                    ],
         "material":  "Malla y material sintético",
-        "stock":  21,
+        "stock":  75,
         "calificacion":  4.5,
         "imagen":  "assets/images/nike-kyrie-7-purple.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  3,
+                              "25.5":  4,
+                              "26":  12,
+                              "26.5":  7,
+                              "27":  8,
+                              "27.5":  16,
+                              "28":  6,
+                              "28.5":  13,
+                              "29":  6
+                          }
     },
     {
         "id":  17,
@@ -519,10 +695,21 @@
                        29
                    ],
         "material":  "Textil tejido",
-        "stock":  28,
+        "stock":  82,
         "calificacion":  4.6,
         "imagen":  "assets/images/nike-lebron-20-chinese-new-year.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  12,
+                              "25.5":  13,
+                              "26":  5,
+                              "26.5":  8,
+                              "27":  10,
+                              "27.5":  5,
+                              "28":  9,
+                              "28.5":  16,
+                              "29":  4
+                          }
     },
     {
         "id":  18,
@@ -550,10 +737,21 @@
                        29
                    ],
         "material":  "Textil y material sintético",
-        "stock":  11,
+        "stock":  81,
         "calificacion":  4.7,
         "imagen":  "assets/images/nike-zoom-freak-5-burgundy.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  15,
+                              "25.5":  7,
+                              "26":  14,
+                              "26.5":  7,
+                              "27":  4,
+                              "27.5":  8,
+                              "28":  13,
+                              "28.5":  8,
+                              "29":  5
+                          }
     },
     {
         "id":  19,
@@ -580,10 +778,21 @@
                        29
                    ],
         "material":  "Lona y gamuza",
-        "stock":  18,
+        "stock":  63,
         "calificacion":  4.8,
         "imagen":  "assets/images/vans-old-skool-black-white.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  8,
+                              "25.5":  9,
+                              "26":  3,
+                              "26.5":  4,
+                              "27":  8,
+                              "27.5":  9,
+                              "28":  7,
+                              "28.5":  4,
+                              "29":  11
+                          }
     },
     {
         "id":  20,
@@ -611,10 +820,21 @@
                        29
                    ],
         "material":  "Textil y material sintético",
-        "stock":  25,
+        "stock":  99,
         "calificacion":  4.9,
         "imagen":  "assets/images/nike-air-force-1-off-white-black-white.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  12,
+                              "25.5":  12,
+                              "26":  14,
+                              "26.5":  11,
+                              "27":  8,
+                              "27.5":  14,
+                              "28":  14,
+                              "28.5":  11,
+                              "29":  3
+                          }
     },
     {
         "id":  21,
@@ -641,10 +861,21 @@
                        29
                    ],
         "material":  "Sintético y malla",
-        "stock":  15,
+        "stock":  91,
         "calificacion":  4.3,
         "imagen":  "assets/images/nike-kobe-5-protro-bruce-lee.jpeg",
-        "descuento":  10
+        "descuento":  10,
+        "stockPorTalla":  {
+                              "25":  6,
+                              "25.5":  11,
+                              "26":  12,
+                              "26.5":  12,
+                              "27":  16,
+                              "27.5":  8,
+                              "28":  9,
+                              "28.5":  13,
+                              "29":  4
+                          }
     },
     {
         "id":  22,
@@ -672,10 +903,21 @@
                        29
                    ],
         "material":  "Malla y sintético",
-        "stock":  22,
+        "stock":  93,
         "calificacion":  4.4,
         "imagen":  "assets/images/nike-air-zoom-gt-cut-1-sabrina.jpeg",
-        "descuento":  20
+        "descuento":  20,
+        "stockPorTalla":  {
+                              "25":  5,
+                              "25.5":  8,
+                              "26":  15,
+                              "26.5":  11,
+                              "27":  9,
+                              "27.5":  13,
+                              "28":  12,
+                              "28.5":  12,
+                              "29":  8
+                          }
     },
     {
         "id":  23,
@@ -704,10 +946,21 @@
                        29
                    ],
         "material":  "Malla y sintético",
-        "stock":  6,
+        "stock":  93,
         "calificacion":  4.5,
         "imagen":  "assets/images/nike-kyrie-4-confetti.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  14,
+                              "25.5":  3,
+                              "26":  13,
+                              "26.5":  7,
+                              "27":  13,
+                              "27.5":  13,
+                              "28":  14,
+                              "28.5":  3,
+                              "29":  13
+                          }
     },
     {
         "id":  24,
@@ -736,10 +989,21 @@
                        29
                    ],
         "material":  "Textil y sintético",
-        "stock":  13,
+        "stock":  75,
         "calificacion":  4.6,
         "imagen":  "assets/images/anta-kai-1-artist-on-court.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  14,
+                              "25.5":  4,
+                              "26":  12,
+                              "26.5":  5,
+                              "27":  13,
+                              "27.5":  10,
+                              "28":  10,
+                              "28.5":  3,
+                              "29":  4
+                          }
     },
     {
         "id":  25,
@@ -766,10 +1030,21 @@
                        29
                    ],
         "material":  "Malla y sintético",
-        "stock":  20,
+        "stock":  87,
         "calificacion":  4.7,
         "imagen":  "assets/images/nike-sabrina-2-conductor.jpeg",
-        "descuento":  15
+        "descuento":  15,
+        "stockPorTalla":  {
+                              "25":  11,
+                              "25.5":  15,
+                              "26":  15,
+                              "26.5":  9,
+                              "27":  11,
+                              "27.5":  12,
+                              "28":  4,
+                              "28.5":  5,
+                              "29":  5
+                          }
     },
     {
         "id":  26,
@@ -796,10 +1071,21 @@
                        29
                    ],
         "material":  "Sintético y textil",
-        "stock":  27,
+        "stock":  80,
         "calificacion":  4.8,
         "imagen":  "assets/images/nike-kobe-6-reverse-grinch.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  13,
+                              "25.5":  7,
+                              "26":  4,
+                              "26.5":  8,
+                              "27":  3,
+                              "27.5":  3,
+                              "28":  12,
+                              "28.5":  15,
+                              "29":  15
+                          }
     },
     {
         "id":  27,
@@ -828,10 +1114,21 @@
                        29
                    ],
         "material":  "Textil tejido y sintético",
-        "stock":  11,
+        "stock":  80,
         "calificacion":  4.9,
         "imagen":  "assets/images/nike-kobe-9-elite-high-protro.jpeg",
-        "descuento":  10
+        "descuento":  10,
+        "stockPorTalla":  {
+                              "25":  11,
+                              "25.5":  8,
+                              "26":  8,
+                              "26.5":  10,
+                              "27":  13,
+                              "27.5":  9,
+                              "28":  14,
+                              "28.5":  4,
+                              "29":  3
+                          }
     },
     {
         "id":  28,
@@ -857,10 +1154,21 @@
                        29
                    ],
         "material":  "Textil y sintético",
-        "stock":  18,
+        "stock":  113,
         "calificacion":  4.3,
         "imagen":  "assets/images/nike-sabrina-2-black-label.jpeg",
-        "descuento":  20
+        "descuento":  20,
+        "stockPorTalla":  {
+                              "25":  16,
+                              "25.5":  14,
+                              "26":  16,
+                              "26.5":  15,
+                              "27":  7,
+                              "27.5":  15,
+                              "28":  12,
+                              "28.5":  14,
+                              "29":  4
+                          }
     },
     {
         "id":  29,
@@ -886,10 +1194,21 @@
                        29
                    ],
         "material":  "Piel y sintético",
-        "stock":  25,
+        "stock":  103,
         "calificacion":  4.4,
         "imagen":  "assets/images/dc-court-graffik-black-red.jpeg",
-        "descuento":  15
+        "descuento":  15,
+        "stockPorTalla":  {
+                              "25":  15,
+                              "25.5":  13,
+                              "26":  10,
+                              "26.5":  15,
+                              "27":  14,
+                              "27.5":  13,
+                              "28":  4,
+                              "28.5":  10,
+                              "29":  9
+                          }
     },
     {
         "id":  30,
@@ -916,10 +1235,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  9,
+        "stock":  102,
         "calificacion":  4.5,
         "imagen":  "assets/images/nike-sb-zoom-blazer-mid-cream-red.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  6,
+                              "25.5":  9,
+                              "26":  14,
+                              "26.5":  15,
+                              "27":  9,
+                              "27.5":  16,
+                              "28":  11,
+                              "28.5":  15,
+                              "29":  7
+                          }
     },
     {
         "id":  31,
@@ -946,10 +1276,21 @@
                        29
                    ],
         "material":  "Gamuza y lona",
-        "stock":  16,
+        "stock":  78,
         "calificacion":  4.6,
         "imagen":  "assets/images/vans-skate-half-cab-red-black.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  5,
+                              "25.5":  9,
+                              "26":  4,
+                              "26.5":  16,
+                              "27":  10,
+                              "27.5":  5,
+                              "28":  7,
+                              "28.5":  12,
+                              "29":  10
+                          }
     },
     {
         "id":  32,
@@ -976,10 +1317,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  23,
+        "stock":  88,
         "calificacion":  4.7,
         "imagen":  "assets/images/nike-sb-dunk-low-orange-lobster.jpeg",
-        "descuento":  30
+        "descuento":  30,
+        "stockPorTalla":  {
+                              "25":  13,
+                              "25.5":  7,
+                              "26":  8,
+                              "26.5":  6,
+                              "27":  13,
+                              "27.5":  7,
+                              "28":  15,
+                              "28.5":  10,
+                              "29":  9
+                          }
     },
     {
         "id":  33,
@@ -1007,10 +1359,21 @@
                        29
                    ],
         "material":  "Malla y piel",
-        "stock":  7,
+        "stock":  102,
         "calificacion":  4.8,
         "imagen":  "assets/images/nike-sb-air-max-ishod.jpeg",
-        "descuento":  30
+        "descuento":  30,
+        "stockPorTalla":  {
+                              "25":  9,
+                              "25.5":  16,
+                              "26":  6,
+                              "26.5":  12,
+                              "27":  16,
+                              "27.5":  9,
+                              "28":  8,
+                              "28.5":  12,
+                              "29":  14
+                          }
     },
     {
         "id":  34,
@@ -1036,10 +1399,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  14,
+        "stock":  66,
         "calificacion":  4.9,
         "imagen":  "assets/images/converse-cons-one-star-pro.jpeg",
-        "descuento":  25
+        "descuento":  25,
+        "stockPorTalla":  {
+                              "25":  15,
+                              "25.5":  5,
+                              "26":  6,
+                              "26.5":  7,
+                              "27":  12,
+                              "27.5":  4,
+                              "28":  5,
+                              "28.5":  4,
+                              "29":  8
+                          }
     },
     {
         "id":  35,
@@ -1067,10 +1441,21 @@
                        29
                    ],
         "material":  "Lona y piel",
-        "stock":  21,
+        "stock":  91,
         "calificacion":  4.3,
         "imagen":  "assets/images/nike-sb-dunk-low-jarritos.jpeg",
-        "descuento":  20
+        "descuento":  20,
+        "stockPorTalla":  {
+                              "25":  3,
+                              "25.5":  16,
+                              "26":  14,
+                              "26.5":  5,
+                              "27":  9,
+                              "27.5":  13,
+                              "28":  7,
+                              "28.5":  16,
+                              "29":  8
+                          }
     },
     {
         "id":  36,
@@ -1097,10 +1482,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  28,
+        "stock":  95,
         "calificacion":  4.4,
         "imagen":  "assets/images/nike-sb-dunk-low-purple-lobster.jpeg",
-        "descuento":  20
+        "descuento":  20,
+        "stockPorTalla":  {
+                              "25":  9,
+                              "25.5":  8,
+                              "26":  16,
+                              "26.5":  9,
+                              "27":  13,
+                              "27.5":  7,
+                              "28":  5,
+                              "28.5":  15,
+                              "29":  13
+                          }
     },
     {
         "id":  37,
@@ -1127,10 +1523,21 @@
                        29
                    ],
         "material":  "Gamuza y lona",
-        "stock":  12,
+        "stock":  75,
         "calificacion":  4.5,
         "imagen":  "assets/images/vans-knu-skool-black-white.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  5,
+                              "25.5":  3,
+                              "26":  6,
+                              "26.5":  6,
+                              "27":  6,
+                              "27.5":  9,
+                              "28":  13,
+                              "28.5":  12,
+                              "29":  15
+                          }
     },
     {
         "id":  38,
@@ -1157,10 +1564,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  19,
+        "stock":  81,
         "calificacion":  4.6,
         "imagen":  "assets/images/etnies-marana-black-gum.jpeg",
-        "descuento":  25
+        "descuento":  25,
+        "stockPorTalla":  {
+                              "25":  11,
+                              "25.5":  3,
+                              "26":  7,
+                              "26.5":  13,
+                              "27":  6,
+                              "27.5":  6,
+                              "28":  15,
+                              "28.5":  5,
+                              "29":  15
+                          }
     },
     {
         "id":  39,
@@ -1189,10 +1607,21 @@
                        29
                    ],
         "material":  "Piel y gamuza",
-        "stock":  26,
+        "stock":  89,
         "calificacion":  4.7,
         "imagen":  "assets/images/air-jordan-4-sb-navy.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  12,
+                              "25.5":  5,
+                              "26":  8,
+                              "26.5":  12,
+                              "27":  3,
+                              "27.5":  13,
+                              "28":  14,
+                              "28.5":  7,
+                              "29":  15
+                          }
     },
     {
         "id":  40,
@@ -1219,10 +1648,21 @@
                        29
                    ],
         "material":  "Gamuza y lona",
-        "stock":  10,
+        "stock":  94,
         "calificacion":  4.8,
         "imagen":  "assets/images/nike-sb-dunk-low-adobe.jpeg",
-        "descuento":  25
+        "descuento":  25,
+        "stockPorTalla":  {
+                              "25":  13,
+                              "25.5":  13,
+                              "26":  15,
+                              "26.5":  7,
+                              "27":  12,
+                              "27.5":  4,
+                              "28":  5,
+                              "28.5":  13,
+                              "29":  12
+                          }
     },
     {
         "id":  41,
@@ -1251,10 +1691,21 @@
                        29
                    ],
         "material":  "Piel y sintético",
-        "stock":  17,
+        "stock":  71,
         "calificacion":  4.9,
         "imagen":  "assets/images/adidas-forum-84-low-adv.jpeg",
-        "descuento":  20
+        "descuento":  20,
+        "stockPorTalla":  {
+                              "25":  11,
+                              "25.5":  3,
+                              "26":  10,
+                              "26.5":  3,
+                              "27":  12,
+                              "27.5":  10,
+                              "28":  10,
+                              "28.5":  5,
+                              "29":  7
+                          }
     },
     {
         "id":  42,
@@ -1282,10 +1733,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  24,
+        "stock":  72,
         "calificacion":  4.3,
         "imagen":  "assets/images/adidas-campus-adv-black.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  7,
+                              "25.5":  3,
+                              "26":  14,
+                              "26.5":  6,
+                              "27":  7,
+                              "27.5":  10,
+                              "28":  10,
+                              "28.5":  9,
+                              "29":  6
+                          }
     },
     {
         "id":  43,
@@ -1313,10 +1775,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  8,
+        "stock":  96,
         "calificacion":  4.4,
         "imagen":  "assets/images/adidas-campus-00s-green.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  14,
+                              "25.5":  15,
+                              "26":  7,
+                              "26.5":  15,
+                              "27":  11,
+                              "27.5":  6,
+                              "28":  11,
+                              "28.5":  11,
+                              "29":  6
+                          }
     },
     {
         "id":  44,
@@ -1343,10 +1816,21 @@
                        29
                    ],
         "material":  "Piel y gamuza",
-        "stock":  15,
+        "stock":  90,
         "calificacion":  4.5,
         "imagen":  "assets/images/golden-goose-super-star-white-black.jpeg",
-        "descuento":  20
+        "descuento":  20,
+        "stockPorTalla":  {
+                              "25":  16,
+                              "25.5":  7,
+                              "26":  11,
+                              "26.5":  7,
+                              "27":  11,
+                              "27.5":  4,
+                              "28":  14,
+                              "28.5":  7,
+                              "29":  13
+                          }
     },
     {
         "id":  53,
@@ -1372,10 +1856,21 @@
                        29
                    ],
         "material":  "Piel",
-        "stock":  9,
+        "stock":  91,
         "calificacion":  4.7,
         "imagen":  "assets/images/nike-dunk-low-cacao-wow.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  7,
+                              "25.5":  16,
+                              "26":  10,
+                              "26.5":  3,
+                              "27":  16,
+                              "27.5":  12,
+                              "28":  6,
+                              "28.5":  10,
+                              "29":  11
+                          }
     },
     {
         "id":  54,
@@ -1402,10 +1897,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  16,
+        "stock":  82,
         "calificacion":  4.8,
         "imagen":  "assets/images/adidas-gazelle-indoor-burgundy.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  14,
+                              "25.5":  10,
+                              "26":  15,
+                              "26.5":  4,
+                              "27":  9,
+                              "27.5":  5,
+                              "28":  10,
+                              "28.5":  8,
+                              "29":  7
+                          }
     },
     {
         "id":  47,
@@ -1431,10 +1937,21 @@
                        29
                    ],
         "material":  "Piel y sintético",
-        "stock":  13,
+        "stock":  57,
         "calificacion":  4.8,
         "imagen":  "assets/images/new-balance-550-white-green.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  12,
+                              "25.5":  7,
+                              "26":  3,
+                              "26.5":  10,
+                              "27":  4,
+                              "27.5":  6,
+                              "28":  5,
+                              "28.5":  4,
+                              "29":  6
+                          }
     },
     {
         "id":  48,
@@ -1462,10 +1979,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  20,
+        "stock":  96,
         "calificacion":  4.9,
         "imagen":  "assets/images/puma-speedcat-og-red.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  9,
+                              "25.5":  11,
+                              "26":  14,
+                              "26.5":  14,
+                              "27":  8,
+                              "27.5":  15,
+                              "28":  10,
+                              "28.5":  10,
+                              "29":  5
+                          }
     },
     {
         "id":  49,
@@ -1493,10 +2021,21 @@
                        29
                    ],
         "material":  "Malla y sintético",
-        "stock":  27,
+        "stock":  74,
         "calificacion":  4.3,
         "imagen":  "assets/images/asics-gel-kayano-14-cream-black.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  10,
+                              "25.5":  3,
+                              "26":  12,
+                              "26.5":  3,
+                              "27":  7,
+                              "27.5":  5,
+                              "28":  13,
+                              "28.5":  12,
+                              "29":  9
+                          }
     },
     {
         "id":  46,
@@ -1523,10 +2062,21 @@
                        29
                    ],
         "material":  "Gamuza y textil",
-        "stock":  6,
+        "stock":  103,
         "calificacion":  4.7,
         "imagen":  "assets/images/adidas-handball-spezial-light-blue.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  13,
+                              "25.5":  10,
+                              "26":  15,
+                              "26.5":  14,
+                              "27":  14,
+                              "27.5":  14,
+                              "28":  5,
+                              "28.5":  13,
+                              "29":  5
+                          }
     },
     {
         "id":  51,
@@ -1555,10 +2105,21 @@
                        29
                    ],
         "material":  "Malla y sintético",
-        "stock":  18,
+        "stock":  77,
         "calificacion":  4.5,
         "imagen":  "assets/images/nike-air-max-plus-sunset.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  9,
+                              "25.5":  8,
+                              "26":  6,
+                              "26.5":  3,
+                              "27":  13,
+                              "27.5":  4,
+                              "28":  12,
+                              "28.5":  12,
+                              "29":  10
+                          }
     },
     {
         "id":  52,
@@ -1586,10 +2147,21 @@
                        29
                    ],
         "material":  "Piel",
-        "stock":  25,
+        "stock":  90,
         "calificacion":  4.6,
         "imagen":  "assets/images/air-jordan-1-high-lost-and-found.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  3,
+                              "25.5":  15,
+                              "26":  11,
+                              "26.5":  16,
+                              "27":  6,
+                              "27.5":  11,
+                              "28":  11,
+                              "28.5":  12,
+                              "29":  5
+                          }
     },
     {
         "id":  45,
@@ -1617,10 +2189,21 @@
                        29
                    ],
         "material":  "Gamuza y malla",
-        "stock":  22,
+        "stock":  50,
         "calificacion":  4.6,
         "imagen":  "assets/images/air-jordan-4-university-blue.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  8,
+                              "25.5":  5,
+                              "26":  5,
+                              "26.5":  5,
+                              "27":  8,
+                              "27.5":  7,
+                              "28":  3,
+                              "28.5":  5,
+                              "29":  4
+                          }
     },
     {
         "id":  50,
@@ -1648,10 +2231,21 @@
                        29
                    ],
         "material":  "Gamuza y malla",
-        "stock":  11,
+        "stock":  87,
         "calificacion":  4.4,
         "imagen":  "assets/images/new-balance-2002r-protection-pack.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  7,
+                              "25.5":  4,
+                              "26":  14,
+                              "26.5":  11,
+                              "27":  16,
+                              "27.5":  11,
+                              "28":  5,
+                              "28.5":  5,
+                              "29":  14
+                          }
     },
     {
         "id":  55,
@@ -1680,10 +2274,21 @@
                        29
                    ],
         "material":  "Malla, gamuza y piel",
-        "stock":  23,
+        "stock":  100,
         "calificacion":  4.9,
         "imagen":  "assets/images/adidas-yeezy-700-wave-runner.jpeg",
-        "descuento":  25
+        "descuento":  25,
+        "stockPorTalla":  {
+                              "25":  16,
+                              "25.5":  15,
+                              "26":  12,
+                              "26.5":  16,
+                              "27":  4,
+                              "27.5":  3,
+                              "28":  13,
+                              "28.5":  7,
+                              "29":  14
+                          }
     },
     {
         "id":  56,
@@ -1711,10 +2316,21 @@
                        29
                    ],
         "material":  "Piel y gamuza",
-        "stock":  7,
+        "stock":  97,
         "calificacion":  4.3,
         "imagen":  "assets/images/adidas-bad-bunny-forum-low-first-cafe.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  8,
+                              "25.5":  16,
+                              "26":  13,
+                              "26.5":  3,
+                              "27":  14,
+                              "27.5":  7,
+                              "28":  12,
+                              "28.5":  10,
+                              "29":  14
+                          }
     },
     {
         "id":  57,
@@ -1743,10 +2359,21 @@
                        29
                    ],
         "material":  "Piel y textil",
-        "stock":  14,
+        "stock":  81,
         "calificacion":  4.4,
         "imagen":  "assets/images/nike-sb-dunk-low-chunky-dunky.jpeg",
-        "descuento":  15
+        "descuento":  15,
+        "stockPorTalla":  {
+                              "25":  5,
+                              "25.5":  16,
+                              "26":  6,
+                              "26.5":  7,
+                              "27":  10,
+                              "27.5":  11,
+                              "28":  11,
+                              "28.5":  9,
+                              "29":  6
+                          }
     },
     {
         "id":  58,
@@ -1773,10 +2400,21 @@
                        29
                    ],
         "material":  "Gamuza",
-        "stock":  21,
+        "stock":  88,
         "calificacion":  4.5,
         "imagen":  "assets/images/air-jordan-4-kaws-grey.jpeg",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  13,
+                              "25.5":  13,
+                              "26":  6,
+                              "26.5":  16,
+                              "27":  15,
+                              "27.5":  4,
+                              "28":  3,
+                              "28.5":  3,
+                              "29":  15
+                          }
     },
     {
         "id":  59,
@@ -1805,10 +2443,21 @@
                        29
                    ],
         "material":  "Gamuza y malla",
-        "stock":  28,
+        "stock":  91,
         "calificacion":  4.6,
         "imagen":  "assets/images/air-jordan-4-union-la-guava-ice.jpeg",
-        "descuento":  30
+        "descuento":  30,
+        "stockPorTalla":  {
+                              "25":  9,
+                              "25.5":  16,
+                              "26":  10,
+                              "26.5":  7,
+                              "27":  12,
+                              "27.5":  4,
+                              "28":  5,
+                              "28.5":  14,
+                              "29":  14
+                          }
     },
     {
         "id":  60,
@@ -1837,10 +2486,21 @@
                        29
                    ],
         "material":  "Gamuza y malla",
-        "stock":  12,
+        "stock":  68,
         "calificacion":  4.7,
         "imagen":  "assets/images/new-balance-2002r-salehe-bembury.jpeg",
-        "descuento":  15
+        "descuento":  15,
+        "stockPorTalla":  {
+                              "25":  12,
+                              "25.5":  3,
+                              "26":  6,
+                              "26.5":  6,
+                              "27":  10,
+                              "27.5":  10,
+                              "28":  7,
+                              "28.5":  11,
+                              "29":  3
+                          }
     },
     {
         "id":  61,
@@ -1869,10 +2529,21 @@
                        29
                    ],
         "material":  "Piel y textil",
-        "stock":  19,
+        "stock":  114,
         "calificacion":  4.8,
         "imagen":  "assets/images/nike-dunk-low-off-white-lot-1.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  14,
+                              "25.5":  16,
+                              "26":  11,
+                              "26.5":  15,
+                              "27":  13,
+                              "27.5":  9,
+                              "28":  14,
+                              "28.5":  9,
+                              "29":  13
+                          }
     },
     {
         "id":  62,
@@ -1899,10 +2570,21 @@
                        29
                    ],
         "material":  "Textil y material sintético",
-        "stock":  20,
+        "stock":  69,
         "calificacion":  4.8,
         "imagen":  "assets/images/adidas-harden-vol-8-pioneer.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  13,
+                              "25.5":  12,
+                              "26":  3,
+                              "26.5":  5,
+                              "27":  6,
+                              "27.5":  3,
+                              "28":  10,
+                              "28.5":  10,
+                              "29":  7
+                          }
     },
     {
         "id":  63,
@@ -1931,9 +2613,20 @@
                        29
                    ],
         "material":  "Textil y material sintético",
-        "stock":  15,
+        "stock":  91,
         "calificacion":  4.9,
         "imagen":  "assets/images/nike-ja-3-spooky-season.png",
-        "descuento":  0
+        "descuento":  0,
+        "stockPorTalla":  {
+                              "25":  15,
+                              "25.5":  4,
+                              "26":  9,
+                              "26.5":  8,
+                              "27":  7,
+                              "27.5":  13,
+                              "28":  10,
+                              "28.5":  10,
+                              "29":  15
+                          }
     }
 ]

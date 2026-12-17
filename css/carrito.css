@@ -789,3 +789,78 @@
     }
 }
 
+
+/* ESTADO VISUAL DEL MODO EDICION */
+
+.cart-edit {
+    transition: background 0.25s ease,
+                color 0.25s ease;
+}
+
+.cart-page.editing .cart-edit {
+    background: #328c4c;
+    color: #ffffff;
+    border-color: #328c4c;
+}
+
+.cart-page.editing .cart-item {
+    border-color: #328c4c;
+}
+
+
+/* SELECTOR DE TALLAS EN MODO EDICION */
+
+.cart-size-editor {
+    display: none;
+}
+
+.cart-page.editing .cart-size-editor {
+    display: block;
+    margin: 10px 0;
+}
+
+.cart-size-editor label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #328c4c;
+    font-size: 14px;
+}
+
+.cart-size-select {
+    background: #191919;
+    color: #ffffff;
+    border: 1px solid #328c4c;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    outline: none;
+    font-size: 14px;
+}
+
+.cart-size-select:hover {
+    background: #222222;
+}
+
+.cart-size-select:focus-visible {
+    outline: 2px solid #328c4c;
+}
+
+.cart-size-select:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+.cart-breakdown-size {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #999999;
+    margin-top: 3px;
+}
+
+.cart-breakdown-name:has(.cart-breakdown-size) {
+    white-space: normal;
+}
+

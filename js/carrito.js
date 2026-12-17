@@ -71,6 +71,53 @@ function createCartItem(product, item) {
         `Talla: ${item.size} MX | Color: ${colors}`
     );
 
+    const sizeEditor = cartElement("div", "cart-size-editor");
+
+    const sizeLabel = cartElement("label", "", "Cambiar talla:");
+
+    const sizeSelect = cartElement("select", "cart-size-select");
+
+    sizeSelect.setAttribute("aria-label", "Cambiar talla del producto");
+
+    for (const size of product.tallas) {
+        const option = document.createElement("option");
+
+        option.value = size;
+        option.textContent = `${size} MX`;
+        option.selected = Number(size) === Number(item.size);
+
+        sizeSelect.append(option);
+    }
+
+    const sizeKey = `${product.id}:${item.size}`;
+
+    if (pendingSizeChanges.has(sizeKey)) {
+        sizeSelect.value =
+            pendingSizeChanges.get(sizeKey).newSize;
+    }
+
+    sizeSelect.addEventListener("change", () => {
+        const newSize = Number(sizeSelect.value);
+
+        if (newSize === Number(item.size)) {
+            pendingSizeChanges.delete(sizeKey);
+        } else {
+            pendingSizeChanges.set(sizeKey, {
+                productId: Number(product.id),
+                oldSize: Number(item.size),
+                newSize,
+                allowedSizes: product.tallas.map(Number),
+                stock: Number(product.stockPorTalla?.[String(newSize)]) || 0
+            });
+        }
+
+        meta.textContent =
+            `Talla: ${newSize} MX | Color: ${colors}`;
+    });
+
+    sizeLabel.append(sizeSelect);
+    sizeEditor.append(sizeLabel);
+
     const priceBox = document.createElement("div");
     const priceRow = cartElement("div", "cart-price-row");
 
@@ -121,7 +168,7 @@ function createCartItem(product, item) {
 
     minus.disabled = item.quantity <= 1;
 
-    plus.disabled = item.quantity >= Number(product.stock);
+    plus.disabled = item.quantity >= (Number(product.stockPorTalla?.[String(Number(item.size))]) || 0);
 
     async function changeQuantity(change) {
 
@@ -142,7 +189,7 @@ function createCartItem(product, item) {
                 product.id,
                 item.size,
                 newQuantity,
-                product.stock
+                (Number(product.stockPorTalla?.[String(Number(item.size))]) || 0)
             );
 
             await loadCart();
@@ -160,7 +207,7 @@ function createCartItem(product, item) {
             minus.disabled = item.quantity <= 1;
 
             plus.disabled =
-                item.quantity >= Number(product.stock);
+                item.quantity >= (Number(product.stockPorTalla?.[String(Number(item.size))]) || 0);
         }
     }
 
@@ -181,6 +228,8 @@ function createCartItem(product, item) {
         priceBox,
         quantity
     );
+
+    meta.after(sizeEditor);
 
     const actions = cartElement("div", "cart-item-actions");
     const remove = cartElement("button", "cart-remove");
@@ -295,7 +344,7 @@ async function loadCart() {
             units += item.quantity;
 
             breakdown.append(
-                createBreakdownItem(product, item)
+                createBreakdownItem(product, item, cartItems)
             );
 
             container.append(
@@ -518,7 +567,7 @@ restoreCoupon();
 
 /* DESGLOSE INDIVIDUAL DEL SUBTOTAL */
 
-function createBreakdownItem(product, item) {
+function createBreakdownItem(product, item, cartItems) {
 
     const row = cartElement("div", "cart-breakdown-row");
 
@@ -539,7 +588,22 @@ function createBreakdownItem(product, item) {
         name.append(quantity);
     }
 
-    name.title = product.nombre;
+    const differentSizes = cartItems.some(other =>
+        other.productId === item.productId &&
+        Number(other.size) !== Number(item.size)
+    );
+
+    if (differentSizes) {
+        name.append(cartElement(
+            "span",
+            "cart-breakdown-size",
+            `Talla: ${item.size} MX`
+        ));
+    }
+
+    name.title = differentSizes
+        ? `${product.nombre} - Talla: ${item.size} MX`
+        : product.nombre;
 
     const line = cartElement(
         "span",
@@ -628,3 +692,51 @@ function updateEmptyCartState(units) {
         renderEmptyCart();
     }
 }
+
+/* MODO EDICION DEL CARRITO */
+
+let cartEditMode = false;
+const pendingSizeChanges = new Map();
+
+const editButton = document.querySelector(".cart-edit");
+
+editButton.setAttribute("aria-pressed", "false");
+
+editButton.addEventListener("click", async () => {
+    if (editButton.disabled) return;
+
+    if (cartEditMode) {
+        editButton.disabled = true;
+
+        try {
+            if (pendingSizeChanges.size > 0) {
+                await ShoesXDB.saveCartSizes(
+                    [...pendingSizeChanges.values()]
+                );
+            }
+
+            pendingSizeChanges.clear();
+
+        } catch (error) {
+            alert(error.message);
+            editButton.disabled = false;
+            return;
+        }
+    }
+
+    cartEditMode = !cartEditMode;
+
+    document.querySelector(".cart-page")
+        .classList.toggle("editing", cartEditMode);
+
+    editButton.textContent = cartEditMode
+        ? "Finalizar edición"
+        : "Editar carrito";
+
+    editButton.setAttribute(
+        "aria-pressed", String(cartEditMode)
+    );
+
+    await loadCart();
+});
+

@@ -856,3 +856,10 @@ body {
     transform: translateX(-8px) scale(1.75);
     transform-origin: center;
 }
+
+.size-option:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+

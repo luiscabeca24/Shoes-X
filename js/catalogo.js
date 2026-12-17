@@ -200,6 +200,12 @@ function rotarCatalogo(productos) {
 let ultimoPeriodoCatalogo = periodoCatalogo();
 
 function render() {
+  document.getElementById("nav-catalogo")
+    .classList.toggle("active", !offersOnly);
+
+  document.getElementById("nav-ofertas")
+    .classList.toggle("active", offersOnly);
+
   const q = normalize($("search").value.trim());
   const min = $("min").value === "" ? 0 : Number($("min").value);
   const max = $("max").value === "" ? Infinity : Number($("max").value);

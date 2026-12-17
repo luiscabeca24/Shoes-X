@@ -101,7 +101,7 @@ const ShoesXDB = (() => {
                     item => item.productId === productId
                 );
 
-                const totalQuantity = productItems.reduce(
+                const totalQuantity = productItems.filter(item => item.size === size).reduce(
                     (total, item) => total + item.quantity, 0
                 );
 
@@ -194,7 +194,7 @@ const ShoesXDB = (() => {
                         total + item.quantity, 0
                     );
 
-                if (otherQuantity + quantity > stock) {
+                if (quantity > stock && quantity >= current.quantity) {
                     validationError = new Error(
                         "No hay suficientes unidades disponibles."
                     );
@@ -250,12 +250,241 @@ const ShoesXDB = (() => {
             transaction.onerror = () => reject(transaction.error);
         });
     }
+    async function updateCartSize(
+        productId, oldSize, newSize, allowedSizes, stock,
+        userId = "guest"
+    ) {
+        productId = Number(productId);
+        oldSize = Number(oldSize);
+        newSize = Number(newSize);
+        stock = Number(stock);
+
+        if (!Array.isArray(allowedSizes) ||
+            !allowedSizes.map(Number).includes(newSize) ||
+            !Number.isInteger(stock) || stock < 0) {
+            throw new Error("Talla no disponible.");
+        }
+
+        if (oldSize === newSize) return true;
+
+        const db = await open();
+
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction("cart", "readwrite");
+            const store = transaction.objectStore("cart");
+
+            let validationError;
+            let result;
+
+            const request = store.index("userId").getAll(userId);
+
+            request.onsuccess = () => {
+                const items = request.result.filter(
+                    item => item.productId === productId
+                );
+
+                const current = items.find(
+                    item => item.size === oldSize
+                );
+
+                if (!current) {
+                    validationError = new Error(
+                        "El producto no existe en el carrito."
+                    );
+                    transaction.abort();
+                    return;
+                }
+
+                const total = items.filter(item => item.size === oldSize || item.size === newSize).reduce(
+                    (sum, item) => sum + item.quantity, 0
+                );
+
+                if (total > stock) {
+                    validationError = new Error(
+                        "No hay suficientes unidades disponibles."
+                    );
+                    transaction.abort();
+                    return;
+                }
+
+                const existing = items.find(
+                    item => item.size === newSize
+                );
+
+                result = {
+                    ...current,
+                    size: newSize,
+                    quantity: current.quantity +
+                        (existing?.quantity || 0),
+                    addedAt: Math.min(
+                        current.addedAt,
+                        existing?.addedAt || current.addedAt
+                    )
+                };
+
+                store.delete([userId, productId, oldSize]);
+                store.put(result);
+            };
+
+            transaction.oncomplete = () => resolve(result);
+
+            transaction.onabort = () => reject(
+                validationError || transaction.error ||
+                new Error("No se pudo cambiar la talla.")
+            );
+        });
+    }
+
+    async function removeCartItems(items, userId = "guest") {
+        const db = await open();
+
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction("cart", "readwrite");
+            const store = transaction.objectStore("cart");
+
+            for (const item of items) {
+                store.delete([
+                    userId,
+                    Number(item.productId),
+                    Number(item.size)
+                ]);
+            }
+
+            transaction.oncomplete = () => resolve(true);
+
+            transaction.onabort = () => reject(
+                transaction.error ||
+                new Error("No se pudieron eliminar los productos.")
+            );
+        });
+    }
+
+    async function clearCart(userId = "guest") {
+        const db = await open();
+
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction("cart", "readwrite");
+            const store = transaction.objectStore("cart");
+
+            const request = store.index("userId").openCursor(userId);
+
+            request.onsuccess = () => {
+                const cursor = request.result;
+
+                if (cursor) {
+                    cursor.delete();
+                    cursor.continue();
+                }
+            };
+
+            transaction.oncomplete = () => resolve(true);
+
+            transaction.onabort = () => reject(
+                transaction.error ||
+                new Error("No se pudo vaciar el carrito.")
+            );
+        });
+    }
+
+    async function saveCartSizes(changes, userId = "guest") {
+        const db = await open();
+
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction("cart", "readwrite");
+            const store = transaction.objectStore("cart");
+            const request = store.index("userId").getAll(userId);
+
+            let validationError;
+
+            request.onsuccess = () => {
+                try {
+                    const items = request.result;
+                    const merged = new Map();
+
+                    for (const change of changes) {
+                        const current = items.find(item =>
+                            item.productId === change.productId &&
+                            item.size === change.oldSize
+                        );
+
+                        if (!current ||
+                            !change.allowedSizes.includes(change.newSize)) {
+                            throw new Error("Cambio de talla no valido.");
+                        }
+
+                        
+                    }
+
+                    for (const item of items) {
+                        const change = changes.find(c =>
+                            c.productId === item.productId &&
+                            c.oldSize === item.size
+                        );
+
+                        const updated = {
+                            ...item,
+                            size: change ? change.newSize : item.size
+                        };
+
+                        const key = `${updated.productId}:${updated.size}`;
+
+                        if (merged.has(key)) {
+                            merged.get(key).quantity += updated.quantity;
+                        } else {
+                            merged.set(key, updated);
+                        }
+                    }
+
+                    for (const change of changes) {
+                        const key = `${change.productId}:${change.newSize}`;
+                        const total = merged.get(key)?.quantity || 0;
+                        const stock = Number(change.stock);
+
+                        if (!Number.isInteger(stock) ||
+                            stock < 0 || total > stock) {
+                            throw new Error(
+                                `Stock insuficiente para la talla ${change.newSize} MX.`
+                            );
+                        }
+                    }
+
+for (const item of items) {
+                        store.delete([
+                            userId,
+                            item.productId,
+                            item.size
+                        ]);
+                    }
+
+                    for (const item of merged.values()) {
+                        store.put(item);
+                    }
+
+                } catch (error) {
+                    validationError = error;
+                    transaction.abort();
+                }
+            };
+
+            transaction.oncomplete = () => resolve(true);
+
+            transaction.onabort = () => reject(
+                validationError || transaction.error ||
+                new Error("No se pudo guardar la edicion.")
+            );
+        });
+    }
+
     return {
         open,
         getCart,
         addToCart,
         updateCartQuantity,
-        removeFromCart
+        removeFromCart,
+        updateCartSize,
+        removeCartItems,
+        clearCart,
+        saveCartSizes
     };
 
 })();

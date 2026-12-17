@@ -194,9 +194,41 @@ function renderStars(container, rating) {
    TALLAS
 ======================================== */
 
+let sizeCartItems = [];
+let sizeStockReady = false;
+let sizeCartBusy = false;
+
+function inventoryForSize(size) {
+    return Number(product.stockPorTalla?.[String(Number(size))]) || 0;
+}
+
+function availableForSize(size) {
+    const reserved = sizeCartItems
+        .filter(item =>
+            Number(item.productId) === Number(product.id) &&
+            Number(item.size) === Number(size)
+        )
+        .reduce((sum, item) => sum + item.quantity, 0);
+
+    return Math.max(0, inventoryForSize(size) - reserved);
+}
+
+async function refreshSizeAvailability() {
+    try {
+        sizeCartItems = await ShoesXDB.getCart();
+        sizeStockReady = true;
+    } catch (error) {
+        sizeStockReady = false;
+        console.error(error);
+    }
+
+    renderSizes();
+    renderStock();
+    updateQuantity();
+}
+
 function renderSizes() {
     const container = $("product-sizes");
-
     container.replaceChildren();
 
     for (const size of product.tallas || []) {
@@ -206,72 +238,84 @@ function renderSizes() {
         button.className = "size-option";
         button.textContent = size;
 
-        button.setAttribute("aria-pressed", "false");
+        const available = availableForSize(size);
+        const active = Number(selectedSize) === Number(size);
+
+        button.disabled = !sizeStockReady || available === 0;
+        button.classList.toggle("selected", active);
+        button.setAttribute("aria-pressed", String(active));
+
+        button.title = `${available} unidades disponibles`;
 
         button.addEventListener("click", () => {
-            selectedSize = size;
-
-            container.querySelectorAll(".size-option")
-                .forEach((item) => {
-                    item.classList.remove("selected");
-                    item.setAttribute("aria-pressed", "false");
-                });
-
-            button.classList.add("selected");
-            button.setAttribute("aria-pressed", "true");
+            if (sizeCartBusy) return;
+            selectedSize = Number(size);
+            quantity = 1;
 
             $("size-message").textContent = "";
+
+            renderSizes();
+            renderStock();
+            updateQuantity();
         });
 
         container.append(button);
     }
 }
 
-/* ========================================
-   DISPONIBILIDAD
-======================================== */
-
 function renderStock() {
-    const stock = Number(product.stock);
+    const stock = selectedSize === null
+        ? (product.tallas || []).reduce(
+            (sum, size) => sum + availableForSize(size), 0
+        )
+        : availableForSize(selectedSize);
+
     const mainStock = $("product-stock");
     const specStock = $("spec-stock");
 
     mainStock.classList.remove("stock-low", "stock-empty");
-    specStock.classList.remove("stock-low", "stock-empty");
+    specStock.classList.remove("stock-low", "stock-empty", "spec-green");
 
-    if (stock <= 0) {
-        mainStock.textContent = "● Producto agotado";
+    $("add-to-cart").disabled =
+        !sizeStockReady || sizeCartBusy || stock === 0;
+
+    if (!sizeStockReady) {
+        mainStock.textContent = "Consultando existencias...";
+        specStock.textContent = "-";
+    } else if (stock === 0) {
+        mainStock.textContent = "● Sin unidades disponibles";
         specStock.textContent = "Agotado";
-
         mainStock.classList.add("stock-empty");
         specStock.classList.add("stock-empty");
-
-        $("add-to-cart").disabled = true;
+    } else if (selectedSize === null) {
+        mainStock.textContent = "Selecciona una talla para consultar existencias";
+        specStock.textContent = `${stock} unidades`;
     } else if (stock <= 5) {
         mainStock.textContent = `● Solo quedan ${stock} unidades`;
         specStock.textContent = `${stock} unidades`;
-
         mainStock.classList.add("stock-low");
         specStock.classList.add("stock-low");
     } else {
         mainStock.textContent = `● ${stock} unidades disponibles`;
         specStock.textContent = `${stock} unidades`;
-
         specStock.classList.add("spec-green");
     }
 }
 
-/* ========================================
-   SELECTOR DE CANTIDAD
-======================================== */
-
 function updateQuantity() {
+    const stock = selectedSize === null
+        ? 0 : availableForSize(selectedSize);
+
+    quantity = selectedSize === null
+        ? 1 : Math.min(Math.max(quantity, 1), stock);
+
     $("product-quantity").textContent = quantity;
 
-    $("decrease-quantity").disabled = quantity <= 1;
+    $("decrease-quantity").disabled =
+        !sizeStockReady || sizeCartBusy || quantity <= 1;
 
     $("increase-quantity").disabled =
-        quantity >= Number(product.stock);
+        !sizeStockReady || sizeCartBusy || quantity >= stock;
 }
 
 function initQuantity() {
@@ -283,7 +327,7 @@ function initQuantity() {
     });
 
     $("increase-quantity").addEventListener("click", () => {
-        if (quantity < Number(product.stock)) {
+        if (quantity < availableForSize(selectedSize)) {
             quantity++;
             updateQuantity();
         }
@@ -444,53 +488,58 @@ function renderSpecifications() {
 ======================================== */
 
 function initCart() {
-
     const button = $("add-to-cart");
     const message = $("size-message");
 
     button.addEventListener("click", async () => {
+        if (sizeCartBusy || !sizeStockReady) return;
 
         message.textContent = "";
 
         if (selectedSize === null) {
-            message.textContent =
-                "Selecciona una talla antes de continuar.";
+            message.textContent = "Selecciona una talla antes de continuar.";
             return;
         }
 
-        if (quantity > Number(product.stock)) {
-            message.textContent =
-                "No hay suficientes unidades disponibles.";
+        if (quantity < 1 || quantity > availableForSize(selectedSize)) {
+            message.textContent = "No hay suficientes unidades de esta talla.";
             return;
         }
 
         const originalText = button.textContent;
 
-        button.disabled = true;
+        sizeCartBusy = true;
+        renderSizes();
+        renderStock();
+        updateQuantity();
 
         try {
-
             await ShoesXDB.addToCart(
                 product.id,
                 selectedSize,
                 quantity,
-                product.stock
+                inventoryForSize(selectedSize)
             );
 
             button.textContent = "Producto agregado";
+            quantity = 1;
 
-            setTimeout(() => {
-                button.textContent = originalText;
-                button.disabled = false;
-            }, 1500);
+            await refreshSizeAvailability();
+
+            
 
         } catch (error) {
-
             message.textContent = error.message;
-            button.textContent = originalText;
-            button.disabled = false;
-
+            await refreshSizeAvailability();
             console.error(error);
+
+        } finally {
+            sizeCartBusy = false;
+            button.textContent = originalText;
+
+            renderSizes();
+            renderStock();
+            updateQuantity();
         }
     });
 }
@@ -576,6 +625,7 @@ function renderProduct() {
     renderSizes();
     renderColors();
     renderStock();
+    refreshSizeAvailability();
     renderSpecifications();
 
     initQuantity();
