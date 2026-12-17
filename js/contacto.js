@@ -215,3 +215,37 @@ supportForm.addEventListener("submit", async event => {
 
 updateSupportForm();
 loadSupportProducts();
+
+/* AUTOCOMPLETAR CORREO DEL USUARIO */
+
+async function autofillSupportEmail() {
+    try {
+        const user = await ShoesXAuth.getCurrentUser();
+
+        const emailInput = document.querySelector(
+            'form input[type="email"]'
+        );
+
+        if (!user || !emailInput) return;
+
+        emailInput.defaultValue = user.email;
+        emailInput.value = user.email;
+
+        emailInput.dispatchEvent(
+            new Event("input", { bubbles: true })
+        );
+
+        emailInput.dispatchEvent(
+            new Event("change", { bubbles: true })
+        );
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+autofillSupportEmail();
+
+window.addEventListener("pageshow", event => {
+    if (event.persisted) location.reload();
+});

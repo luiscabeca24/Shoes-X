@@ -61,22 +61,64 @@
 
             <section id="personal-info" class="profile-panel">
 
-                <h2>Información personal</h2>
+                <div class="profile-section-header">
+                    <h2>Información personal</h2>
 
-                <form id="profile-form">
-                    <label for="profile-edit-name">Nombre completo</label>
+                    <button id="profile-edit-button"
+                            class="profile-outline-button"
+                            type="button">
+                        Editar información
+                    </button>
+                </div>
+
+                <div id="profile-view">
+                    <div class="profile-data">
+                        <span>Nombre completo</span>
+                        <strong id="profile-view-name"></strong>
+                    </div>
+
+                    <div class="profile-data">
+                        <span>Correo electrónico</span>
+                        <strong id="profile-view-email"></strong>
+                    </div>
+                </div>
+
+                <form id="profile-form" hidden>
+
+                    <label for="profile-edit-name">
+                        Nombre completo
+                    </label>
+
                     <input id="profile-edit-name"
-                           name="name" maxlength="100" required>
+                           name="name"
+                           maxlength="100"
+                           required>
 
-                    <label for="profile-edit-email">Correo electrónico</label>
+                    <label for="profile-edit-email">
+                        Correo electrónico
+                    </label>
+
                     <input id="profile-edit-email" readonly>
 
-                    <p id="profile-status" role="status"></p>
+                    <div class="profile-edit-actions">
 
-                    <button class="account-submit" type="submit">
-                        GUARDAR CAMBIOS
-                    </button>
+                        <button id="profile-save-button"
+                                class="account-submit"
+                                type="submit"
+                                disabled>
+                            CONFIRMAR CAMBIOS
+                        </button>
+
+                        <button id="profile-cancel-button"
+                                class="profile-outline-button"
+                                type="button">
+                            Cancelar
+                        </button>
+
+                    </div>
                 </form>
+
+                <p id="profile-status" role="status"></p>
 
             </section>
 
@@ -87,6 +129,28 @@
 
         </div>
     </div>
+</main>
+
+<main id="logout-page" class="logout-page" hidden>
+
+    <section class="logout-panel">
+
+        <div class="logout-icon">&#10003;</div>
+
+        <h1>Has cerrado sesión</h1>
+
+        <p>¡Gracias por visitar SHOES X!</p>
+
+        <a href="index.html" class="logout-home">
+            IR AL INICIO
+        </a>
+
+        <a href="login.html" class="logout-login">
+            INICIAR SESIÓN
+        </a>
+
+    </section>
+
 </main>
 
 <footer>

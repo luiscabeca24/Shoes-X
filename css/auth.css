@@ -450,3 +450,200 @@
     cursor: pointer;
 }
 
+
+
+/* VISUALIZACION Y EDICION DEL PERFIL */
+
+#personal-info [hidden] {
+    display: none !important;
+}
+
+.profile-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.profile-section-header h2 {
+    margin: 0;
+}
+
+.profile-outline-button {
+    padding: 12px 20px;
+    background: transparent;
+    color: #48b568;
+    border: 1px solid #328b49;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.profile-outline-button:hover:not(:disabled) {
+    background: #48b56815;
+}
+
+.profile-outline-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.profile-data {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 0;
+}
+
+.profile-data + .profile-data {
+    border-top: 1px solid #303030;
+}
+
+.profile-data span {
+    font-size: 13px;
+    color: #999;
+}
+
+.profile-data strong {
+    font-size: 17px;
+    color: #fff;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+#profile-edit-email {
+    color: #999;
+    cursor: default;
+}
+
+.profile-edit-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.profile-edit-actions .account-submit {
+    flex: 1;
+    width: auto;
+}
+
+#profile-cancel-button {
+    color: #aaa;
+    border-color: #444;
+}
+
+#profile-cancel-button:hover:not(:disabled) {
+    background: #ffffff10;
+    color: #fff;
+}
+
+#profile-status:empty {
+    display: none;
+}
+
+#profile-status {
+    margin: 18px 0 0;
+}
+
+@media (max-width: 480px) {
+    .profile-edit-actions {
+        flex-direction: column;
+    }
+}
+
+/* INDICADOR ACTIVO DEL MENU LATERAL */
+
+.profile-nav a.active {
+    color: #48b568;
+    background: #48b56812;
+    border-left: 3px solid #48b568;
+    padding-left: 12px;
+    font-weight: 600;
+}
+
+
+.profile-nav a.active {
+    cursor: default;
+}
+
+
+
+/* CONFIRMACION DE CIERRE DE SESION */
+
+.logout-page[hidden] {
+    display: none !important;
+}
+
+.logout-page {
+    min-height: 65vh;
+    display: grid;
+    place-items: center;
+    padding: 45px 20px;
+    box-sizing: border-box;
+}
+
+.logout-panel {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px;
+    box-sizing: border-box;
+    background: #151515;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.logout-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    display: grid;
+    place-items: center;
+    color: #48b568;
+    background: #48b56818;
+    border-radius: 50%;
+    font-size: 42px;
+}
+
+.logout-panel h1 {
+    color: #fff;
+    font-size: 30px;
+    margin: 0 0 15px;
+}
+
+.logout-panel p {
+    color: #aaa;
+    margin: 0 0 30px;
+}
+
+.logout-home,
+.logout-login {
+    display: block;
+    padding: 16px;
+    border: 1px solid #328b49;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .2s, color .2s;
+}
+
+.logout-home {
+    color: #fff;
+    background: #328b49;
+    margin-bottom: 12px;
+}
+
+.logout-login {
+    color: #48b568;
+    background: transparent;
+}
+
+.logout-home:hover,
+.logout-login:hover {
+    color: #000;
+    background: #48b568;
+}

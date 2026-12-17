@@ -22,6 +22,11 @@ function renderProfileUser(user) {
             .toUpperCase()
     );
 
+    profileSavedName = user.name;
+
+    profileText("profile-view-name", user.name);
+    profileText("profile-view-email", user.email);
+
     document.getElementById("profile-edit-name").value = user.name;
     document.getElementById("profile-edit-email").value = user.email;
 }
@@ -121,6 +126,17 @@ async function initProfile() {
         const user = await ShoesXAuth.getCurrentUser();
 
         if (!user) {
+            const closedSession = new URLSearchParams(
+                location.search
+            ).get("sesion") === "cerrada";
+
+            if (closedSession) {
+                document.getElementById("profile-page").hidden = true;
+                document.getElementById("logout-page").hidden = false;
+                document.title = "SHOES X | Sesión cerrada";
+                return;
+            }
+
             location.replace("login.html");
             return;
         }
@@ -139,49 +155,176 @@ async function initProfile() {
 document.getElementById("logout-button")
     .addEventListener("click", () => {
         ShoesXAuth.logout();
-        location.replace("login.html");
+        location.replace("perfil.html?sesion=cerrada");
     });
+
+/* MODO DE EDICION DEL PERFIL */
 
 const profileNameInput =
     document.getElementById("profile-edit-name");
+
+const profileForm =
+    document.getElementById("profile-form");
+
+const profileView =
+    document.getElementById("profile-view");
+
+const profileEditButton =
+    document.getElementById("profile-edit-button");
+
+const profileSaveButton =
+    document.getElementById("profile-save-button");
+
+const profileCancelButton =
+    document.getElementById("profile-cancel-button");
+
+const profileStatus =
+    document.getElementById("profile-status");
+
+let profileSavedName = "";
+let profileEditing = false;
+let profileSaving = false;
+
+function normalizedProfileName() {
+    return profileNameInput.value
+        .normalize("NFC")
+        .trim()
+        .replace(/ +/g, " ");
+}
+
+function canSaveProfile() {
+    const name = normalizedProfileName();
+
+    return profileEditing &&
+        ShoesXAuth.validName(name) &&
+        name !== profileSavedName &&
+        profileForm.checkValidity();
+}
+
+function updateProfileButton() {
+    profileSaveButton.disabled =
+        profileSaving || !canSaveProfile();
+
+    profileCancelButton.disabled = profileSaving;
+    profileNameInput.readOnly = profileSaving;
+}
+
+function setProfileEditing(editing) {
+    profileEditing = editing;
+
+    profileView.hidden = editing;
+    profileForm.hidden = !editing;
+    profileEditButton.hidden = editing;
+
+    profileNameInput.value = profileSavedName;
+
+    updateProfileButton();
+
+    if (editing) {
+        profileNameInput.focus();
+    }
+}
+
+profileEditButton.addEventListener("click", () => {
+    profileStatus.textContent = "";
+    setProfileEditing(true);
+});
+
+profileCancelButton.addEventListener("click", () => {
+    if (profileSaving) return;
+
+    profileStatus.textContent = "";
+    setProfileEditing(false);
+    profileEditButton.focus();
+});
 
 profileNameInput.addEventListener("input", () => {
     profileNameInput.value = profileNameInput.value
         .normalize("NFC")
         .replace(/[^\p{L}\p{M} ]/gu, "");
+
+    updateProfileButton();
 });
 
-document.getElementById("profile-form")
-    .addEventListener("submit", async event => {
-        event.preventDefault();
+profileForm.addEventListener("submit", async event => {
+    event.preventDefault();
 
-        const status = document.getElementById("profile-status");
-        const button = event.currentTarget.querySelector("button");
+    if (profileSaving || !canSaveProfile()) return;
 
-        if (button.disabled) return;
-        button.disabled = true;
+    const name = normalizedProfileName();
 
-        try {
-            const user = await ShoesXAuth.updateName(
-                profileNameInput.value
-            );
+    profileSaving = true;
+    profileStatus.textContent = "";
+    profileSaveButton.textContent = "GUARDANDO...";
+    updateProfileButton();
 
-            renderProfileUser(user);
+    try {
+        const user = await ShoesXAuth.updateName(name);
 
-            status.textContent = "Información actualizada correctamente.";
-            status.style.color = "#48b568";
+        renderProfileUser(user);
+        setProfileEditing(false);
 
-        } catch (error) {
-            status.textContent = error.message;
-            status.style.color = "#ff7474";
+        profileStatus.textContent =
+            "Información actualizada correctamente.";
 
-        } finally {
-            button.disabled = false;
+        profileStatus.style.color = "#48b568";
+
+    } catch (error) {
+        profileStatus.textContent = error.message;
+        profileStatus.style.color = "#ff7474";
+
+    } finally {
+        profileSaving = false;
+
+        profileSaveButton.textContent =
+            "CONFIRMAR CAMBIOS";
+
+        updateProfileButton();
+
+        if (!profileEditing) {
+            profileEditButton.focus();
         }
-    });
+    }
+});
 
 window.addEventListener("pageshow", event => {
     if (event.persisted) location.reload();
 });
 
 initProfile();
+/* SECCION ACTIVA DEL PERFIL */
+
+function updateProfileNavigation() {
+    const current = location.hash === "#mis-compras"
+        ? "#mis-compras"
+        : "#personal-info";
+
+    document.querySelectorAll(".profile-nav a").forEach(link => {
+        const active = link.getAttribute("href") === current;
+
+        link.classList.toggle("active", active);
+
+        if (active) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+window.addEventListener("hashchange", updateProfileNavigation);
+
+updateProfileNavigation();
+
+
+/* EVITAR NAVEGACION EN LA SECCION ACTIVA */
+
+document.querySelector(".profile-nav")
+    .addEventListener("click", event => {
+        const link = event.target.closest("a");
+
+        if (link && link.classList.contains("active")) {
+            event.preventDefault();
+        }
+    });
+
