@@ -21,3 +21,5 @@ Desktop.ini
 # Compilaciones
 dist/
 build/
+# Archivos de respaldo
+*.bak
